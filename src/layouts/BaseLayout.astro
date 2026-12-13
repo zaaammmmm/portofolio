@@ -1,0 +1,786 @@
+---
+import '../styles/global.css';
+import { PROFILE } from '../data/master-portfolio';
+import CommandPalette from '../components/CommandPalette.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  isSubpage?: boolean;
+}
+
+const {
+  title = `${PROFILE.name} — Portofolio Profesional 2026`,
+  description = PROFILE.bioParagraphs[0],
+  isSubpage = false,
+} = Astro.props;
+
+const p = isSubpage ? '/' : '';
+
+const navLinks = [
+  { href: `${p}#cover`, label: 'Beranda' },
+  { href: `${p}#tentang`, label: 'Tentang' },
+  { href: `${p}#keahlian`, label: 'Keahlian' },
+  { href: `${p}#organisasi`, label: 'Organisasi' },
+  { href: `${p}#proyek-unggulan`, label: 'Unggulan' },
+  { href: `${p}#sertifikat`, label: 'Prestasi' },
+  { href: `${p}#karya`, label: 'Karya' },
+];
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {!isSubpage && <link rel="preload" as="image" href={PROFILE.cutout} type="image/webp" fetchpriority="high" />}
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      />
+    </noscript>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        if (window.location.search.indexOf('from=contact') !== -1) {
+          root.setAttribute('data-from-contact', '1');
+          if ('scrollRestoration' in window.history) {
+            window.history.scrollRestoration = 'manual';
+          }
+        }
+        var storedMotion = null;
+        try {
+          storedMotion = localStorage.getItem('azt-reduce-motion');
+        } catch (e) {}
+        var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        var lowSpec = Boolean((conn && conn.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2));
+        var osReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var reduced = storedMotion === '1' || (storedMotion !== '0' && (osReduced || lowSpec));
+        if (reduced) {
+          root.classList.add('reduce-motion');
+        }
+        if (!reduced && 'IntersectionObserver' in window) {
+          if (window.innerWidth >= 768) {
+            root.classList.add('reveal-ready');
+          }
+          try {
+            if (sessionStorage.getItem('azt-curtain') === '1') {
+              sessionStorage.removeItem('azt-curtain');
+              root.classList.add('curtain-cover');
+            }
+          } catch (e) {}
+          // Fail-safe: never leave a curtain stuck if the script bundle fails
+          setTimeout(function () {
+            root.classList.remove('curtain-cover');
+          }, 7000);
+        }
+      })();
+    </script>
+  </head>
+  <body class="min-h-dvh antialiased selection:bg-[#E9C42D] selection:text-[#17202A]">
+    <div id="page-curtain" aria-hidden="true" class="no-print fixed inset-0 z-[110] pointer-events-none">
+      <div class="pc-layer absolute inset-0 bg-[#E9C42D]"></div>
+      <div class="pc-layer absolute inset-0 bg-[#0F172A]"></div>
+    </div>
+    <!-- Floating Pill Glass Navbar -->
+    <header class="no-print fixed top-[max(0.75rem,env(safe-area-inset-top))] sm:top-4 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
+      <div class="pointer-events-auto max-w-[1160px] mx-auto rounded-full bg-[#FBF9F1]/90 backdrop-blur-md border border-slate-900/12 shadow-[0_14px_34px_-8px_rgba(15,23,42,0.22)] px-2 sm:px-3.5 py-1.5 flex items-center justify-between gap-2 relative overflow-hidden">
+        <div class="shrink-0 flex items-center gap-2">
+          <a
+            href={`${p}#cover`}
+            aria-label="Ahmad Zamroni Trikarta — Kembali ke Beranda"
+            class="shrink-0 flex items-center gap-2 text-slate-900 font-extrabold tracking-tight text-sm pl-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 rounded-full"
+          >
+            <span class="size-8 md:size-7 rounded-full bg-[#2B8AC6] text-white flex items-center justify-center text-[11px] font-extrabold shadow-xs">
+              AZT
+            </span>
+            <span class="hidden lg:inline pr-1">Ahmad Zamroni</span>
+          </a>
+
+          <span
+            aria-hidden="true"
+            class="md:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/5 text-slate-800 text-xs font-bold overflow-hidden"
+          >
+            <span data-mobile-active-label class="inline-block max-w-[104px] truncate">{isSubpage ? 'Portofolio' : 'Beranda'}</span>
+          </span>
+        </div>
+
+        <nav aria-label="Navigasi utama portofolio" class="hidden md:flex relative items-center gap-0.5">
+          <span
+            id="nav-indicator"
+            aria-hidden="true"
+            class="pointer-events-none absolute left-0 top-0 rounded-full bg-slate-900 opacity-0"
+          ></span>
+          {navLinks.map((item, idx) => (
+            <a
+              href={item.href}
+              data-nav-link={item.href.replace(/^\/?#/, '')}
+              class={`relative shrink-0 px-2.5 lg:px-3 py-1.5 rounded-full text-xs font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 ${
+                !isSubpage && idx === 0 ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-900/10'
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="shrink-0 flex items-center gap-1.5">
+          <button
+            type="button"
+            data-motion-toggle
+            aria-label="Kurangi animasi"
+            title="Kurangi animasi (Hemat Data & RAM)"
+            aria-pressed="false"
+            class="hidden md:inline-flex min-h-[34px] px-2.5 py-1.5 rounded-full border border-slate-900/15 bg-white/80 text-slate-900 text-[11px] font-bold hover:bg-slate-900/10 transition-colors cursor-pointer items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          >
+            <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+            <span class="hidden lg:inline" data-motion-label>Animasi</span>
+          </button>
+          <button
+            type="button"
+            data-cmd-trigger
+            aria-label="Cari proyek atau perintah (Ctrl+K / Cmd+K)"
+            class="size-[36px] md:size-auto md:min-h-[34px] md:px-2.5 md:py-1.5 rounded-full border border-slate-900/15 bg-white/85 text-slate-900 font-mono text-[11px] font-bold hover:bg-[#E9C42D]/40 transition-colors cursor-pointer grid place-items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          >
+            <svg class="size-4 md:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <span class="hidden md:inline">⌘K</span>
+          </button>
+          <a
+            href="/resume"
+            class="min-h-[36px] md:min-h-[34px] px-3 py-1.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-xs hover:bg-slate-800 active:scale-[0.97] transition-transform duration-150 inline-flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          >
+            <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span class="hidden sm:inline">Resume / CV</span>
+            <span class="sm:hidden">CV</span>
+          </a>
+          <button
+            type="button"
+            data-mobile-menu-toggle
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label="Buka menu navigasi"
+            class="md:hidden size-[36px] rounded-full bg-slate-900/8 hover:bg-slate-900/15 text-slate-900 grid place-items-center cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          >
+            <span class="relative w-4 h-3.5 block" aria-hidden="true">
+              <span data-bar-top class="absolute left-0 top-0 w-4 h-[2px] rounded-full bg-current transition-all duration-200 ease-out origin-center"></span>
+              <span data-bar-mid class="absolute left-0 top-[6px] w-4 h-[2px] rounded-full bg-current transition-all duration-150 ease-out"></span>
+              <span data-bar-bot class="absolute left-0 top-[12px] w-4 h-[2px] rounded-full bg-current transition-all duration-200 ease-out origin-center"></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="pointer-events-none absolute inset-x-4 bottom-0 h-[2px] bg-slate-900/5" aria-hidden="true">
+          <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-[#2B8AC6] to-[#E9C42D]"></div>
+        </div>
+      </div>
+
+      <!-- Mobile Floating Dropdown Menu -->
+      <div
+        id="mobile-nav-drawer"
+        data-open="false"
+        aria-hidden="true"
+        class="md:hidden max-w-[1160px] mx-auto mt-2"
+      >
+        <div class="overflow-hidden">
+          <nav
+            aria-label="Menu navigasi mobile"
+            class="rounded-2xl bg-[#FBF9F1]/96 backdrop-blur-xl border border-slate-900/12 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.3)] p-3.5"
+          >
+            <div class="grid grid-cols-2 gap-2">
+              {navLinks.map((item, idx) => (
+                <a
+                  href={item.href}
+                  data-mobile-nav-link={item.href.replace(/^\/?#/, '')}
+                  data-mobile-label={item.label}
+                  class={`min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold flex items-center transition-colors ${
+                    !isSubpage && idx === 0
+                      ? 'bg-slate-900 text-white'
+                      : 'bg-white/85 text-slate-800 border border-slate-900/8 hover:bg-slate-900/8'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                </a>
+              ))}
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-slate-900/10 flex flex-wrap items-center gap-2">
+              <a
+                href="/contact"
+                data-mobile-close
+                class="min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold bg-white/85 text-slate-900 border border-slate-900/12 hover:bg-slate-900/8 flex items-center justify-center"
+              >
+                Kontak
+              </a>
+              <button
+                type="button"
+                data-motion-toggle
+                aria-label="Kurangi animasi"
+                aria-pressed="false"
+                class="min-h-[40px] px-3 py-2 rounded-xl border border-slate-900/15 bg-white/85 text-slate-900 text-xs font-bold hover:bg-slate-900/8 cursor-pointer inline-flex items-center gap-1.5"
+              >
+                <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                </svg>
+                <span data-motion-label>Animasi</span>
+              </button>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <slot />
+    <CommandPalette isSubpage={isSubpage} />
+
+    <script>
+      const reducedMotion = document.documentElement.classList.contains('reduce-motion');
+      const progressBar = document.getElementById('scroll-progress-bar');
+      const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+      const mobileNavLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-mobile-nav-link]'));
+      const mobileActiveLabel = document.querySelector<HTMLElement>('[data-mobile-active-label]');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      const mobileMenuBtn = document.querySelector<HTMLButtonElement>('[data-mobile-menu-toggle]');
+      const barTop = mobileMenuBtn?.querySelector<HTMLElement>('[data-bar-top]');
+      const barMid = mobileMenuBtn?.querySelector<HTMLElement>('[data-bar-mid]');
+      const barBot = mobileMenuBtn?.querySelector<HTMLElement>('[data-bar-bot]');
+      const motionBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-motion-toggle]'));
+      const motionLabels = Array.from(document.querySelectorAll<HTMLElement>('[data-motion-label]'));
+      const navIndicator = document.getElementById('nav-indicator');
+      let activeNavLink: HTMLElement | null = null;
+      let indicatorReady = false;
+      let mobileMenuOpen = false;
+      let openScrollY = 0;
+      let labelAnim: Animation | null = null;
+
+      function updateMobileSectionLabel(nextLabel: string) {
+        if (!mobileActiveLabel || !nextLabel || mobileActiveLabel.textContent === nextLabel) return;
+        if (reducedMotion || typeof mobileActiveLabel.animate !== 'function') {
+          mobileActiveLabel.textContent = nextLabel;
+          return;
+        }
+        labelAnim?.cancel();
+        labelAnim = mobileActiveLabel.animate(
+          [
+            { opacity: 1, transform: 'translateY(0)' },
+            { opacity: 0, transform: 'translateY(-7px)' },
+          ],
+          { duration: 110, easing: 'ease-in', fill: 'forwards' }
+        );
+        labelAnim.onfinish = () => {
+          mobileActiveLabel.textContent = nextLabel;
+          labelAnim = mobileActiveLabel.animate(
+            [
+              { opacity: 0, transform: 'translateY(7px)' },
+              { opacity: 1, transform: 'translateY(0)' },
+            ],
+            { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' }
+          );
+        };
+      }
+
+      function setMobileMenu(open: boolean) {
+        if (!mobileDrawer) return;
+        mobileMenuOpen = open;
+        if (open) openScrollY = window.scrollY;
+        mobileDrawer.setAttribute('data-open', open ? 'true' : 'false');
+        mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        mobileDrawer.inert = !open;
+        mobileMenuBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileMenuBtn?.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+        if (barTop) {
+          barTop.style.transform = open ? 'translateY(6px) rotate(45deg)' : '';
+        }
+        if (barMid) {
+          barMid.style.opacity = open ? '0' : '1';
+          barMid.style.transform = open ? 'scaleX(0.4)' : '';
+        }
+        if (barBot) {
+          barBot.style.transform = open ? 'translateY(-6px) rotate(-45deg)' : '';
+        }
+      }
+
+      if (mobileDrawer) mobileDrawer.inert = true;
+
+      mobileMenuBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMobileMenu(!mobileMenuOpen);
+      });
+
+      mobileDrawer?.querySelectorAll('a, [data-mobile-close]').forEach((el) => {
+        el.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!mobileMenuOpen) return;
+        if (e.target instanceof Element && e.target.closest('header')) return;
+        setMobileMenu(false);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileMenuOpen) {
+          setMobileMenu(false);
+          mobileMenuBtn?.focus();
+        }
+      });
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (mobileMenuOpen && Math.abs(window.scrollY - openScrollY) > 6) {
+            setMobileMenu(false);
+          }
+        },
+        { passive: true }
+      );
+
+      function setNavIndicator(link: HTMLElement | null, instant = false) {
+        if (!navIndicator) return;
+        activeNavLink = link;
+        if (!link) {
+          navIndicator.style.opacity = '0';
+          return;
+        }
+        const nav = link.parentElement;
+        if (nav && nav.scrollWidth > nav.clientWidth + 2) {
+          nav.scrollTo({
+            left: link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2,
+            behavior: instant || reducedMotion ? 'auto' : 'smooth',
+          });
+        }
+        navIndicator.style.transition =
+          instant || !indicatorReady || reducedMotion
+            ? 'none'
+            : 'left 0.28s cubic-bezier(0.22,1,0.36,1), width 0.28s cubic-bezier(0.22,1,0.36,1), opacity 0.2s ease';
+        navIndicator.style.top = `${link.offsetTop}px`;
+        navIndicator.style.height = `${link.offsetHeight}px`;
+        navIndicator.style.left = `${link.offsetLeft}px`;
+        navIndicator.style.width = `${link.offsetWidth}px`;
+        navIndicator.style.opacity = '1';
+        indicatorReady = true;
+      }
+
+      window.addEventListener('resize', () => {
+        if (activeNavLink) setNavIndicator(activeNavLink, true);
+        if (window.innerWidth >= 768 && mobileMenuOpen) setMobileMenu(false);
+      }, { passive: true });
+
+      function syncMotionBtn(isReduced: boolean) {
+        motionBtns.forEach((btn) => {
+          btn.setAttribute('aria-pressed', isReduced ? 'true' : 'false');
+          btn.classList.toggle('bg-amber-100', isReduced);
+          btn.classList.toggle('border-amber-400', isReduced);
+        });
+        motionLabels.forEach((label) => {
+          label.textContent = isReduced ? 'Hemat' : 'Animasi';
+        });
+      }
+      syncMotionBtn(reducedMotion);
+
+      function updateProgress() {
+        if (!progressBar) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        progressBar.style.width = `${pct.toFixed(2)}%`;
+      }
+
+      function setActiveNav(id: string) {
+        navLinks.forEach((link) => {
+          const active = link.getAttribute('data-nav-link') === id;
+          link.classList.toggle('text-white', active);
+          link.classList.toggle('text-slate-700', !active);
+          link.classList.toggle('hover:bg-slate-900/10', !active);
+          if (active) setNavIndicator(link);
+        });
+        mobileNavLinks.forEach((link) => {
+          const active = link.getAttribute('data-mobile-nav-link') === id;
+          link.classList.toggle('bg-slate-900', active);
+          link.classList.toggle('text-white', active);
+          link.classList.toggle('bg-white/85', !active);
+          link.classList.toggle('text-slate-800', !active);
+          link.classList.toggle('border', !active);
+          link.classList.toggle('border-slate-900/8', !active);
+          if (active) {
+            const label = link.getAttribute('data-mobile-label');
+            if (label) updateMobileSectionLabel(label);
+          }
+        });
+      }
+
+      const initialLink = navLinks.find((l) => l.classList.contains('text-white'));
+      if (initialLink) setNavIndicator(initialLink, true);
+      navLinks.forEach((l) => l.classList.remove('bg-slate-900'));
+
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      const trackedIds = ['cover', 'tentang', 'keahlian', 'organisasi', 'proyek-unggulan', 'sertifikat', 'karya'];
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && entry.target.id) {
+              setActiveNav(entry.target.id);
+            }
+          });
+        },
+        { rootMargin: '-30% 0px -55% 0px' }
+      );
+      trackedIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) sectionObserver.observe(el);
+      });
+
+      const win = window as unknown as {
+        __aztLandedAtBottom?: boolean;
+        __aztScrollTo?: (hash: string) => void;
+      };
+      if (document.documentElement.hasAttribute('data-from-contact') || win.__aztLandedAtBottom) {
+        const bottomY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo({ top: bottomY, behavior: 'auto' });
+        document.documentElement.removeAttribute('data-from-contact');
+      }
+
+      win.__aztScrollTo = (hash: string) => {
+        const dest = document.querySelector(hash) as HTMLElement | null;
+        dest?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+      };
+
+      document.addEventListener('click', (e) => {
+        const anchor = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+        if (!anchor) return;
+        const href = anchor.getAttribute('href');
+        if (!href || href === '#') return;
+        const dest = document.querySelector(href) as HTMLElement | null;
+        if (!dest) return;
+        e.preventDefault();
+        win.__aztScrollTo?.(href);
+      });
+
+      let killMotion: (() => void) | null = null;
+      let motionBooted = false;
+
+      async function bootMotion() {
+        if (motionBooted || reducedMotion) return;
+        motionBooted = true;
+        const isDesktop = window.innerWidth >= 768;
+
+        if (!isDesktop) {
+          const { initCinematic } = await import('../scripts/cinematic');
+          initCinematic(null);
+          return;
+        }
+
+        const [{ default: gsap }, { ScrollTrigger }, { initCinematic }] = await Promise.all([
+          import('gsap'),
+          import('gsap/ScrollTrigger'),
+          import('../scripts/cinematic'),
+        ]);
+        gsap.registerPlugin(ScrollTrigger);
+        ScrollTrigger.config({ ignoreMobileResize: true });
+
+        const useLenis = window.innerWidth >= 1024 && window.matchMedia('(pointer: fine)').matches;
+        let lenis: import('lenis').default | null = null;
+        if (useLenis) {
+          const [{ default: Lenis }] = await Promise.all([import('lenis'), import('lenis/dist/lenis.css')]);
+          lenis = new Lenis({
+            duration: 1.0,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+          });
+          if (win.__aztLandedAtBottom) {
+            lenis.scrollTo(Math.max(0, document.documentElement.scrollHeight - window.innerHeight), { immediate: true });
+          }
+          lenis.on('scroll', () => {
+            ScrollTrigger.update();
+            updateProgress();
+          });
+          gsap.ticker.add((time) => lenis!.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+          win.__aztScrollTo = (hash: string) => {
+            const dest = document.querySelector(hash) as HTMLElement | null;
+            if (dest) lenis!.scrollTo(dest, { offset: -72 });
+          };
+        } else {
+          window.addEventListener('scroll', () => ScrollTrigger.update(), { passive: true });
+        }
+
+        // Single-block section reveals
+        const revealItems = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+        if (revealItems.length) {
+          gsap.set(revealItems, { y: 40 });
+          ScrollTrigger.batch(revealItems, {
+            start: 'top 88%',
+            once: true,
+            onEnter: (batch) => {
+              const pending = (batch as HTMLElement[]).filter((el) => !el.classList.contains('is-revealed'));
+              if (!pending.length) return;
+              gsap.to(pending, {
+                opacity: 1,
+                y: 0,
+                duration: 0.85,
+                stagger: 0.08,
+                ease: 'expo.out',
+                onComplete: () => pending.forEach((el) => el.classList.add('is-revealed')),
+              });
+            },
+          });
+        }
+
+        // Smooth child-card stagger cascades
+        document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((container) => {
+          const children = Array.from(container.children) as HTMLElement[];
+          if (!children.length) return;
+          gsap.set(children, { y: 48, scale: 0.96 });
+          ScrollTrigger.create({
+            trigger: container,
+            start: 'top 88%',
+            once: true,
+            onEnter: () => {
+              if (container.classList.contains('is-revealed')) return;
+              gsap.to(children, {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.85,
+                stagger: 0.07,
+                ease: 'expo.out',
+                onComplete: () => container.classList.add('is-revealed'),
+              });
+            },
+          });
+        });
+
+        // Right-to-left horizontal track glide on scroll (certificates showcase)
+        document.querySelectorAll<HTMLElement>('[data-slide-rtl-track]').forEach((track) => {
+          const section = track.closest('section') || track;
+          gsap.fromTo(
+            track,
+            { x: () => Math.min(280, window.innerWidth * 0.25) },
+            {
+              x: () => {
+                const containerW = track.parentElement?.clientWidth || window.innerWidth;
+                const overflow = Math.max(240, track.scrollWidth - containerW + 64);
+                return -overflow;
+              },
+              ease: 'none',
+              scrollTrigger: {
+                trigger: section,
+                start: 'top 95%',
+                end: 'bottom 20%',
+                scrub: 0.75,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        });
+
+        // Progressive vertical road fill inside #organisasi
+        document.querySelectorAll<HTMLElement>('[data-org-road-fill]').forEach((fill) => {
+          const road = fill.closest('#organisasi') || fill.parentElement;
+          if (!road) return;
+          gsap.to(fill, {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: { trigger: road, start: 'top 65%', end: 'bottom 75%', scrub: 0.5 },
+          });
+        });
+
+        // Animated wire pulse inside SSO architecture diagram
+        const ssoWires = document.querySelectorAll<SVGPathElement>('[data-sso-flow]');
+        if (ssoWires.length) {
+          gsap.to(ssoWires, { strokeDashoffset: -24, duration: 1.1, repeat: -1, ease: 'none' });
+        }
+
+        // Multi-layer Hero scroll parallax
+        document.querySelectorAll<HTMLElement>('[data-hero-parallax]').forEach((layer) => {
+          const deltaY = Number(layer.getAttribute('data-hero-parallax') || '0');
+          if (!deltaY) return;
+          gsap.to(layer, {
+            y: deltaY,
+            ease: 'none',
+            scrollTrigger: { trigger: '#cover', start: 'top top', end: 'bottom top', scrub: true },
+          });
+        });
+
+        // Uniform section scroll parallax across all remaining sections
+        document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((layer) => {
+          const deltaY = Number(layer.getAttribute('data-parallax') || '0');
+          const section = layer.closest('section');
+          if (!deltaY || !section) return;
+          gsap.fromTo(
+            layer,
+            { y: -deltaY * 0.5 },
+            {
+              y: deltaY * 0.5,
+              ease: 'none',
+              scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: true },
+            }
+          );
+        });
+
+        initCinematic(lenis);
+
+        const refreshTriggers = () => ScrollTrigger.refresh();
+        window.addEventListener('azt:layout-change', refreshTriggers);
+
+        killMotion = () => {
+          window.removeEventListener('azt:layout-change', refreshTriggers);
+          ScrollTrigger.getAll().forEach((st) => st.kill());
+          gsap.globalTimeline.clear();
+          lenis?.destroy();
+        };
+      }
+
+      if (!reducedMotion) {
+        if (document.documentElement.classList.contains('curtain-cover')) {
+          bootMotion();
+        } else {
+          const triggerBoot = () => {
+            bootMotion();
+            window.removeEventListener('pointerdown', triggerBoot);
+            window.removeEventListener('touchstart', triggerBoot);
+            window.removeEventListener('keydown', triggerBoot);
+          };
+          window.addEventListener('pointerdown', triggerBoot, { once: true, passive: true });
+          window.addEventListener('touchstart', triggerBoot, { once: true, passive: true });
+          window.addEventListener('keydown', triggerBoot, { once: true, passive: true });
+
+          const schedule = () => {
+            if ('requestIdleCallback' in window) {
+              window.requestIdleCallback(() => bootMotion(), { timeout: 1400 });
+            } else {
+              window.setTimeout(() => bootMotion(), 220);
+            }
+          };
+          if (document.readyState === 'complete') schedule();
+          else window.addEventListener('load', schedule, { once: true });
+        }
+      } else {
+        document.querySelectorAll<HTMLElement>('[data-reveal], [data-stagger], [data-hero-item]').forEach((el) => {
+          el.classList.add('is-revealed');
+        });
+      }
+
+      // Motion toggle control (navbar + mobile drawer + Cmd+K)
+      motionBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextReduced = !document.documentElement.classList.contains('reduce-motion');
+          try {
+            localStorage.setItem('azt-reduce-motion', nextReduced ? '1' : '0');
+          } catch (e) {}
+          if (nextReduced) {
+            document.documentElement.classList.add('reduce-motion');
+            document.documentElement.classList.remove('reveal-ready', 'curtain-cover');
+            killMotion?.();
+            document.querySelectorAll<HTMLElement>('[data-reveal], [data-stagger] > *, [data-hero-item], [data-slide-rtl-track], [data-org-road-fill]').forEach((el) => {
+              el.style.opacity = '';
+              el.style.transform = '';
+            });
+            syncMotionBtn(true);
+          } else {
+            window.location.reload();
+          }
+        });
+      });
+
+      // Interactive SSO Architecture Node Inspector (#bagian-1)
+      const ssoDetails: Record<string, { badge: string; title: string; desc: string }> = {
+        portal: {
+          badge: 'PORTAL GATEWAY',
+          title: 'Portal Akademik (portal-api):',
+          desc: 'Gerbang masuk terproteksi FastAPI + CAPTCHA audio formant synthesis & countdown untuk mencegah brute-force.',
+        },
+        idp: {
+          badge: 'IDENTITY SERVER',
+          title: 'Identity Server (Central Directory):',
+          desc: 'Validasi kredensial Argon2id, manajemen sesi Redis, serta penerbitan token SSO lintas 6 layanan kampus.',
+        },
+        apps: {
+          badge: '6 MICROAPPS SSO',
+          title: 'Ekosistem Microapps Terhubung:',
+          desc: 'Integrasi SSO v1.1 ke SISKA, TERAS SC, CampusFix, SUKA-Ketemu, Box-Archive, dan PaaS lewat reverse proxy Caddy.',
+        },
+      };
+      const ssoNodes = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-sso-node]'));
+      const ssoBadge = document.getElementById('sso-inspector-badge');
+      const ssoTitle = document.getElementById('sso-inspector-title');
+      const ssoDesc = document.getElementById('sso-inspector-desc');
+      ssoNodes.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-sso-node') || 'idp';
+          const info = ssoDetails[key];
+          if (!info) return;
+          ssoNodes.forEach((n) => {
+            const active = n === btn;
+            n.setAttribute('aria-pressed', active ? 'true' : 'false');
+            n.className =
+              'sso-node rounded-xl p-3 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E6FA8] ' +
+              (active
+                ? 'border-2 border-[#1E6FA8] bg-[#EEF4F9]'
+                : 'border border-slate-200 bg-[#F8FAFC] hover:bg-slate-100/80');
+          });
+          if (ssoBadge) ssoBadge.textContent = info.badge;
+          if (ssoTitle) ssoTitle.textContent = info.title;
+          if (ssoDesc) ssoDesc.textContent = info.desc;
+        });
+      });
+    </script>
+
+    <style>
+      #mobile-nav-drawer {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+        visibility: hidden;
+        pointer-events: none;
+        transform-origin: top center;
+        transition:
+          grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 200ms ease,
+          transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0s linear 260ms;
+      }
+
+      #mobile-nav-drawer[data-open='true'] {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        visibility: visible;
+        pointer-events: auto;
+        transition:
+          grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 220ms ease,
+          transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0s;
+      }
+
+      @media (min-width: 768px) {
+        #mobile-nav-drawer {
+          display: none !important;
+        }
+      }
+    </style>
+  </body>
+</html>

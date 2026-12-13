@@ -1,0 +1,185 @@
+---
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className = 'size-6' } = Astro.props;
+const key = name.toLowerCase();
+
+const logoMap: Record<string, string> = {
+  uin: '/logo/uin.png',
+  'uin sunan kalijaga': '/logo/uin.png',
+  uinic: '/logo/uinic.png',
+  uin7: '/logo/uinic.png',
+  info: '/logo/infonic.jpg',
+  infonic: '/logo/infonic.jpg',
+  sma3: '/logo/smanti.png',
+  smanti: '/logo/mpk.jpg',
+  hmps: '/logo/hmps.jpg',
+  sem: '/logo/hmps.jpg',
+  mpk: '/logo/mpk.jpg',
+  pramuka: '/logo/pramuka.jpg',
+  da: '/logo/pramuka.jpg',
+  prmd: '/logo/permadani.jpg',
+  permadani: '/logo/permadani.jpg',
+  mubes: '/logo/permadani.jpg',
+  sc: '/logo/scit.jpg',
+  scit: '/logo/scit.jpg',
+};
+
+const logoSrc = logoMap[key];
+---
+
+{logoSrc ? (
+  <img
+    src={logoSrc}
+    alt=""
+    width="48"
+    height="48"
+    loading="lazy"
+    decoding="async"
+    class={`${className} rounded-full object-cover`}
+  />
+) : key.includes('typescript') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <rect width="24" height="24" rx="4" fill="#3178C6" />
+    <path d="M13.5 11.2H10.8V19H8.8V11.2H6.1V9.5H13.5V11.2ZM14.6 17.1C15.2 17.4 16 17.6 16.8 17.6C17.7 17.6 18.2 17.2 18.2 16.7C18.2 16.1 17.7 15.8 16.6 15.4C15.1 14.8 14.2 14 14.2 12.6C14.2 11 15.5 9.8 17.6 9.8C18.6 9.8 19.3 10 19.9 10.3L19.3 11.9C18.9 11.7 18.3 11.4 17.5 11.4C16.7 11.4 16.2 11.8 16.2 12.3C16.2 12.9 16.8 13.2 17.9 13.6C19.5 14.2 20.3 15.1 20.3 16.5C20.3 18.2 19 19.4 16.7 19.4C15.6 19.4 14.6 19.1 14.1 18.8L14.6 17.1Z" fill="white" />
+  </svg>
+) : key.includes('python') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M11.9 2C7.8 2 8.1 3.8 8.1 3.8V5.7H12V6.3H6.5C6.5 6.3 3 5.9 3 10.2C3 14.5 6 14.3 6 14.3H7.8V12.2C7.8 12.2 7.7 9.2 10.7 9.2H14.5C14.5 9.2 16.9 9.2 16.9 6.9V4.2C16.9 4.2 17.3 2 11.9 2ZM9.9 3.3C10.3 3.3 10.7 3.6 10.7 4.1C10.7 4.5 10.3 4.8 9.9 4.8C9.5 4.8 9.1 4.5 9.1 4.1C9.1 3.6 9.5 3.3 9.9 3.3Z" fill="#3776AB" />
+    <path d="M12.1 22C16.2 22 15.9 20.2 15.9 20.2V18.3H12V17.7H17.5C17.5 17.7 21 18.1 21 13.8C21 9.5 18 9.7 18 9.7H16.2V11.8C16.2 11.8 16.3 14.8 13.3 14.8H9.5C9.5 14.8 7.1 14.8 7.1 17.1V19.8C7.1 19.8 6.7 22 12.1 22ZM14.1 20.7C13.7 20.7 13.3 20.4 13.3 19.9C13.3 19.5 13.7 19.2 14.1 19.2C14.5 19.2 14.9 19.5 14.9 19.9C14.9 20.4 14.5 20.7 14.1 20.7Z" fill="#FFD43B" />
+  </svg>
+) : key.includes('next') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" fill="#111827" />
+    <path d="M8.5 16.5V7.5L17.2 18.7" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M15.5 7.5V13.5" stroke="white" stroke-width="1.8" stroke-linecap="round" />
+  </svg>
+) : key.includes('react') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="2.1" fill="#0EA5E9" />
+    <ellipse cx="12" cy="12" rx="10" ry="3.8" stroke="#0EA5E9" stroke-width="1.4" />
+    <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(60 12 12)" stroke="#0EA5E9" stroke-width="1.4" />
+    <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(120 12 12)" stroke="#0EA5E9" stroke-width="1.4" />
+  </svg>
+) : key.includes('fastapi') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" fill="#059669" />
+    <path d="M13 5L7.5 13H11.5L10.5 19L16.5 11H12.5L13 5Z" fill="white" />
+  </svg>
+) : key.includes('flutter') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M14.3 2L4.5 11.8L7.5 14.8L20.3 2H14.3Z" fill="#47C5FB" />
+    <path d="M14.3 11L9 16.3L12 19.3L20.3 11H14.3Z" fill="#47C5FB" />
+    <path d="M12 19.3L14.3 21.6H20.3L15 16.3L12 19.3Z" fill="#00569E" />
+    <path d="M9 16.3L12 13.3L15 16.3L12 19.3L9 16.3Z" fill="#00B5F8" />
+  </svg>
+) : key.includes('unity') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 2L20.5 6.8V16.8L12 21.6L3.5 16.8V6.8L12 2Z" stroke="#1F2937" stroke-width="2" stroke-linejoin="round" />
+    <path d="M12 2V11.8M12 11.8L20.5 16.8M12 11.8L3.5 16.8" stroke="#1F2937" stroke-width="1.8" />
+  </svg>
+) : key.includes('postgres') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <ellipse cx="12" cy="6.5" rx="7.5" ry="3.2" fill="#336791" />
+    <path d="M4.5 6.5V12C4.5 13.8 7.9 15.2 12 15.2C16.1 15.2 19.5 13.8 19.5 12V6.5" stroke="#336791" stroke-width="1.8" />
+    <path d="M4.5 12V17.5C4.5 19.3 7.9 20.7 12 20.7C16.1 20.7 19.5 19.3 19.5 17.5V12" stroke="#336791" stroke-width="1.8" />
+  </svg>
+) : key.includes('supabase') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M13.3 21.2C12.7 22 11.5 21.5 11.5 20.5V13.5H19.4C20.7 13.5 21.4 15 20.6 16L13.3 21.2Z" fill="#3ECF8E" />
+    <path d="M10.7 2.8C11.3 2 12.5 2.5 12.5 3.5V10.5H4.6C3.3 10.5 2.6 9 3.4 8L10.7 2.8Z" fill="#15803D" />
+  </svg>
+) : key.includes('firebase') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M5 17.8L7.2 3.8C7.3 3.2 8.1 3 8.4 3.5L11.2 8.6L5 17.8Z" fill="#FFA000" />
+    <path d="M5 17.8L13.5 9.2L15.4 5.5C15.7 5 16.4 5 16.7 5.5L19 17.8L12 21.6L5 17.8Z" fill="#F57C00" />
+    <path d="M5 17.8L12.1 10.8L19 17.8L12 21.6L5 17.8Z" fill="#FFCA28" />
+  </svg>
+) : key.includes('docker') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <rect x="4" y="10" width="3" height="2.6" fill="#2496ED" />
+    <rect x="7.6" y="10" width="3" height="2.6" fill="#2496ED" />
+    <rect x="11.2" y="10" width="3" height="2.6" fill="#2496ED" />
+    <rect x="7.6" y="6.8" width="3" height="2.6" fill="#2496ED" />
+    <rect x="11.2" y="6.8" width="3" height="2.6" fill="#2496ED" />
+    <path d="M2 13.5H18.5C20 13.5 21.3 12.6 22 11.2C21 10.7 19.7 10.7 19 11.1C18.7 10.1 17.8 9.4 16.8 9.2C16.2 10.5 16.4 12 17.2 13H2C2.3 17 5.8 19.5 10.8 19.5C16.4 19.5 20.5 16.6 21.5 13.5" fill="#2496ED" />
+  </svg>
+) : key.includes('github') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="#18181B" aria-hidden="true">
+    <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.74-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.71 1.03 1.62 1.03 2.74 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z" />
+  </svg>
+) : key.includes('mongo') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 2.5C12 2.5 7 7.6 7 13C7 16.5 9.2 19.2 11.5 20.3V22H12.5V20.3C14.8 19.2 17 16.5 17 13C17 7.6 12 2.5 12 2.5Z" fill="#16A34A" />
+    <path d="M12 2.5V20.3C14.8 19.2 17 16.5 17 13C17 7.6 12 2.5 12 2.5Z" fill="#15803D" />
+  </svg>
+) : key.includes('tailwind') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 6C8.8 6 6.8 7.6 6 10.8C7.2 9.2 8.6 8.6 10.2 9C11.1 9.2 11.7 9.9 12.4 10.6C13.5 11.7 14.8 13 17.5 13C20.7 13 22.7 11.4 23.5 8.2C22.3 9.8 20.9 10.4 19.3 10C18.4 9.8 17.8 9.1 17.1 8.4C16 7.3 14.7 6 12 6ZM6.5 13C3.3 13 1.3 14.6 0.5 17.8C1.7 16.2 3.1 15.6 4.7 16C5.6 16.2 6.2 16.9 6.9 17.6C8 18.7 9.3 20 12 20C15.2 20 17.2 18.4 18 15.2C16.8 16.8 15.4 17.4 13.8 17C12.9 16.8 12.3 16.1 11.6 15.4C10.5 14.3 9.2 13 6.5 13Z" fill="#0284C7" />
+  </svg>
+) : key.includes('ai') || key.includes('llm') || key.includes('openai') || key.includes('gemini') || key === 'dfl' ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="#4F46E5" />
+    <circle cx="12" cy="12" r="2.2" fill="white" />
+  </svg>
+) : key.includes('onnx') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="8.5" stroke="#0F766E" stroke-width="2" />
+    <circle cx="12" cy="12" r="3.5" fill="#0F766E" />
+    <circle cx="18.5" cy="6.5" r="2" fill="#14B8A6" />
+  </svg>
+) : key.includes('esp32') || key.includes('iot') || key.includes('mqtt') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <rect x="6" y="6" width="12" height="12" rx="2" fill="#B45309" />
+    <rect x="9" y="9" width="6" height="6" rx="1" fill="#FDE68A" />
+    <path d="M9 2V6M15 2V6M9 18V22M15 18V22M2 9H6M2 15H6M18 9H22M18 15H22" stroke="#B45309" stroke-width="2" stroke-linecap="round" />
+  </svg>
+) : key.includes('processing') || key.includes('three') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <polygon points="12,3 21,8 21,16 12,21 3,16 3,8" stroke="#1D4ED8" stroke-width="2" fill="#DBEAFE" />
+    <polyline points="3,8 12,13 21,8" stroke="#1D4ED8" stroke-width="1.8" />
+    <line x1="12" y1="13" x2="12" y2="21" stroke="#1D4ED8" stroke-width="1.8" />
+  </svg>
+) : key.includes('media') || key.includes('design') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="9" cy="6" r="3" fill="#F24E1E" />
+    <circle cx="15" cy="6" r="3" fill="#FF7262" />
+    <circle cx="9" cy="12" r="3" fill="#A259FF" />
+    <circle cx="15" cy="12" r="3" fill="#1ABCFE" />
+    <circle cx="9" cy="18" r="3" fill="#0ACF83" />
+  </svg>
+) : key.includes('uin') || key.includes('campus') || key.includes('sso') || key.includes('my-suka') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 3L2 8l10 5 10-5-10-5z" />
+    <path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5" />
+  </svg>
+) : key.includes('sma') || key.includes('school') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 21h18" />
+    <path d="M5 21V7l7-4 7 4v14" />
+    <path d="M9 21v-6h6v6" />
+  </svg>
+) : key.includes('hmps') || key.includes('org') || key.includes('kkn') || key.includes('community') || key === 'sc' || key === 'da' || key === 'prmd' || key === 'mpk' ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  </svg>
+) : key.includes('award') || key.includes('uinic') ? (
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+    <path d="M4 22h16" />
+    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+  </svg>
+) : (
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 2l3 6.2 6.8 1-4.9 4.8 1.2 6.8L12 17.6 5.9 20.8l1.2-6.8L2.2 9.2l6.8-1L12 2z" />
+  </svg>
+)}

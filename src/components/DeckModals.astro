@@ -1,0 +1,631 @@
+---
+import { ALL_COMMITTEE_ROWS, CERTIFICATES, PROJECTS, TIMELINE_BLOCKS } from '../data/master-portfolio';
+
+const certList = CERTIFICATES.map((c) => ({
+  image: c.image,
+  title: `${c.title} — ${c.subtitle} (${c.credentialNo})`,
+  short: c.title,
+}));
+
+const filterTabs = [
+  { key: 'all', label: 'Semua (36)' },
+  { key: 'bagian-1', label: 'Bagian 1 · Kampus & SI' },
+  { key: 'bagian-2', label: 'Bagian 2 · AI & Data' },
+  { key: 'bagian-3', label: 'Bagian 3 · Mobile, PWA & Web' },
+  { key: 'bagian-4', label: 'Bagian 4 · Game, IoT & KKN' },
+] as const;
+
+const sortedProjects = [...PROJECTS].sort((a, b) => a.no - b.no);
+---
+
+<!-- 1. Project Detail Modal -->
+<dialog id="project-modal" data-lenis-prevent class="deck-dialog" aria-labelledby="pm-title">
+  <div class="flex flex-col max-h-[calc(100dvh-2rem)] overflow-hidden">
+    <header class="shrink-0 px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-4 bg-slate-50">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span id="pm-index" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white"></span>
+          <span id="pm-category" class="text-xs font-bold text-slate-600"></span>
+        </div>
+        <h2 id="pm-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight"></h2>
+      </div>
+      <button
+        type="button"
+        data-close-dialog="project-modal"
+        aria-label="Tutup detail proyek"
+        class="size-9 shrink-0 rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer flex items-center justify-center focus-visible:outline-2 focus-visible:outline-slate-900"
+      >
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div data-lenis-prevent class="p-5 sm:p-6 flex-1 min-h-0 overflow-y-auto overscroll-contain flex flex-col gap-4">
+      <div id="pm-image-wrap" class="hidden rounded-lg overflow-hidden border border-slate-200 bg-slate-100 max-h-[260px]">
+        <img id="pm-image" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+
+      <div id="pm-meta-row" class="flex flex-wrap gap-2"></div>
+
+      <p id="pm-summary" class="text-sm text-slate-800 leading-relaxed"></p>
+
+      <div id="pm-highlights-wrap" class="hidden">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+          Kontribusi &amp; Fitur Utama
+        </h3>
+        <ul id="pm-highlights" class="flex flex-col gap-1.5 text-xs sm:text-[13px] text-slate-700 list-disc pl-5 leading-relaxed"></ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Teknologi &amp; Area</h3>
+        <div id="pm-tech" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <p id="pm-note" class="hidden text-xs font-medium text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2"></p>
+    </div>
+
+    <footer id="pm-actions" class="shrink-0 px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-end gap-2"></footer>
+  </div>
+</dialog>
+
+<!-- 2. Certificate / Documentation Lightbox Modal -->
+<dialog id="cert-modal" data-lenis-prevent class="deck-dialog" aria-labelledby="cm-title">
+  <div class="flex flex-col max-h-[calc(100dvh-2rem)] overflow-hidden">
+    <header class="shrink-0 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-4 bg-slate-50">
+      <div class="min-w-0 flex items-center gap-2.5">
+        <span id="cm-counter" class="shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-[#1E6FA8]/10 text-[#1E6FA8]">
+          1 / {certList.length}
+        </span>
+        <h2 id="cm-title" class="text-sm sm:text-base font-extrabold text-slate-900 truncate"></h2>
+      </div>
+      <button
+        type="button"
+        data-close-dialog="cert-modal"
+        aria-label="Tutup pratinjau sertifikat"
+        class="size-9 shrink-0 rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer flex items-center justify-center focus-visible:outline-2 focus-visible:outline-slate-900"
+      >
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+    <div data-lenis-prevent class="p-4 bg-slate-100 overflow-y-auto overscroll-contain flex items-center justify-center flex-1 min-h-0">
+      <img id="cm-image" src="" alt="" class="max-h-[58dvh] w-auto rounded shadow-md object-contain" />
+    </div>
+    <footer class="shrink-0 px-4 py-3 border-t border-slate-200 bg-white flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          id="cm-prev"
+          class="px-3.5 py-1.5 rounded-full border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+        >
+          ← Sebelumnya
+        </button>
+        <span class="font-mono text-[10px] text-slate-500 hidden sm:inline">Gunakan tombol atau klik thumbnail di bawah</span>
+        <button
+          type="button"
+          id="cm-next"
+          class="px-3.5 py-1.5 rounded-full bg-[#1E6FA8] hover:bg-[#195E90] text-xs font-bold text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+        >
+          Berikutnya →
+        </button>
+      </div>
+      <div class="flex items-center gap-2 overflow-x-auto pb-1" role="list" aria-label="Pilih sertifikat">
+        {certList.map((c, idx) => (
+          <button
+            type="button"
+            data-cm-thumb={idx}
+            title={c.short}
+            class="shrink-0 w-20 rounded-lg border-2 border-transparent bg-slate-100 p-0.5 cursor-pointer overflow-hidden hover:border-slate-300 transition-colors focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+          >
+            <img src={c.image} alt={c.short} width="80" height="60" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover rounded" />
+          </button>
+        ))}
+      </div>
+    </footer>
+  </div>
+</dialog>
+
+<!-- 3. Full Timeline & 16 Committees Modal -->
+<dialog id="records-modal" data-lenis-prevent class="deck-dialog" aria-labelledby="rm-title">
+  <div class="flex flex-col max-h-[calc(100dvh-2rem)] overflow-hidden">
+    <header class="shrink-0 px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-4 bg-slate-50">
+      <h2 id="rm-title" class="text-lg sm:text-xl font-extrabold text-slate-900">
+        Rekam Jejak Organisasi &amp; Kepanitiaan
+      </h2>
+      <button
+        type="button"
+        data-close-dialog="records-modal"
+        aria-label="Tutup rekam jejak"
+        class="size-9 shrink-0 rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer flex items-center justify-center focus-visible:outline-2 focus-visible:outline-slate-900"
+      >
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div class="shrink-0 px-5 pt-3 border-b border-slate-200 flex gap-2 bg-white">
+      <button
+        type="button"
+        data-records-tab="timeline"
+        class="px-3.5 py-2 text-xs font-bold border-b-2 border-slate-900 text-slate-900 cursor-pointer"
+      >
+        Timeline 2018–2026
+      </button>
+      <button
+        type="button"
+        data-records-tab="committees"
+        class="px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-900 cursor-pointer"
+      >
+        Daftar 17 Kepanitiaan &amp; Acara
+      </button>
+    </div>
+
+    <div data-lenis-prevent class="p-5 flex-1 min-h-0 overflow-y-auto overscroll-contain">
+      <div id="records-panel-timeline" class="flex flex-col gap-4">
+        {TIMELINE_BLOCKS.map((block) => (
+          <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#1E6FA8] text-white">
+                {block.period}
+              </span>
+              <h3 class="text-sm font-extrabold text-slate-900">{block.place}</h3>
+            </div>
+            <ul class="flex flex-col gap-1 text-xs text-slate-700 list-disc pl-5">
+              {block.items.map((line) => (
+                <li>{line}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div id="records-panel-committees" class="hidden overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-slate-300 text-slate-600">
+              <th class="py-2 pr-3 font-bold">Tahun</th>
+              <th class="py-2 pr-3 font-bold">Institusi</th>
+              <th class="py-2 pr-3 font-bold">Peran / Jabatan</th>
+              <th class="py-2 font-bold">Kegiatan</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ALL_COMMITTEE_ROWS.map((row) => (
+              <tr class="border-b border-slate-200/80 last:border-b-0">
+                <td class="py-2 pr-3 font-mono font-semibold text-slate-900 whitespace-nowrap">{row.year}</td>
+                <td class="py-2 pr-3 text-slate-600 whitespace-nowrap">{row.institution}</td>
+                <td class="py-2 pr-3 font-bold text-slate-900">{row.role}</td>
+                <td class="py-2 text-slate-700">{row.event}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- 4. Complete 36-Project Archive Explorer Modal -->
+<dialog id="archive-modal" data-lenis-prevent class="deck-dialog" aria-labelledby="am-title">
+  <div class="flex flex-col h-[min(740px,calc(100dvh-2rem))] overflow-hidden">
+    <header class="shrink-0 px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-4 bg-slate-50">
+      <div>
+        <h2 id="am-title" class="text-lg sm:text-xl font-extrabold text-slate-900">
+          Indeks Lengkap 36 Proyek (Master Portfolio)
+        </h2>
+        <p class="text-xs text-slate-600">
+          Klik proyek mana saja untuk melihat detail lengkap, demo, dan repository GitHub.
+        </p>
+      </div>
+      <button
+        type="button"
+        data-close-dialog="archive-modal"
+        aria-label="Tutup indeks 36 proyek"
+        class="size-9 shrink-0 rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer flex items-center justify-center focus-visible:outline-2 focus-visible:outline-slate-900"
+      >
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div class="shrink-0 px-5 pt-4 pb-3 border-b border-slate-200 bg-white flex flex-col gap-3">
+      <label class="relative block w-full">
+        <span class="sr-only">Cari proyek</span>
+        <input
+          type="search"
+          id="archive-search-input"
+          placeholder="Cari nama proyek, kategori, atau teknologi..."
+          class="w-full min-h-[38px] rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-500 focus:outline-2 focus:outline-[#1E6FA8]"
+        />
+      </label>
+
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter 36 proyek menurut bagian">
+        {filterTabs.map((tab, idx) => (
+          <button
+            type="button"
+            data-archive-tab={tab.key}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class={`px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#1E6FA8] ${
+              idx === 0 ? 'bg-[#1E6FA8] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div data-lenis-prevent class="p-5 flex-1 min-h-0 overflow-y-auto overscroll-contain">
+      <div id="archive-projects-grid" class="grid grid-cols-1 sm:grid-cols-2 content-start items-stretch gap-2.5">
+        {sortedProjects.map((proj) => (
+          <button
+            type="button"
+            data-open-project={proj.id}
+            data-part={proj.part}
+            data-search={`${proj.title} ${proj.category} ${proj.tech.join(' ')} ${proj.summary}`.toLowerCase()}
+            class="archive-item-card slide-card-interactive rounded-lg border border-slate-200 bg-[#FBF9F5] p-3 text-left cursor-pointer flex flex-col justify-between gap-2 focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">
+                  #{String(proj.no).padStart(2, '0')}
+                </span>
+                <span class="text-[10px] font-semibold text-slate-500 truncate">{proj.category}</span>
+              </div>
+              <p class="text-sm font-extrabold text-slate-900 leading-snug">{proj.title}</p>
+              <p class="text-[11px] text-slate-600 line-clamp-2 mt-0.5">{proj.summary}</p>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              {proj.tech.slice(0, 3).map((t) => (
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-700">
+                  {t}
+                </span>
+              ))}
+              {proj.tech.length > 3 && (
+                <span class="font-mono text-[10px] px-1.5 py-0.5 text-slate-500">+{proj.tech.length - 3}</span>
+              )}
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <p id="archive-empty-msg" class="hidden text-center text-xs font-semibold text-slate-500 py-6">
+        Tidak ada proyek yang cocok dengan pencarian tersebut.
+      </p>
+    </div>
+  </div>
+</dialog>
+
+<script id="master-projects-json" type="application/json" set:html={JSON.stringify(PROJECTS)}></script>
+
+<div id="cert-data-json" data-certs={JSON.stringify(certList)} class="hidden"></div>
+
+<script is:inline>
+  (function () {
+    var jsonEl = document.getElementById('master-projects-json');
+    var projects = jsonEl ? JSON.parse(jsonEl.textContent || '[]') : [];
+    var projectMap = {};
+    projects.forEach(function (p) {
+      projectMap[p.id] = p;
+    });
+
+    var lastTrigger = null;
+
+    function openDialog(dlg, triggerEl) {
+      if (!dlg || typeof dlg.showModal !== 'function') return;
+      lastTrigger = triggerEl || document.activeElement;
+      dlg.showModal();
+    }
+
+    function setupDialogClose(id) {
+      var dlg = document.getElementById(id);
+      if (!dlg) return;
+      dlg.addEventListener('click', function (e) {
+        if (e.target === dlg) dlg.close();
+      });
+      dlg.addEventListener('close', function () {
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+          lastTrigger = null;
+        }
+      });
+    }
+
+    ['project-modal', 'cert-modal', 'records-modal', 'archive-modal'].forEach(setupDialogClose);
+
+    document.querySelectorAll('[data-close-dialog]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-close-dialog');
+        var dlg = targetId ? document.getElementById(targetId) : null;
+        if (dlg && dlg.open) dlg.close();
+      });
+    });
+
+    var pm = document.getElementById('project-modal');
+    var pmIndex = document.getElementById('pm-index');
+    var pmCat = document.getElementById('pm-category');
+    var pmTitle = document.getElementById('pm-title');
+    var pmImgWrap = document.getElementById('pm-image-wrap');
+    var pmImg = document.getElementById('pm-image');
+    var pmMeta = document.getElementById('pm-meta-row');
+    var pmSummary = document.getElementById('pm-summary');
+    var pmHighWrap = document.getElementById('pm-highlights-wrap');
+    var pmHigh = document.getElementById('pm-highlights');
+    var pmTech = document.getElementById('pm-tech');
+    var pmNote = document.getElementById('pm-note');
+    var pmActions = document.getElementById('pm-actions');
+
+    function appendBadge(container, text, cls) {
+      var span = document.createElement('span');
+      span.className = cls;
+      span.textContent = text;
+      container.appendChild(span);
+    }
+
+    function openProject(id, triggerEl) {
+      var p = projectMap[id];
+      if (!p || !pm) return;
+
+      var am = document.getElementById('archive-modal');
+      if (am && am.open) am.close();
+
+      pmIndex.textContent = '#' + String(p.no).padStart(2, '0');
+      pmCat.textContent = p.category;
+      pmTitle.textContent = p.title;
+      pmSummary.textContent = p.summary;
+
+      if (p.image) {
+        pmImg.src = p.image;
+        pmImg.alt = 'Tampilan proyek ' + p.title;
+        pmImgWrap.classList.remove('hidden');
+      } else {
+        pmImgWrap.classList.add('hidden');
+      }
+
+      pmMeta.innerHTML = '';
+      if (p.role) appendBadge(pmMeta, p.role, 'text-xs font-bold px-2.5 py-1 rounded bg-sky-50 text-sky-900 border border-sky-200');
+      if (p.commits) appendBadge(pmMeta, p.commits, 'font-mono text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-800 border border-slate-200');
+      if (p.award) appendBadge(pmMeta, p.award, 'text-xs font-bold px-2.5 py-1 rounded bg-amber-100 text-amber-900 border border-amber-300');
+      if (p.status) appendBadge(pmMeta, 'Status: ' + p.status, 'text-xs font-semibold px-2.5 py-1 rounded bg-sky-50 text-sky-900 border border-sky-200');
+
+      pmHigh.innerHTML = '';
+      if (p.highlights && p.highlights.length) {
+        p.highlights.forEach(function (h) {
+          var li = document.createElement('li');
+          li.textContent = h;
+          pmHigh.appendChild(li);
+        });
+        pmHighWrap.classList.remove('hidden');
+      } else {
+        pmHighWrap.classList.add('hidden');
+      }
+
+      pmTech.innerHTML = '';
+      (p.tech || []).forEach(function (t) {
+        appendBadge(pmTech, t, 'font-mono text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200');
+      });
+
+      if (p.note) {
+        pmNote.textContent = p.note;
+        pmNote.classList.remove('hidden');
+      } else {
+        pmNote.classList.add('hidden');
+      }
+
+      pmActions.innerHTML = '';
+      if (p.demoUrl) {
+        var aDemo = document.createElement('a');
+        aDemo.href = p.demoUrl;
+        aDemo.target = '_blank';
+        aDemo.rel = 'noopener noreferrer';
+        aDemo.className = 'px-4 py-2 rounded-lg bg-[#1E6FA8] text-white text-xs font-bold hover:bg-[#1A6399]';
+        aDemo.textContent = 'Buka Live Demo ↗';
+        pmActions.appendChild(aDemo);
+      }
+      if (p.repoUrl) {
+        var aRepo = document.createElement('a');
+        aRepo.href = p.repoUrl;
+        aRepo.target = '_blank';
+        aRepo.rel = 'noopener noreferrer';
+        aRepo.className = 'px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800';
+        aRepo.textContent = 'Repository GitHub ↗';
+        pmActions.appendChild(aRepo);
+      }
+      if (p.secondaryRepoUrl) {
+        var aRepo2 = document.createElement('a');
+        aRepo2.href = p.secondaryRepoUrl;
+        aRepo2.target = '_blank';
+        aRepo2.rel = 'noopener noreferrer';
+        aRepo2.className = 'px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs font-bold hover:bg-slate-100';
+        aRepo2.textContent = 'Repo Terkait ↗';
+        pmActions.appendChild(aRepo2);
+      }
+      if (!p.demoUrl && !p.repoUrl) {
+        var spanInfo = document.createElement('span');
+        spanInfo.className = 'text-xs text-slate-500';
+        spanInfo.textContent = 'Proyek arsip / offline — belum tersedia tautan publik.';
+        pmActions.appendChild(spanInfo);
+      }
+
+      openDialog(pm, triggerEl);
+    }
+
+    var cm = document.getElementById('cert-modal');
+    var cmTitle = document.getElementById('cm-title');
+    var cmImg = document.getElementById('cm-image');
+    var cmCounter = document.getElementById('cm-counter');
+    var cmPrev = document.getElementById('cm-prev');
+    var cmNext = document.getElementById('cm-next');
+    var cmThumbs = Array.prototype.slice.call(document.querySelectorAll('[data-cm-thumb]'));
+    var certDataEl = document.getElementById('cert-data-json');
+    var certs = [];
+    try {
+      certs = JSON.parse((certDataEl && certDataEl.getAttribute('data-certs')) || '[]');
+    } catch (e) {
+      certs = [];
+    }
+    var activeCertIdx = 0;
+
+    function setCertIndex(idx) {
+      if (!certs.length || !cmImg || !cmTitle) return;
+      activeCertIdx = ((idx % certs.length) + certs.length) % certs.length;
+      var c = certs[activeCertIdx];
+      cmImg.src = c.image;
+      cmImg.alt = c.title;
+      cmTitle.textContent = c.title;
+      if (cmCounter) cmCounter.textContent = (activeCertIdx + 1) + ' / ' + certs.length;
+      cmThumbs.forEach(function (thumb, i) {
+        var on = i === activeCertIdx;
+        thumb.classList.toggle('border-[#1E6FA8]', on);
+        thumb.classList.toggle('border-transparent', !on);
+        if (on && typeof thumb.scrollIntoView === 'function') {
+          thumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
+    }
+
+    function openCertByImg(img, title, triggerEl) {
+      var foundIdx = -1;
+      for (var i = 0; i < certs.length; i++) {
+        if (certs[i].image === img) {
+          foundIdx = i;
+          break;
+        }
+      }
+      if (foundIdx >= 0) {
+        setCertIndex(foundIdx);
+      } else if (cmImg && cmTitle) {
+        cmImg.src = img;
+        cmImg.alt = title || 'Sertifikat';
+        cmTitle.textContent = title || 'Sertifikat';
+      }
+      openDialog(cm, triggerEl);
+    }
+
+    if (cmPrev) {
+      cmPrev.addEventListener('click', function () { setCertIndex(activeCertIdx - 1); });
+    }
+    if (cmNext) {
+      cmNext.addEventListener('click', function () { setCertIndex(activeCertIdx + 1); });
+    }
+    cmThumbs.forEach(function (thumb) {
+      thumb.addEventListener('click', function () {
+        var idx = Number(thumb.getAttribute('data-cm-thumb') || '0');
+        setCertIndex(idx);
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!cm || !cm.open) return;
+      if (e.key === 'ArrowLeft') setCertIndex(activeCertIdx - 1);
+      else if (e.key === 'ArrowRight') setCertIndex(activeCertIdx + 1);
+    });
+
+    var rm = document.getElementById('records-modal');
+    var recordTabs = Array.prototype.slice.call(document.querySelectorAll('[data-records-tab]'));
+    var panelTimeline = document.getElementById('records-panel-timeline');
+    var panelCommittees = document.getElementById('records-panel-committees');
+
+    function switchRecordsTab(mode) {
+      recordTabs.forEach(function (t) {
+        var active = t.getAttribute('data-records-tab') === mode;
+        t.classList.toggle('border-slate-900', active);
+        t.classList.toggle('text-slate-900', active);
+        t.classList.toggle('border-transparent', !active);
+        t.classList.toggle('text-slate-500', !active);
+      });
+      if (panelTimeline) panelTimeline.classList.toggle('hidden', mode !== 'timeline');
+      if (panelCommittees) panelCommittees.classList.toggle('hidden', mode !== 'committees');
+    }
+
+    recordTabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        switchRecordsTab(t.getAttribute('data-records-tab') || 'timeline');
+      });
+    });
+
+    // Archive filter logic inside #archive-modal
+    var am = document.getElementById('archive-modal');
+    var archiveTabs = Array.prototype.slice.call(document.querySelectorAll('[data-archive-tab]'));
+    var archiveCards = Array.prototype.slice.call(document.querySelectorAll('.archive-item-card'));
+    var searchInput = document.getElementById('archive-search-input');
+    var emptyMsg = document.getElementById('archive-empty-msg');
+    var activePart = 'all';
+
+    function renderArchive() {
+      var query = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+      var visibleCount = 0;
+
+      archiveCards.forEach(function (card) {
+        var part = card.getAttribute('data-part') || '';
+        var haystack = card.getAttribute('data-search') || '';
+        var show = (activePart === 'all' || part === activePart) && (!query || haystack.indexOf(query) !== -1);
+        card.classList.toggle('hidden', !show);
+        if (show) visibleCount += 1;
+      });
+
+      if (emptyMsg) emptyMsg.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    archiveTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        activePart = tab.getAttribute('data-archive-tab') || 'all';
+        archiveTabs.forEach(function (t) {
+          var isOn = t === tab;
+          t.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+          t.classList.toggle('bg-[#1E6FA8]', isOn);
+          t.classList.toggle('text-white', isOn);
+          t.classList.toggle('bg-slate-100', !isOn);
+          t.classList.toggle('text-slate-700', !isOn);
+        });
+        renderArchive();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', renderArchive);
+    }
+
+    document.addEventListener('click', function (e) {
+      var target = e.target && e.target.closest
+        ? e.target.closest('[data-open-project], [data-open-cert-img], [data-open-timeline], [data-open-committees], [data-open-archive]')
+        : null;
+      if (!target) return;
+
+      var projectId = target.getAttribute('data-open-project');
+      if (projectId) {
+        openProject(projectId, target);
+        return;
+      }
+
+      var certImg = target.getAttribute('data-open-cert-img');
+      if (certImg && cm && cmImg && cmTitle) {
+        openCertByImg(certImg, target.getAttribute('data-open-cert-title') || 'Sertifikat', target);
+        return;
+      }
+
+      if (target.hasAttribute('data-open-timeline') && rm) {
+        switchRecordsTab('timeline');
+        openDialog(rm, target);
+        return;
+      }
+
+      if (target.hasAttribute('data-open-committees') && rm) {
+        switchRecordsTab('committees');
+        openDialog(rm, target);
+        return;
+      }
+
+      if (target.hasAttribute('data-open-archive') && am) {
+        openDialog(am, target);
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,337 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #FBF9F1;
+  --color-surface: #FFFFFF;
+  --color-cream: #FBF9F1;
+  --color-ink: #17202A;
+  --color-muted: #4B5563;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Montserrat", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #1E6FA8;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  html.lenis,
+  html.lenis body {
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-canvas);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Unified Full-Bleed Web Section (1 Section = 1 Standard Browser Viewport) */
+.band-section {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+.band-inner {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .band-inner {
+    padding-inline: 2.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .band-inner {
+    padding-inline: 3rem;
+  }
+}
+
+/* Smooth Bottom Crop Feather on Cutout Portraits (no dark shadow halo) */
+.cutout-pop {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, rgba(0, 0, 0, 0.7) 87%, rgba(0, 0, 0, 0.22) 95%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 76%, rgba(0, 0, 0, 0.7) 87%, rgba(0, 0, 0, 0.22) 95%, transparent 100%);
+}
+
+.cutout-pop-soft {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, rgba(0, 0, 0, 0.72) 88%, rgba(0, 0, 0, 0.24) 96%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, rgba(0, 0, 0, 0.72) 88%, rgba(0, 0, 0, 0.24) 96%, transparent 100%);
+}
+
+.slide-card-interactive {
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.slide-card-interactive:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .slide-card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.18);
+  }
+}
+
+/* Outlined gold display title on project cards (matching 4.webp) */
+.project-gold-title {
+  font-family: var(--font-display);
+  color: #F4C430;
+  text-shadow:
+    -1.2px -1.2px 0 #1A2E1A,
+    1.2px -1.2px 0 #1A2E1A,
+    -1.2px 1.2px 0 #1A2E1A,
+    1.2px 1.2px 0 #1A2E1A,
+    0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* Hide initial paint briefly when returning from /contact so Hero never flashes */
+html[data-from-contact="1"] body {
+  opacity: 0;
+}
+
+/* Subtle Scroll Reveal (opacity-only in CSS; keep Hero LCP immediately paintable) */
+html.reveal-ready [data-reveal]:not(.is-revealed),
+html.reveal-ready [data-stagger]:not(.is-revealed) > * {
+  opacity: 0;
+}
+
+#page-curtain .pc-layer {
+  clip-path: inset(100% 0 0 0);
+  will-change: clip-path;
+}
+
+html.curtain-cover #page-curtain .pc-layer {
+  clip-path: inset(0);
+}
+
+.is-hscroll {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  gap: 1.75rem;
+}
+
+.is-hscroll > * {
+  flex: 0 0 clamp(21rem, 30vw, 27rem);
+}
+
+/* Cursor-follow spotlight on interactive cards (--mx/--my set in cinematic.ts) */
+.slide-card-interactive:where(:not(.absolute):not(.fixed):not(.sticky)) {
+  position: relative;
+}
+
+.slide-card-interactive::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(233, 196, 45, 0.14), transparent 62%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .slide-card-interactive:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Mobile: featured projects become a swipeable snap carousel */
+@media (max-width: 1023px) {
+  .is-snap {
+    --snap-pad: 1.25rem;
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--snap-pad));
+    padding: 0.25rem var(--snap-pad) 0.75rem;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--snap-pad);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .is-snap::-webkit-scrollbar {
+    display: none;
+  }
+
+  .is-snap > * {
+    flex: 0 0 min(84%, 24rem);
+    scroll-snap-align: center;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .is-snap {
+    --snap-pad: 2.25rem;
+  }
+}
+
+/* Touch devices: comfortable tap targets for the navbar */
+@media (pointer: coarse) {
+  [data-nav-link] {
+    padding-block: 0.55rem;
+  }
+}
+
+/* Backdrop fades with the dialog (Motion animates the panel itself) */
+dialog::backdrop {
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+}
+
+dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Dialog modal polish */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog.deck-dialog {
+  margin: auto;
+  max-width: min(820px, calc(100vw - 2rem));
+  width: 100%;
+  max-height: calc(100dvh - 2rem);
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 12px;
+  padding: 0;
+  background: #FFFFFF;
+  color: var(--color-ink);
+  box-shadow: 0 28px 60px -12px rgba(15, 23, 42, 0.35);
+}
+
+dialog.deck-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+/* Print / Export PDF Mode */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body,
+  main {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .no-print,
+  #page-curtain,
+  body > header,
+  dialog {
+    display: none !important;
+  }
+
+  [data-reveal],
+  [data-stagger] > *,
+  [data-hero-item] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .band-section {
+    min-height: 0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal],
+  [data-stagger] > *,
+  [data-hero-item] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .slide-card-interactive,
+  .slide-card-interactive:hover,
+  .slide-card-interactive:active {
+    transition: none;
+    transform: none;
+  }
+}
+
+html.reduce-motion {
+  scroll-behavior: auto !important;
+}
+
+html.reduce-motion [data-reveal],
+html.reduce-motion [data-stagger] > *,
+html.reduce-motion [data-hero-item],
+html.reduce-motion [data-slide-rtl-track],
+html.reduce-motion [data-org-road-fill] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html.reduce-motion .marquee-track {
+  animation: none !important;
+  flex-wrap: wrap;
+  width: auto;
+}
+
+html.reduce-motion .slide-card-interactive,
+html.reduce-motion .slide-card-interactive:hover,
+html.reduce-motion .slide-card-interactive:active,
+html.reduce-motion * {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}

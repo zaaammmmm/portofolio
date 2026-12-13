@@ -1,0 +1,287 @@
+---
+import { PROFILE } from '../data/master-portfolio';
+
+interface Props {
+  isSubpage?: boolean;
+}
+
+const { isSubpage = false } = Astro.props;
+---
+
+<dialog
+  id="cmd-palette"
+  data-lenis-prevent
+  aria-label="Command palette cepat"
+  data-subpage={isSubpage ? '1' : '0'}
+  data-email={PROFILE.email}
+  data-github={PROFILE.githubUrl}
+  data-linkedin={PROFILE.linkedinUrl}
+  class="no-print p-0 bg-transparent border-0 w-[calc(100%-2rem)] max-w-lg m-auto overflow-visible backdrop:bg-slate-950/60 backdrop:backdrop-blur-xs"
+>
+  <div class="bg-[#FBF9F1] text-slate-900 rounded-2xl border border-slate-900/15 shadow-2xl overflow-hidden">
+    <!-- Top bar -->
+    <div class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider">
+        <span class="size-2 rounded-full bg-[#E9C42D] inline-block" aria-hidden="true"></span>
+        <span>AZT.CMD // COMMAND PALETTE</span>
+      </div>
+      <button
+        id="cmd-close"
+        type="button"
+        class="px-2 py-0.5 rounded bg-white/15 text-white font-mono text-[10px] font-bold uppercase cursor-pointer hover:bg-[#E9C42D] hover:text-slate-900 transition-colors"
+      >
+        ESC
+      </button>
+    </div>
+
+    <!-- Search Input -->
+    <div class="px-4 py-3 bg-white border-b border-slate-200 flex items-center gap-2.5">
+      <span class="font-mono text-sm font-bold text-[#2B8AC6]" aria-hidden="true">&gt;_</span>
+      <input
+        id="cmd-input"
+        type="search"
+        placeholder="Cari section, proyek, CV/Resume, atau aksi..."
+        autocomplete="off"
+        class="w-full bg-transparent text-slate-900 font-mono text-xs sm:text-sm placeholder:text-slate-400 focus:outline-none"
+      />
+    </div>
+
+    <!-- Command List -->
+    <ul id="cmd-list" data-lenis-prevent role="listbox" class="max-h-[320px] overflow-y-auto overscroll-contain divide-y divide-slate-200/70 bg-white">
+    </ul>
+
+    <!-- Footer hints -->
+    <div class="px-4 py-2 bg-[#F4F1E8] border-t border-slate-200 flex items-center justify-between font-mono text-[11px] text-slate-500">
+      <span>↑↓ Navigasi · ↵ Jalankan · Cmd/Ctrl+K</span>
+      <span id="cmd-feedback" class="text-[#1E6FA8] font-bold"></span>
+    </div>
+  </div>
+</dialog>
+
+<script is:inline>
+  (function () {
+    var dialog = document.getElementById('cmd-palette');
+    var input = document.getElementById('cmd-input');
+    var list = document.getElementById('cmd-list');
+    var closeBtn = document.getElementById('cmd-close');
+    var feedback = document.getElementById('cmd-feedback');
+    if (!dialog || !input || !list) return;
+
+    var isSubpage = dialog.getAttribute('data-subpage') === '1';
+    var email = dialog.getAttribute('data-email') || '';
+    var github = dialog.getAttribute('data-github') || '';
+    var linkedin = dialog.getAttribute('data-linkedin') || '';
+
+    var commands = [
+      { id: 'nav-hero', group: 'NAV', label: 'Ke Beranda / Hero', run: function () { goSection('#cover'); } },
+      { id: 'nav-about', group: 'NAV', label: 'Ke Tentang Saya & Pendidikan', run: function () { goSection('#tentang'); } },
+      { id: 'nav-skills', group: 'NAV', label: 'Ke Keahlian & Tech Stack', run: function () { goSection('#keahlian'); } },
+      { id: 'nav-org', group: 'NAV', label: 'Ke Pengalaman Organisasi', run: function () { goSection('#organisasi'); } },
+      { id: 'nav-comm', group: 'NAV', label: 'Ke Pengalaman Kepanitiaan', run: function () { goSection('#kepanitiaan'); } },
+      { id: 'nav-featured', group: 'NAV', label: 'Ke Proyek Engineering Unggulan', run: function () { goSection('#proyek-unggulan'); } },
+      { id: 'nav-certs', group: 'NAV', label: 'Ke Sertifikat Prestasi & Peran', run: function () { goSection('#sertifikat'); } },
+      { id: 'nav-archive', group: 'NAV', label: 'Ke Arsip & Indeks 36 Proyek', run: function () { goSection('#arsip'); } },
+      { id: 'nav-karya', group: 'NAV', label: 'Ke Rekam Jejak Karya (Bagian 1–4)', run: function () { goSection('#karya'); } },
+      { id: 'nav-resume', group: 'CV', label: 'Buka Resume / CV Template (/resume)', run: function () { (window.__aztNavigate ? window.__aztNavigate('/resume') : (window.location.href = '/resume')); } },
+      { id: 'nav-contact', group: 'NAV', label: 'Buka Halaman Kontak (/contact)', run: function () { (window.__aztNavigate ? window.__aztNavigate('/contact') : (window.location.href = '/contact')); } },
+      { id: 'mod-archive', group: 'MODAL', label: 'Buka Modal Indeks Lengkap 36 Proyek', run: function () { clickTrigger('[data-open-archive]', '/#arsip'); } },
+      { id: 'mod-timeline', group: 'MODAL', label: 'Buka Modal Timeline 2018–2026', run: function () { clickTrigger('[data-open-timeline]', '/#organisasi'); } },
+      { id: 'mod-comm', group: 'MODAL', label: 'Buka Modal 17 Kepanitiaan & Acara', run: function () { clickTrigger('[data-open-committees]', '/#kepanitiaan'); } },
+      {
+        id: 'act-email',
+        group: 'AKSI',
+        label: 'Salin Email (' + email + ')',
+        keepOpen: true,
+        run: function () {
+          if (navigator.clipboard && email) {
+            navigator.clipboard.writeText(email).then(function () {
+              if (feedback) feedback.textContent = 'TERUSALIN!';
+              setTimeout(function () {
+                if (feedback) feedback.textContent = '';
+                dialog.close();
+              }, 650);
+            });
+          }
+        },
+      },
+      {
+        id: 'act-motion',
+        group: 'AKSI',
+        label: 'Kurangi / Aktifkan Animasi (Hemat Data & RAM)',
+        run: function () {
+          var btn = document.querySelector('[data-motion-toggle]');
+          if (btn) btn.click();
+        },
+      },
+      {
+        id: 'act-print',
+        group: 'AKSI',
+        label: 'Cetak / Ekspor PDF Halaman Ini',
+        run: function () { window.print(); },
+      },
+      {
+        id: 'ext-gh',
+        group: 'LINK',
+        label: 'Buka Profil GitHub',
+        run: function () { window.open(github, '_blank', 'noopener,noreferrer'); },
+      },
+      {
+        id: 'ext-li',
+        group: 'LINK',
+        label: 'Buka Profil LinkedIn',
+        run: function () { window.open(linkedin, '_blank', 'noopener,noreferrer'); },
+      },
+    ];
+
+    var filtered = commands.slice();
+    var activeIdx = 0;
+
+    function goSection(hash) {
+      if (isSubpage) {
+        (window.__aztNavigate ? window.__aztNavigate('/' + hash) : (window.location.href = '/' + hash));
+        return;
+      }
+      if (window.__aztScrollTo) {
+        window.__aztScrollTo(hash);
+      } else {
+        var el = document.querySelector(hash);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function clickTrigger(selector, fallbackUrl) {
+      if (isSubpage) {
+        (window.__aztNavigate ? window.__aztNavigate(fallbackUrl) : (window.location.href = fallbackUrl));
+        return;
+      }
+      var btn = document.querySelector(selector);
+      if (btn) btn.click();
+    }
+
+    function syncActiveOption(scrollIntoView) {
+      var btns = list.querySelectorAll('button');
+      Array.prototype.forEach.call(btns, function (b, bi) {
+        var isSel = bi === activeIdx;
+        b.setAttribute('aria-selected', isSel ? 'true' : 'false');
+        b.className =
+          'w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left cursor-pointer transition-colors ' +
+          (isSel ? 'bg-[#E9C42D]/30 text-slate-900 font-semibold' : 'bg-white text-slate-700 hover:bg-slate-50');
+        if (isSel && scrollIntoView && typeof b.scrollIntoView === 'function') {
+          b.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    function render() {
+      var q = input.value.trim().toLowerCase();
+      filtered = commands.filter(function (cmd) {
+        return !q || cmd.label.toLowerCase().indexOf(q) !== -1 || cmd.group.toLowerCase().indexOf(q) !== -1;
+      });
+      if (activeIdx >= filtered.length) activeIdx = 0;
+
+      list.innerHTML = '';
+      if (!filtered.length) {
+        var empty = document.createElement('li');
+        empty.className = 'px-4 py-6 text-center font-mono text-xs text-slate-400';
+        empty.textContent = 'Tidak ada perintah yang cocok.';
+        list.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(function (cmd, idx) {
+        var li = document.createElement('li');
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('aria-selected', idx === activeIdx ? 'true' : 'false');
+        btn.className =
+          'w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left cursor-pointer transition-colors ' +
+          (idx === activeIdx ? 'bg-[#E9C42D]/30 text-slate-900 font-semibold' : 'bg-white text-slate-700 hover:bg-slate-50');
+
+        var left = document.createElement('span');
+        left.className = 'text-xs sm:text-sm truncate';
+        left.textContent = cmd.label;
+
+        var badge = document.createElement('span');
+        badge.className = 'font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 shrink-0';
+        badge.textContent = cmd.group;
+
+        btn.appendChild(left);
+        btn.appendChild(badge);
+
+        btn.addEventListener('click', function () {
+          execute(cmd);
+        });
+        btn.addEventListener('mouseenter', function () {
+          activeIdx = idx;
+          syncActiveOption(false);
+        });
+
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+    }
+
+    function execute(cmd) {
+      if (!cmd) return;
+      if (!cmd.keepOpen) dialog.close();
+      cmd.run();
+    }
+
+    function openPalette() {
+      if (dialog.open) return;
+      input.value = '';
+      activeIdx = 0;
+      if (feedback) feedback.textContent = '';
+      render();
+      dialog.showModal();
+      setTimeout(function () { input.focus(); }, 20);
+    }
+
+    window.__aztOpenCmd = openPalette;
+
+    document.querySelectorAll('[data-cmd-trigger]').forEach(function (btn) {
+      btn.addEventListener('click', openPalette);
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () { dialog.close(); });
+    }
+
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+
+    input.addEventListener('input', function () {
+      activeIdx = 0;
+      render();
+    });
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (filtered.length) {
+          activeIdx = (activeIdx + 1) % filtered.length;
+          syncActiveOption(true);
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (filtered.length) {
+          activeIdx = (activeIdx - 1 + filtered.length) % filtered.length;
+          syncActiveOption(true);
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        execute(filtered[activeIdx]);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (dialog.open) dialog.close();
+        else openPalette();
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,199 @@
+---
+// Smooth Scroll-to-Contact Editorial Portal:
+// 1) Reach bottom cleanly without accidental auto-redirect
+// 2) Scroll down again at the bottom to charge & enter /contact smoothly
+// 3) Returning via /?from=contact lands smoothly at the bottom of the portfolio
+import SkyBackdrop from './SkyBackdrop.astro';
+---
+
+<section
+  id="portal"
+  aria-label="Portal menuju halaman kontak"
+  class="no-print relative bg-[#0F172A] text-white min-h-[135dvh]"
+>
+  <div class="sticky top-0 h-dvh overflow-hidden flex items-center justify-center px-4">
+    <SkyBackdrop variant="night" align="left" />
+
+    <!-- Center Editorial Portal Card -->
+    <div
+      id="portal-card"
+      class="relative z-10 bg-[#FBF9F1] text-[#17202A] rounded-2xl border border-slate-900/10 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.45)] p-7 sm:p-10 max-w-lg w-full text-center flex flex-col items-center gap-4 will-change-transform"
+    >
+      <h2 class="font-display text-2xl sm:text-4xl font-black tracking-tight text-[#17202A] leading-tight">
+        Siap Berkolaborasi?
+      </h2>
+
+      <p id="portal-copy" class="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">
+        Scroll sampai dasar halaman lalu teruskan sekali lagi untuk membuka halaman kontak, atau klik tombol di bawah.
+      </p>
+
+      <!-- Smooth Charge Bar -->
+      <div class="w-full max-w-xs h-2 rounded-full bg-slate-200 overflow-hidden" aria-hidden="true">
+        <div
+          id="portal-progress"
+          class="h-full rounded-full bg-[#2B8AC6] w-0 transition-[width] duration-75"
+        ></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <a
+          href="/contact"
+          class="min-h-[44px] px-6 py-2.5 rounded-full bg-[#2B8AC6] text-white text-xs sm:text-sm font-bold shadow-sm hover:bg-[#2277AE] active:scale-[0.97] transition-transform duration-150 inline-flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B8AC6]"
+        >
+          Buka Halaman Kontak
+        </a>
+      </div>
+
+      <p id="portal-hint" class="font-mono text-[11px] text-slate-500">
+        Scroll turun lagi di akhir halaman
+      </p>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var section = document.getElementById('portal');
+    var card = document.getElementById('portal-card');
+    var progressBar = document.getElementById('portal-progress');
+    var hint = document.getElementById('portal-hint');
+    if (!section || !card || !progressBar || !hint) return;
+
+    // Return smoothly to bottom of portfolio when coming back from /contact (zero Hero flash)
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('from') === 'contact') {
+      window.__aztLandedAtBottom = true;
+      var prevBehavior = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo({ top: document.documentElement.scrollHeight - window.innerHeight, behavior: 'instant' });
+      document.documentElement.style.scrollBehavior = prevBehavior;
+
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(18px) scale(0.97)';
+      requestAnimationFrame(function () {
+        document.documentElement.removeAttribute('data-from-contact');
+        card.style.transition = 'opacity 340ms cubic-bezier(0.23, 1, 0.32, 1), transform 340ms cubic-bezier(0.23, 1, 0.32, 1)';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0) scale(1)';
+      });
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, '', '/');
+      }
+    }
+
+    var navigated = false;
+    var ticking = false;
+    var atBottomSince = 0;
+    var overscroll = 0;
+    var OVERSCROLL_TARGET = 150;
+    var decayTimer = null;
+    var touchStartY = null;
+
+    function isMotionOff() {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function isAtBottom() {
+      return window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+    }
+
+    function enterContact() {
+      if (navigated) return;
+      navigated = true;
+      if (isMotionOff()) {
+        window.location.href = '/contact';
+        return;
+      }
+      card.style.transition = 'transform 280ms cubic-bezier(0.23, 1, 0.32, 1), opacity 240ms ease-out';
+      card.style.transform = 'scale(1.04)';
+      card.style.opacity = '0';
+      setTimeout(function () {
+        if (window.__aztNavigate) window.__aztNavigate('/contact');
+        else window.location.href = '/contact';
+      }, 260);
+    }
+
+    function updateVisuals() {
+      ticking = false;
+      var rect = section.getBoundingClientRect();
+      var scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+      var progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+      var bottom = isAtBottom();
+
+      if (bottom) {
+        if (!atBottomSince) atBottomSince = Date.now();
+        var chargeRatio = Math.min(1, overscroll / OVERSCROLL_TARGET);
+        progressBar.style.width = (chargeRatio * 100).toFixed(1) + '%';
+        hint.textContent =
+          chargeRatio > 0
+            ? 'Membuka kontak… ' + Math.round(chargeRatio * 100) + '%'
+            : 'Sudah di dasar halaman · scroll turun lagi untuk ke kontak';
+      } else {
+        atBottomSince = 0;
+        overscroll = 0;
+        progressBar.style.width = '0%';
+        hint.textContent = 'Scroll turun lagi di akhir halaman';
+      }
+
+      if (!isMotionOff() && !navigated) {
+        var extra = (overscroll / OVERSCROLL_TARGET) * 0.28;
+        card.style.transform = 'scale(' + (1 + progress * 0.03 + extra * 0.16).toFixed(3) + ')';
+      } else if (isMotionOff()) {
+        card.style.transform = 'none';
+      }
+    }
+
+    function addOverscroll(delta) {
+      if (navigated || !isAtBottom()) return;
+      if (!atBottomSince || Date.now() - atBottomSince < 220) return;
+
+      overscroll = Math.min(OVERSCROLL_TARGET, overscroll + delta);
+      updateVisuals();
+
+      clearTimeout(decayTimer);
+      decayTimer = setTimeout(function () {
+        if (!navigated) {
+          overscroll = 0;
+          updateVisuals();
+        }
+      }, 650);
+
+      if (overscroll >= OVERSCROLL_TARGET) {
+        enterContact();
+      }
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateVisuals);
+      }
+    }, { passive: true });
+
+    window.addEventListener('wheel', function (e) {
+      if (e.deltaY > 0 && isAtBottom()) {
+        addOverscroll(Math.min(60, e.deltaY * 0.6));
+      } else if (e.deltaY < 0 && overscroll > 0) {
+        overscroll = 0;
+        updateVisuals();
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 1) touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', function (e) {
+      if (touchStartY === null || e.touches.length !== 1) return;
+      var dy = touchStartY - e.touches[0].clientY;
+      if (dy > 20 && isAtBottom()) {
+        addOverscroll(dy * 0.7);
+        touchStartY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchend', function () { touchStartY = null; }, { passive: true });
+    window.addEventListener('resize', updateVisuals, { passive: true });
+    updateVisuals();
+  })();
+</script>

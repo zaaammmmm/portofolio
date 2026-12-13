@@ -1,0 +1,13 @@
+---
+interface Props {
+  to: string;
+}
+
+const { to } = Astro.props;
+---
+
+<div
+  class="pointer-events-none absolute inset-x-0 bottom-0 h-36 sm:h-48 z-20"
+  style={`background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, ${to} 14%, transparent) 28%, color-mix(in srgb, ${to} 52%, transparent) 60%, color-mix(in srgb, ${to} 88%, transparent) 84%, ${to} 100%);`}
+  aria-hidden="true"
+></div>

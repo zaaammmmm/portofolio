@@ -1,0 +1,649 @@
+---
+import { ECOSYSTEM_BADGES, PROFILE, PROJECTS } from '../../data/master-portfolio';
+import SectionBlend from '../SectionBlend.astro';
+import TechLogo from '../TechLogo.astro';
+
+const byId = (id: string) => PROJECTS.find((p) => p.id === id)!;
+
+const part1Cards = [byId('siska'), byId('teras-sc'), byId('kopkas')];
+const part2Top = [byId('deen'), byId('posify'), byId('lokara')];
+const part2Tools = [byId('repomind'), byId('crawling-algoritma'), byId('sistem-procurement-ai')];
+const part3Showcase = [byId('bukuqu'), byId('ada-titik'), byId('village-quiz'), byId('anies'), byId('justfriend'), byId('buku-saku-digital')];
+const part4Tech = [byId('misteri-kkn'), byId('web-misteri-kkn'), byId('smart-water-filter'), byId('mqtt-iot-monitor'), byId('processing-3d')];
+const part4Kkn = [
+  byId('website-kkn-120'),
+  byId('digitalisasi-umkm'),
+  byId('snack-mbak-dah'),
+  byId('ok-sehat-kripik'),
+  byId('after-movie-kkn'),
+  byId('motion-graphic-kkn'),
+  byId('berbagi-sayur-segar'),
+  byId('anti-bullying'),
+];
+---
+
+<div id="karya">
+  <!-- BAND 7B: BAGIAN 1 -->
+  <section id="bagian-1" aria-labelledby="heading-bagian-1" class="band-section bg-[#EEF4F9] text-[#17202A] flex flex-col justify-start pt-20 sm:pt-24 pb-24 sm:pb-28">
+    <div data-reveal class="band-inner flex-1 flex flex-col justify-start gap-6">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 id="heading-bagian-1" class="font-display text-2xl sm:text-4xl font-black text-[#1E6FA8]">
+            Infrastruktur Kampus, SSO &amp; Sistem Keamanan
+          </h2>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-[270px_1fr_310px] gap-6 items-center my-auto">
+        <div data-parallax="-24" class="relative flex items-end justify-center pt-4 will-change-transform">
+          <img
+            src={PROFILE.cutout}
+            alt="Ahmad Zamroni Trikarta"
+            width="286"
+            height="501"
+            loading="lazy"
+            decoding="async"
+            class="cutout-pop-soft relative z-10 w-[235px] h-auto object-contain"
+          />
+          <button
+            type="button"
+            data-open-project="my-suka"
+            class="absolute bottom-2 inset-x-1 z-20 bg-[#E9C42D] text-[#17202A] text-center text-xs font-extrabold py-1.5 px-3 rounded shadow-lg cursor-pointer hover:bg-[#F0CD3E] focus-visible:outline-2 focus-visible:outline-slate-900"
+          >
+            Lead Backend &amp; SSO · My-SUKA
+          </button>
+        </div>
+
+        <div class="flex flex-col items-center text-center gap-2.5">
+          <p class="text-sm sm:text-base font-extrabold text-[#1E6FA8]">
+            Ekosistem SSO Kampus UIN Sunan Kalijaga
+          </p>
+          <div class="w-full rounded-xl bg-white border border-sky-100 p-5 shadow-xs">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">KONTRIBUSI REPOSITORY</p>
+            <p class="font-display text-5xl sm:text-6xl font-black text-[#1E6FA8] leading-none mt-1 tabular-nums">
+              <span data-count="19">19</span>/59 <span class="text-3xl">+</span>
+            </p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mt-3.5">TERINTEGRASI LINTAS</p>
+            <p class="font-display text-2xl sm:text-3xl font-black text-[#1E6FA8] leading-none mt-1">
+              <span data-count="6">6</span> Microapps · SSO
+            </p>
+          </div>
+          <button
+            type="button"
+            data-open-project="my-suka"
+            class="mt-1 text-xs font-bold text-[#1E6FA8] hover:underline cursor-pointer"
+          >
+            Buka Detail Arsitektur My-SUKA
+          </button>
+        </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Membangun <strong class="text-slate-900">identity-server</strong> (Central Identity Directory) dan{' '}
+          <strong class="text-slate-900">portal-api</strong> dengan FastAPI, PostgreSQL, Argon2id, dan Redis. Mengamankan
+          alur login CAPTCHA (formant/coarticulation audio synthesis &amp; countdown), menghubungkan 6 microapps{' '}
+          (<strong class="text-slate-900">SISKA, TERAS SC, CampusFix, SUKA-Ketemu, Box-Archive, PaaS</strong>) via SSO
+          v1.1, serta deployment Docker Compose + Caddy.
+        </p>
+      </div>
+
+      <!-- Interactive SSO Architecture Flow Diagram -->
+      <div class="rounded-2xl bg-white text-slate-900 border border-slate-200/90 p-4 sm:p-5 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="text-xs font-extrabold text-[#1E6FA8]">
+            Arsitektur SSO v1.1 — Klik node untuk detail
+          </span>
+          <span id="sso-inspector-badge" class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded bg-sky-50 text-[#1E6FA8] border border-sky-200">
+            IDENTITY SERVER
+          </span>
+        </div>
+
+        <div class="relative grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-3">
+          <button
+            type="button"
+            data-sso-node="portal"
+            class="sso-node rounded-xl border border-slate-200 bg-[#F8FAFC] hover:bg-slate-100/80 p-3 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+          >
+            <p class="font-mono text-[10px] font-bold text-[#1E6FA8] uppercase">01 · Gateway</p>
+            <p class="text-sm font-extrabold text-slate-900 mt-0.5">Portal Akademik</p>
+            <p class="text-[11px] text-slate-600 mt-0.5">portal-api · CAPTCHA Audio</p>
+          </button>
+
+          <!-- Animated Flow Connector 1 -->
+          <div class="hidden md:flex items-center justify-center w-12" aria-hidden="true">
+            <svg class="w-12 h-6 overflow-visible" viewBox="0 0 48 24">
+              <path d="M2 12 H46" stroke="rgba(148,163,184,0.45)" stroke-width="2" fill="none" />
+              <path data-sso-flow d="M2 12 H46" stroke="#1E6FA8" stroke-width="2.5" stroke-dasharray="6 6" fill="none" />
+              <circle cx="42" cy="12" r="3" fill="#E9C42D" />
+            </svg>
+          </div>
+
+          <button
+            type="button"
+            data-sso-node="idp"
+            aria-pressed="true"
+            class="sso-node rounded-xl border-2 border-[#1E6FA8] bg-[#EEF4F9] p-3 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+          >
+            <p class="font-mono text-[10px] font-bold text-[#1E6FA8] uppercase">02 · Core Auth</p>
+            <p class="text-sm font-extrabold text-slate-900 mt-0.5">Identity Server</p>
+            <p class="text-[11px] text-slate-700 mt-0.5">FastAPI · Argon2id · Redis</p>
+          </button>
+
+          <!-- Animated Flow Connector 2 -->
+          <div class="hidden md:flex items-center justify-center w-12" aria-hidden="true">
+            <svg class="w-12 h-6 overflow-visible" viewBox="0 0 48 24">
+              <path d="M2 12 H46" stroke="rgba(148,163,184,0.45)" stroke-width="2" fill="none" />
+              <path data-sso-flow d="M2 12 H46" stroke="#D9AE1C" stroke-width="2.5" stroke-dasharray="6 6" fill="none" />
+              <circle cx="42" cy="12" r="3" fill="#1E6FA8" />
+            </svg>
+          </div>
+
+          <button
+            type="button"
+            data-sso-node="apps"
+            class="sso-node rounded-xl border border-slate-200 bg-[#F8FAFC] hover:bg-slate-100/80 p-3 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+          >
+            <p class="font-mono text-[10px] font-bold text-emerald-700 uppercase">03 · Target</p>
+            <p class="text-sm font-extrabold text-slate-900 mt-0.5">6 Microapps Kampus</p>
+            <p class="text-[11px] text-slate-600 mt-0.5">SISKA, Teras SC, PaaS, dll</p>
+          </button>
+        </div>
+
+        <div class="mt-3.5 pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div>
+            <span id="sso-inspector-title" class="font-bold text-[#1E6FA8]">Identity Server (Central Directory):</span>{' '}
+            <span id="sso-inspector-desc" class="text-slate-600">
+              Validasi kredensial Argon2id, manajemen sesi Redis, serta penerbitan token SSO lintas 6 layanan kampus.
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="expand-bagian-1"
+        data-expand-box
+        data-open="false"
+        aria-hidden="true"
+      >
+        <div class="overflow-hidden">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-slate-200">
+            {part1Cards.map((proj) => (
+              <button
+                type="button"
+                data-open-project={proj.id}
+                class="slide-card-interactive bg-white rounded-xl border border-slate-200 p-4 text-left cursor-pointer flex flex-col justify-between gap-2 focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-50 text-[#1E6FA8]">
+                      {proj.category}
+                    </span>
+                    {proj.commits && <span class="font-mono text-[10px] text-slate-500">{proj.commits}</span>}
+                  </div>
+                  <h3 class="text-base font-extrabold text-slate-900">{proj.title}</h3>
+                  <p class="text-xs text-slate-600 mt-1 line-clamp-3">{proj.summary}</p>
+                </div>
+                <span class="text-[11px] font-bold text-[#1E6FA8]">Lihat detail proyek</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-center pt-1">
+        <button
+          type="button"
+          data-expand-btn="bagian-1"
+          aria-controls="expand-bagian-1"
+          aria-expanded="false"
+          data-more-label="Lihat selengkapnya (+3 proyek infrastruktur)"
+          data-less-label="Tampilkan lebih sedikit"
+          class="inline-flex items-center gap-2 rounded-full bg-white hover:bg-sky-50 border border-sky-200/90 px-5 py-2.5 text-xs font-extrabold text-[#1E6FA8] shadow-xs hover:shadow-sm transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+        >
+          <span data-expand-label>Lihat selengkapnya (+3 proyek infrastruktur)</span>
+          <svg data-expand-chevron class="size-4 transition-transform duration-250 ease-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <SectionBlend to="#FBF9F1" />
+  </section>
+
+  <!-- BAND 7C: BAGIAN 2 - 4 TERPADU -->
+  <section id="bagian-2" aria-labelledby="heading-bagian-2" class="band-section bg-[#FBF9F1] text-[#17202A] flex flex-col justify-start pt-20 sm:pt-24 pb-24 sm:pb-28">
+    <div data-reveal class="band-inner flex-1 flex flex-col justify-start gap-6">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 id="heading-bagian-2" class="font-display text-2xl sm:text-4xl font-black text-[#1E6FA8]">
+            AI, Mobile PWA, Game Dev, IoT &amp; KKN 120
+          </h2>
+        </div>
+        <button
+          type="button"
+          data-open-archive
+          class="text-xs font-bold text-[#1E6FA8] bg-[#1E6FA8]/10 hover:bg-[#1E6FA8]/18 px-4 py-2 rounded-full cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+        >
+          Indeks Lengkap 36 Proyek
+        </button>
+      </div>
+
+      <!-- Segmented Domain Tabs -->
+      <div
+        role="tablist"
+        aria-label="Filter domain karya terpadu"
+        class="inline-flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-slate-900/5 border border-slate-900/10 self-start"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-karya-tab="ai"
+          class="karya-tab px-4 py-2 rounded-xl text-xs font-extrabold bg-[#1E6FA8] text-white shadow-xs transition-colors cursor-pointer"
+        >
+          AI, EdTech &amp; Data (6)
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-karya-tab="mobile"
+          class="karya-tab px-4 py-2 rounded-xl text-xs font-extrabold text-slate-700 hover:bg-white/80 transition-colors cursor-pointer"
+        >
+          Mobile, PWA &amp; Ekosistem (6)
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-karya-tab="game-kkn"
+          class="karya-tab px-4 py-2 rounded-xl text-xs font-extrabold text-slate-700 hover:bg-white/80 transition-colors cursor-pointer"
+        >
+          Game Dev, IoT &amp; KKN 120 (13)
+        </button>
+      </div>
+
+      <!-- TAB 1: AI, EdTech, HealthTech, CivicTech & Data Pipeline -->
+      <div data-karya-panel="ai" class="flex flex-col gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {part2Top.map((proj) => (
+            <button
+              type="button"
+              data-open-project={proj.id}
+              class="slide-card-interactive group bg-white rounded-2xl border border-slate-200/90 overflow-hidden text-left cursor-pointer shadow-xs hover:shadow-lg flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+            >
+              <div>
+                <div class="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
+                  {proj.image ? (
+                    <img src={proj.image} alt={proj.title} width="800" height="500" loading="lazy" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300" />
+                  ) : (
+                    <div class="w-full h-full bg-gradient-to-br from-[#0F2922] via-[#133A2E] to-slate-900 p-4 flex flex-col justify-between">
+                      <span class="self-start font-mono text-[10px] px-2 py-0.5 rounded bg-[#E9C42D]/20 text-[#E9C42D] border border-[#E9C42D]/30">
+                        3D Digital Twin + RAG
+                      </span>
+                      <p class="font-display text-lg font-black text-white">{proj.title}</p>
+                    </div>
+                  )}
+                  <span class="absolute top-2.5 right-2.5 font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900/80 text-white backdrop-blur-xs">
+                    {proj.commits || proj.category}
+                  </span>
+                </div>
+                <div class="p-4">
+                  <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#1E6FA8]">{proj.category}</p>
+                  <h3 class="text-base font-extrabold text-slate-900 mt-0.5">{proj.title}</h3>
+                  <p class="text-xs text-slate-600 line-clamp-2 mt-1 leading-relaxed">{proj.summary}</p>
+                </div>
+              </div>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1">
+                  {proj.tech.slice(0, 3).map((t) => (
+                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700">{t}</span>
+                  ))}
+                </div>
+                <span class="text-[11px] font-bold text-[#1E6FA8] shrink-0">Detail</span>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        <div
+          id="expand-bagian-2-ai"
+          data-expand-box
+          data-open="false"
+          aria-hidden="true"
+        >
+          <div class="overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+              {part2Tools.map((proj) => (
+                <button
+                  type="button"
+                  data-open-project={proj.id}
+                  class="slide-card-interactive bg-white rounded-2xl border border-slate-200/90 p-4 text-left cursor-pointer shadow-xs hover:shadow-md flex flex-col justify-between gap-3 focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+                >
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-[#1E6FA8]">
+                        {proj.category}
+                      </span>
+                      <span class="font-mono text-[10px] text-slate-500 font-semibold">
+                        {proj.commits || proj.year}
+                      </span>
+                    </div>
+                    <h3 class="text-sm font-extrabold text-slate-900">{proj.title}</h3>
+                    <p class="text-xs text-slate-600 line-clamp-2 mt-1 leading-relaxed">{proj.summary}</p>
+                  </div>
+                  <div class="flex flex-wrap gap-1 pt-2 border-t border-slate-100">
+                    {proj.tech.slice(0, 4).map((t) => (
+                      <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700">{t}</span>
+                    ))}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Mobile, PWA Offline-First, Realtime & Ekosistem -->
+      <div data-karya-panel="mobile" class="hidden flex-col gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {part3Showcase.map((proj) => (
+            <button
+              type="button"
+              data-open-project={proj.id}
+              class="slide-card-interactive bg-white rounded-2xl border border-slate-200/90 p-4 text-left cursor-pointer shadow-xs hover:shadow-md flex flex-col justify-between gap-3 focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-sky-50 text-[#1E6FA8]">
+                    {proj.category}
+                  </span>
+                  {proj.commits && <span class="font-mono text-[10px] text-slate-500">{proj.commits}</span>}
+                </div>
+                <h3 class="text-base font-extrabold text-slate-900">{proj.title}</h3>
+                <p class="text-xs text-slate-600 line-clamp-3 mt-1 leading-relaxed">{proj.summary}</p>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <div class="flex flex-wrap gap-1">
+                  {proj.tech.slice(0, 3).map((t) => (
+                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-50/70 text-sky-900">{t}</span>
+                  ))}
+                </div>
+                <span class="text-[11px] font-bold text-[#1E6FA8] shrink-0">Detail</span>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        <div
+          id="expand-bagian-2-mobile"
+          data-expand-box
+          data-open="false"
+          aria-hidden="true"
+        >
+          <div class="overflow-hidden pt-1">
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs">
+              <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-[#1E6FA8] mb-3">
+                Institusi &amp; Ekosistem Teknologi Terhubung
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+                {ECOSYSTEM_BADGES.map((item) => (
+                  <div class="rounded-xl border border-slate-200 bg-[#F5F9FC] px-3 py-2.5 flex items-center gap-2">
+                    <TechLogo name={item.name} class="size-4 shrink-0 text-[#1E6FA8]" />
+                    <div class="min-w-0">
+                      <p class="text-[11px] font-extrabold text-slate-900 leading-tight truncate">{item.name}</p>
+                      <p class="font-mono text-[9px] font-semibold text-[#1E6FA8] uppercase tracking-wider mt-0.5">
+                        {item.tag}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Game Dev, IoT, Creative Coding & KKN 120 Magelang -->
+      <div data-karya-panel="game-kkn" class="hidden flex-col gap-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-xs flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#1E6FA8]">
+                Game Dev, IoT &amp; Creative Coding
+              </span>
+              <span class="font-mono text-[10px] text-slate-500">{part4Tech.length} Karya</span>
+            </div>
+            <div class="flex flex-col gap-2.5">
+              {part4Tech.slice(0, 3).map((proj) => (
+                <button
+                  type="button"
+                  data-open-project={proj.id}
+                  class="slide-card-interactive rounded-xl border border-slate-200 bg-[#FBF9F1]/60 hover:bg-white p-3.5 text-left cursor-pointer flex items-start justify-between gap-3 transition-colors focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+                >
+                  <div class="min-w-0">
+                    <h3 class="text-sm font-extrabold text-slate-900">{proj.title}</h3>
+                    <p class="text-xs text-slate-600 line-clamp-2 mt-0.5 leading-relaxed">{proj.summary}</p>
+                  </div>
+                  <span class="shrink-0 font-mono text-[10px] font-semibold px-2.5 py-1 rounded bg-sky-50 text-[#1E6FA8] border border-sky-200">
+                    {proj.tech[0]}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-xs flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#1E6FA8]">
+                KKN 120 Magelang, UMKM &amp; Media Kreatif
+              </span>
+              <span class="font-mono text-[10px] text-slate-500">{part4Kkn.length} Karya</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {part4Kkn.slice(0, 4).map((proj) => (
+                <button
+                  type="button"
+                  data-open-project={proj.id}
+                  class="slide-card-interactive rounded-xl border border-slate-200 bg-[#FBF9F1]/60 hover:bg-white p-3 text-left cursor-pointer flex flex-col justify-between gap-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+                >
+                  <div>
+                    <span class="font-mono text-[9px] font-bold text-[#1E6FA8] uppercase">{proj.category}</span>
+                    <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">{proj.title}</h3>
+                    <p class="text-[11px] text-slate-600 line-clamp-2 mt-0.5">{proj.summary}</p>
+                  </div>
+                  <span class="text-[10px] font-bold text-[#1E6FA8]">Detail</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="expand-bagian-2-game-kkn"
+          data-expand-box
+          data-open="false"
+          aria-hidden="true"
+        >
+          <div class="overflow-hidden pt-1">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+              <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-xs flex flex-col gap-2.5">
+                {part4Tech.slice(3).map((proj) => (
+                  <button
+                    type="button"
+                    data-open-project={proj.id}
+                    class="slide-card-interactive rounded-xl border border-slate-200 bg-[#FBF9F1]/60 hover:bg-white p-3.5 text-left cursor-pointer flex items-start justify-between gap-3 transition-colors focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+                  >
+                    <div class="min-w-0">
+                      <h3 class="text-sm font-extrabold text-slate-900">{proj.title}</h3>
+                      <p class="text-xs text-slate-600 line-clamp-2 mt-0.5 leading-relaxed">{proj.summary}</p>
+                    </div>
+                    <span class="shrink-0 font-mono text-[10px] font-semibold px-2.5 py-1 rounded bg-sky-50 text-[#1E6FA8] border border-sky-200">
+                      {proj.tech[0]}
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-xs grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {part4Kkn.slice(4).map((proj) => (
+                  <button
+                    type="button"
+                    data-open-project={proj.id}
+                    class="slide-card-interactive rounded-xl border border-slate-200 bg-[#FBF9F1]/60 hover:bg-white p-3 text-left cursor-pointer flex flex-col justify-between gap-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+                  >
+                    <div>
+                      <span class="font-mono text-[9px] font-bold text-[#1E6FA8] uppercase">{proj.category}</span>
+                      <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">{proj.title}</h3>
+                      <p class="text-[11px] text-slate-600 line-clamp-2 mt-0.5">{proj.summary}</p>
+                    </div>
+                    <span class="text-[10px] font-bold text-[#1E6FA8]">Detail</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-center pt-1">
+        <button
+          type="button"
+          data-expand-btn="bagian-2"
+          aria-controls="expand-bagian-2-ai"
+          aria-expanded="false"
+          data-more-label="Lihat selengkapnya (+3 alat AI & Data)"
+          data-less-label="Tampilkan lebih sedikit"
+          class="inline-flex items-center gap-2 rounded-full bg-white hover:bg-sky-50 border border-slate-300/80 px-5 py-2.5 text-xs font-extrabold text-[#1E6FA8] shadow-xs hover:shadow-sm transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+        >
+          <span data-expand-label>Lihat selengkapnya (+3 alat AI &amp; Data)</span>
+          <svg data-expand-chevron class="size-4 transition-transform duration-250 ease-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <SectionBlend to="#0F172A" />
+  </section>
+</div>
+
+<style>
+  [data-expand-box] {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(-6px);
+    visibility: hidden;
+    transition:
+      grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 220ms ease,
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 300ms;
+  }
+
+  [data-expand-box][data-open='true'] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    transition:
+      grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 240ms ease,
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var tabs = document.querySelectorAll('[data-karya-tab]');
+    var panels = document.querySelectorAll('[data-karya-panel]');
+    var btn2 = document.querySelector('[data-expand-btn="bagian-2"]');
+    var activeTab = 'ai';
+    var expandedMap = { 'bagian-1': false, 'bagian-2': false };
+    var tabMoreLabels = {
+      ai: 'Lihat selengkapnya (+3 alat AI & Data)',
+      mobile: 'Lihat selengkapnya (Ekosistem & Institusi)',
+      'game-kkn': 'Lihat selengkapnya (+6 Game, IoT & KKN)',
+    };
+
+    document.querySelectorAll('[data-expand-box]').forEach(function (box) {
+      box.inert = true;
+    });
+
+    function syncSection2Button() {
+      if (!btn2) return;
+      var open = expandedMap['bagian-2'];
+      var labelEl = btn2.querySelector('[data-expand-label]');
+      var chevron = btn2.querySelector('[data-expand-chevron]');
+      var moreText = tabMoreLabels[activeTab] || 'Lihat selengkapnya';
+      btn2.setAttribute('data-more-label', moreText);
+      btn2.setAttribute('aria-controls', 'expand-bagian-2-' + activeTab);
+      btn2.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (labelEl) labelEl.textContent = open ? 'Tampilkan lebih sedikit' : moreText;
+      if (chevron) chevron.style.transform = open ? 'rotate(180deg)' : '';
+    }
+
+    function setBoxOpen(box, open) {
+      if (!box) return;
+      box.setAttribute('data-open', open ? 'true' : 'false');
+      box.setAttribute('aria-hidden', open ? 'false' : 'true');
+      box.inert = !open;
+    }
+
+    function notifyLayout() {
+      window.dispatchEvent(new Event('azt:layout-change'));
+      setTimeout(function () {
+        window.dispatchEvent(new Event('azt:layout-change'));
+      }, 320);
+    }
+
+    document.querySelectorAll('[data-expand-btn]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-expand-btn');
+        if (!key) return;
+        var next = !expandedMap[key];
+        expandedMap[key] = next;
+
+        if (key === 'bagian-1') {
+          setBoxOpen(document.getElementById('expand-bagian-1'), next);
+          btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+          var lbl = btn.querySelector('[data-expand-label]');
+          var chv = btn.querySelector('[data-expand-chevron]');
+          if (lbl) lbl.textContent = next ? btn.getAttribute('data-less-label') : btn.getAttribute('data-more-label');
+          if (chv) chv.style.transform = next ? 'rotate(180deg)' : '';
+        } else if (key === 'bagian-2') {
+          setBoxOpen(document.getElementById('expand-bagian-2-' + activeTab), next);
+          syncSection2Button();
+        }
+        notifyLayout();
+      });
+    });
+
+    if (!tabs.length || !panels.length) return;
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var key = tab.getAttribute('data-karya-tab') || 'ai';
+        activeTab = key;
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.className =
+            'karya-tab px-4 py-2 rounded-xl text-xs font-extrabold transition-colors cursor-pointer ' +
+            (active ? 'bg-[#1E6FA8] text-white shadow-xs' : 'text-slate-700 hover:bg-white/80');
+        });
+        panels.forEach(function (p) {
+          var show = p.getAttribute('data-karya-panel') === key;
+          p.classList.toggle('hidden', !show);
+          p.classList.toggle('flex', show);
+        });
+        Object.keys(tabMoreLabels).forEach(function (tKey) {
+          setBoxOpen(document.getElementById('expand-bagian-2-' + tKey), expandedMap['bagian-2'] && tKey === key);
+        });
+        syncSection2Button();
+        notifyLayout();
+      });
+    });
+  })();
+</script>

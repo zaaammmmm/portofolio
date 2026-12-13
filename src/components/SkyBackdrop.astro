@@ -1,0 +1,431 @@
+---
+interface Props {
+  variant: 'day' | 'sunset' | 'breeze' | 'twilight' | 'night';
+  align?: 'right' | 'left';
+  softTop?: boolean;
+}
+
+const { variant, align = 'right', softTop = true } = Astro.props;
+const isLeft = align === 'left';
+
+const stars = [
+  { x: 7, y: 14, r: 1.7, cls: 'sky-twinkle-a' },
+  { x: 15, y: 31, r: 1.2, cls: 'sky-twinkle-b' },
+  { x: 22, y: 10, r: 1.9, cls: 'sky-twinkle-c', flare: true },
+  { x: 31, y: 24, r: 1.1, cls: 'sky-twinkle-b' },
+  { x: 40, y: 9, r: 1.6, cls: 'sky-twinkle-a' },
+  { x: 49, y: 22, r: 1.3, cls: 'sky-twinkle-c' },
+  { x: 58, y: 14, r: 2.0, cls: 'sky-twinkle-a', flare: true },
+  { x: 66, y: 34, r: 1.2, cls: 'sky-twinkle-b' },
+  { x: 75, y: 18, r: 1.8, cls: 'sky-twinkle-c' },
+  { x: 84, y: 29, r: 1.5, cls: 'sky-twinkle-a', flare: true },
+  { x: 92, y: 15, r: 1.3, cls: 'sky-twinkle-b' },
+  { x: 12, y: 66, r: 1.4, cls: 'sky-twinkle-c' },
+  { x: 28, y: 78, r: 1.6, cls: 'sky-twinkle-a' },
+  { x: 69, y: 76, r: 1.4, cls: 'sky-twinkle-b' },
+  { x: 88, y: 69, r: 1.8, cls: 'sky-twinkle-c', flare: true },
+  { x: 94, y: 54, r: 1.2, cls: 'sky-twinkle-a' },
+];
+---
+
+<div
+  aria-hidden="true"
+  class="sky-backdrop pointer-events-none absolute inset-0 overflow-hidden z-0 select-none"
+  style={
+    softTop
+      ? '-webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 12%, #000 26%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 12%, #000 26%, #000 100%);'
+      : undefined
+  }
+>
+  {variant === 'day' && (
+    <>
+      <!-- Breathing sunlight aura + scroll-reactive solar orb -->
+      <div
+        data-parallax="-110"
+        class={`absolute -top-24 size-[380px] sm:size-[500px] will-change-transform ${
+          isLeft ? '-left-16' : '-right-16'
+        }`}
+      >
+        <div
+          class="sky-breathe absolute inset-0 rounded-full"
+          style="background: radial-gradient(circle, rgba(255,235,148,0.52) 0%, rgba(255,225,120,0.2) 40%, transparent 72%);"
+        ></div>
+      </div>
+
+      <svg
+        data-parallax="-85"
+        class="absolute inset-0 w-full h-full will-change-transform"
+        viewBox="0 0 1440 800"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <g transform={isLeft ? 'translate(150, 120)' : 'translate(1290, 120)'}>
+          <g class="sky-spin">
+            <circle r="138" fill="none" stroke="rgba(255,244,196,0.22)" stroke-width="1.5" stroke-dasharray="10 14" />
+            <circle r="96" fill="none" stroke="rgba(255,244,196,0.32)" stroke-width="1.5" stroke-dasharray="28 16" />
+          </g>
+          <circle r="54" fill="rgba(255,236,158,0.42)" class="sky-breathe" />
+          <circle r="34" fill="rgba(255,249,214,0.65)" />
+        </g>
+
+        <!-- Two-layer opposing drifting cirrus clouds -->
+        <g class="sky-drift-slow opacity-55">
+          <path d="M80,170 C180,145 270,145 370,170" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="16" stroke-linecap="round" />
+          <path d="M150,198 C240,180 315,180 410,198" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="11" stroke-linecap="round" />
+        </g>
+        <g class="sky-drift-fast opacity-45">
+          <path d="M960,230 C1065,208 1160,208 1260,230" fill="none" stroke="rgba(255,255,255,0.48)" stroke-width="14" stroke-linecap="round" />
+          <path d="M560,120 C645,105 715,105 795,120" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="9" stroke-linecap="round" />
+        </g>
+      </svg>
+    </>
+  )}
+
+  {variant === 'sunset' && (
+    <>
+      <!-- Living warm sunset sky haze + descending solar orb (starts transparent at top seam) -->
+      <div
+        class="absolute inset-x-0 top-0 h-[520px]"
+        style="background: linear-gradient(to bottom, transparent 0%, rgba(249, 115, 22, 0.2) 26%, rgba(251, 191, 36, 0.14) 54%, rgba(244, 114, 182, 0.06) 78%, transparent 100%);"
+      ></div>
+      <div
+        data-parallax="-120"
+        class={`absolute -top-12 size-[380px] sm:size-[480px] will-change-transform ${
+          isLeft ? 'left-2 sm:left-12' : 'right-2 sm:right-12'
+        }`}
+      >
+        <div
+          class="sky-breathe absolute inset-0 rounded-full"
+          style="background: radial-gradient(circle, rgba(251, 146, 60, 0.38) 0%, rgba(251, 191, 36, 0.2) 45%, transparent 74%);"
+        ></div>
+      </div>
+
+      <svg
+        data-parallax="-80"
+        class="absolute inset-0 w-full h-full will-change-transform"
+        viewBox="0 0 1440 800"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <g transform={isLeft ? 'translate(220, 150)' : 'translate(1220, 150)'}>
+          <circle r="132" fill="none" stroke="rgba(234, 88, 12, 0.18)" stroke-width="1.5" stroke-dasharray="9 13" class="sky-spin" />
+          <circle r="86" fill="none" stroke="rgba(245, 158, 11, 0.28)" stroke-width="1.5" />
+          <circle r="54" fill="rgba(251, 146, 60, 0.34)" class="sky-breathe" />
+          <circle r="34" fill="rgba(253, 224, 71, 0.48)" />
+        </g>
+        <g class="sky-drift-slow opacity-60">
+          <path d="M70,210 C190,190 295,190 415,210" fill="none" stroke="rgba(251, 146, 60, 0.28)" stroke-width="18" stroke-linecap="round" />
+          <path d="M135,238 C235,222 320,222 420,238" fill="none" stroke="rgba(244, 114, 182, 0.2)" stroke-width="11" stroke-linecap="round" />
+        </g>
+        <g class="sky-drift-fast opacity-55">
+          <path d="M900,260 C1030,238 1145,238 1275,260" fill="none" stroke="rgba(245, 158, 11, 0.26)" stroke-width="15" stroke-linecap="round" />
+        </g>
+      </svg>
+    </>
+  )}
+
+  {variant === 'breeze' && (
+    <>
+      <!-- Soft cool morning sky glow on pale #EEF4F9 -->
+      <div
+        data-parallax="-90"
+        class="sky-breathe absolute -top-16 -right-12 size-[380px] sm:size-[480px] rounded-full will-change-transform"
+        style="background: radial-gradient(circle, rgba(43, 138, 198, 0.16) 0%, rgba(14, 165, 233, 0.06) 48%, transparent 74%);"
+      ></div>
+
+      <!-- Drifting fluffy cloud layers + contrail path -->
+      <svg
+        data-parallax="-65"
+        class="absolute inset-0 w-full h-full will-change-transform"
+        viewBox="0 0 1440 800"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <path
+          d="M-80,260 Q460,170 1520,110"
+          fill="none"
+          stroke="rgba(30, 111, 168, 0.12)"
+          stroke-width="2"
+          stroke-dasharray="7 9"
+        />
+        <g class="sky-drift-slow">
+          <path d="M90,190 C130,150 205,150 245,180 C285,165 340,180 355,205 H75 Z" fill="rgba(255,255,255,0.82)" />
+          <path d="M990,265 C1030,225 1115,225 1155,255 C1200,242 1255,258 1270,282 H975 Z" fill="rgba(255,255,255,0.75)" />
+        </g>
+        <g class="sky-drift-fast">
+          <path d="M520,130 C550,102 615,102 645,126 C675,115 715,128 725,146 H508 Z" fill="rgba(255,255,255,0.68)" />
+          <path d="M220,640 C260,602 335,602 375,632 C415,618 470,634 485,658 H205 Z" fill="rgba(255,255,255,0.62)" />
+        </g>
+      </svg>
+
+      <!-- Passing minimalist airplane + contrail streak -->
+      <div class="sky-plane">
+        <span class="sky-plane-trail"></span>
+        <svg class="size-6 sm:size-7 text-[#1E6FA8]/75 drop-shadow-xs" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M21 14v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V7L2 12v2l8-2.5V17l-2 1.5V20l3.5-1 3.5 1v-1.5L13 17v-5.5L21 14Z" transform="rotate(78 12 12)" />
+        </svg>
+      </div>
+    </>
+  )}
+
+  {variant === 'twilight' && (
+    <>
+      <div
+        data-parallax="-90"
+        class="sky-breathe absolute -top-16 -right-16 size-72 rounded-full will-change-transform"
+        style="background: radial-gradient(circle, rgba(255,220,130,0.3) 0%, rgba(255,220,130,0.08) 50%, transparent 72%);"
+      ></div>
+      <svg data-parallax="-60" class="absolute inset-0 w-full h-full will-change-transform" viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice">
+        <circle cx="515" cy="95" r="36" fill="rgba(255,232,148,0.26)" class="sky-breathe" />
+        <g fill="rgba(255,255,255,0.8)">
+          <circle cx="88" cy="520" r="1.7" class="sky-twinkle-a" />
+          <circle cx="148" cy="595" r="1.4" class="sky-twinkle-b" />
+          <circle cx="470" cy="560" r="2.0" class="sky-twinkle-c" />
+          <circle cx="530" cy="640" r="1.5" class="sky-twinkle-b" />
+          <circle cx="395" cy="675" r="1.3" class="sky-twinkle-a" />
+        </g>
+      </svg>
+    </>
+  )}
+
+  {variant === 'night' && (
+    <>
+      <!-- Breathing moonlight halo -->
+      <div
+        data-parallax="-95"
+        class={`absolute -top-20 size-80 sm:size-[420px] will-change-transform ${
+          isLeft ? '-left-16' : '-right-16'
+        }`}
+      >
+        <div
+          class="sky-breathe absolute inset-0 rounded-full"
+          style="background: radial-gradient(circle, rgba(252,227,138,0.22) 0%, rgba(56,189,248,0.11) 46%, transparent 74%);"
+        ></div>
+      </div>
+
+      <!-- Sparkling night stars + 4-point flares -->
+      <svg data-parallax="-50" class="absolute inset-0 w-full h-full will-change-transform" viewBox="0 0 100 100" preserveAspectRatio="none">
+        {stars.map((s) => (
+          <g class={s.cls}>
+            <circle cx={s.x} cy={s.y} r={s.r * 0.18} fill="#F8FAFC" />
+            {s.flare && (
+              <path
+                d={`M${s.x - 0.9} ${s.y} H${s.x + 0.9} M${s.x} ${s.y - 0.9} V${s.y + 0.9}`}
+                stroke="#FCE38A"
+                stroke-width="0.16"
+                stroke-linecap="round"
+                opacity="0.85"
+              />
+            )}
+          </g>
+        ))}
+      </svg>
+
+      <!-- Scroll-reactive glowing crescent moon -->
+      <svg
+        data-parallax="-105"
+        class={`absolute top-12 sm:top-14 size-16 sm:size-22 opacity-85 will-change-transform ${
+          isLeft ? 'left-6 sm:left-12' : 'right-6 sm:right-12'
+        }`}
+        viewBox="0 0 64 64"
+      >
+        <g class="sky-float">
+          <path
+            d="M42 12a20 20 0 1 0 10 35.3A16 16 0 0 1 42 12Z"
+            fill="rgba(252,227,138,0.34)"
+            stroke="rgba(252,227,138,0.75)"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          />
+        </g>
+      </svg>
+
+      <!-- 3 Staggered Shooting Meteors (GPU transform + opacity only) -->
+      <span class="sky-meteor sky-meteor-1"></span>
+      <span class="sky-meteor sky-meteor-2"></span>
+      <span class="sky-meteor sky-meteor-3"></span>
+    </>
+  )}
+</div>
+
+<style is:global>
+  @keyframes sky-drift-slow-kf {
+    0%, 100% { transform: translate3d(-12px, 0, 0); }
+    50% { transform: translate3d(38px, -4px, 0); }
+  }
+  @keyframes sky-drift-fast-kf {
+    0%, 100% { transform: translate3d(24px, 0, 0); }
+    50% { transform: translate3d(-32px, 4px, 0); }
+  }
+  @keyframes sky-spin-kf {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes sky-breathe-kf {
+    0%, 100% { opacity: 0.72; transform: scale(0.96); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+  @keyframes sky-float-kf {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+    50% { transform: translate3d(0, -6px, 0) rotate(3deg); }
+  }
+  @keyframes sky-twinkle-kf {
+    0%, 100% { opacity: 0.22; transform: scale(0.85); }
+    50% { opacity: 0.95; transform: scale(1.15); }
+  }
+  @keyframes sky-meteor-kf {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0) rotate(-32deg) scaleX(0.35);
+    }
+    5% {
+      opacity: 1;
+      transform: translate3d(-52px, 32px, 0) rotate(-32deg) scaleX(1);
+    }
+    22% {
+      opacity: 0;
+      transform: translate3d(-360px, 225px, 0) rotate(-32deg) scaleX(0.55);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(-360px, 225px, 0) rotate(-32deg) scaleX(0.55);
+    }
+  }
+
+  .sky-drift-slow {
+    animation: sky-drift-slow-kf 16s ease-in-out infinite;
+  }
+  .sky-drift-fast {
+    animation: sky-drift-fast-kf 21s ease-in-out infinite;
+  }
+  .sky-spin {
+    transform-origin: 0 0;
+    animation: sky-spin-kf 48s linear infinite;
+  }
+  .sky-breathe {
+    transform-origin: center;
+    animation: sky-breathe-kf 6.5s ease-in-out infinite;
+  }
+  .sky-float {
+    transform-origin: center;
+    animation: sky-float-kf 7s ease-in-out infinite;
+  }
+  .sky-twinkle-a {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sky-twinkle-kf 3.2s ease-in-out infinite;
+  }
+  .sky-twinkle-b {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sky-twinkle-kf 4.6s ease-in-out 1.1s infinite;
+  }
+  .sky-twinkle-c {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sky-twinkle-kf 2.8s ease-in-out 2.2s infinite;
+  }
+
+  .sky-meteor {
+    position: absolute;
+    width: 140px;
+    height: 2px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #FFFFFF 0%, rgba(252, 227, 138, 0.9) 18%, rgba(56, 189, 248, 0.4) 55%, transparent 100%);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .sky-meteor::before {
+    content: '';
+    position: absolute;
+    left: -2px;
+    top: -1.5px;
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: #FFFFFF;
+  }
+  .sky-meteor-1 {
+    top: 12%;
+    right: 12%;
+    animation: sky-meteor-kf 6.5s ease-out 0.8s infinite;
+  }
+  .sky-meteor-2 {
+    top: 26%;
+    right: 42%;
+    width: 105px;
+    animation: sky-meteor-kf 8.5s ease-out 3.6s infinite;
+  }
+  .sky-meteor-3 {
+    top: 18%;
+    right: 68%;
+    width: 90px;
+    animation: sky-meteor-kf 11s ease-out 6.2s infinite;
+  }
+
+  @keyframes sky-plane-kf {
+    0% {
+      opacity: 0;
+      transform: translate3d(-14vw, 120px, 0) rotate(-7deg);
+    }
+    8% {
+      opacity: 0.9;
+    }
+    90% {
+      opacity: 0.9;
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(114vw, -85px, 0) rotate(-7deg);
+    }
+  }
+  .sky-plane {
+    position: absolute;
+    top: 24%;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    will-change: transform, opacity;
+    animation: sky-plane-kf 18s linear 0.6s infinite;
+  }
+  .sky-plane-trail {
+    width: 110px;
+    height: 1.5px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 45%, rgba(30, 111, 168, 0.35) 100%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sky-drift-slow,
+    .sky-drift-fast,
+    .sky-spin,
+    .sky-breathe,
+    .sky-float,
+    .sky-twinkle-a,
+    .sky-twinkle-b,
+    .sky-twinkle-c,
+    .sky-meteor,
+    .sky-plane {
+      animation: none !important;
+    }
+    .sky-meteor,
+    .sky-plane {
+      display: none !important;
+    }
+  }
+
+  html.reduce-motion .sky-drift-slow,
+  html.reduce-motion .sky-drift-fast,
+  html.reduce-motion .sky-spin,
+  html.reduce-motion .sky-breathe,
+  html.reduce-motion .sky-float,
+  html.reduce-motion .sky-twinkle-a,
+  html.reduce-motion .sky-twinkle-b,
+  html.reduce-motion .sky-twinkle-c,
+  html.reduce-motion .sky-meteor,
+  html.reduce-motion .sky-plane {
+    animation: none !important;
+  }
+  html.reduce-motion .sky-meteor,
+  html.reduce-motion .sky-plane {
+    display: none !important;
+  }
+</style>

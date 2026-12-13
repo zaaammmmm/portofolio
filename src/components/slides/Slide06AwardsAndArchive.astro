@@ -1,0 +1,117 @@
+---
+import { ARCHIVE_HIGHLIGHTS, CERTIFICATES } from '../../data/master-portfolio';
+import SectionBlend from '../SectionBlend.astro';
+import SkyBackdrop from '../SkyBackdrop.astro';
+
+const leftHighlights = ARCHIVE_HIGHLIGHTS.slice(0, 8);
+const rightHighlights = ARCHIVE_HIGHLIGHTS.slice(8);
+---
+
+<div>
+  <!-- BAND 6A: SERTIFIKAT PRESTASI (Full-Bleed #FBF9F1) -->
+  <section
+    id="sertifikat"
+    aria-labelledby="heading-sertifikat"
+    class="band-section bg-[#FBF9F1] text-[#17202A] flex flex-col justify-center pt-16 sm:pt-20 pb-24 sm:pb-28 overflow-hidden"
+  >
+    <div class="band-inner mb-8 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h2 id="heading-sertifikat" class="font-display text-2xl sm:text-4xl font-black text-[#1E6FA8]">
+          Sertifikat &amp; Penghargaan
+        </h2>
+      </div>
+      <button
+        type="button"
+        data-open-cert-img={CERTIFICATES[0].image}
+        data-open-cert-title={`${CERTIFICATES[0].title} — ${CERTIFICATES[0].subtitle} (${CERTIFICATES[0].credentialNo})`}
+        class="text-xs font-bold text-[#17202A] bg-[#E9C42D]/90 hover:bg-[#F0CD3E] px-4 py-2 rounded-full cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+      >
+        Lihat Sertifikat
+      </button>
+    </div>
+
+    <div class="w-full flex-1 flex flex-col justify-center gap-8">
+      <div class="w-full overflow-hidden px-4 sm:px-10">
+        <div data-slide-rtl-track class="flex flex-nowrap items-stretch gap-5 sm:gap-7 w-max will-change-transform">
+          {CERTIFICATES.map((cert) => (
+            <button
+              type="button"
+              data-open-cert-img={cert.image}
+              data-open-cert-title={`${cert.title} — ${cert.subtitle} (${cert.credentialNo})`}
+              class="slide-card-interactive group w-[80vw] sm:w-[440px] lg:w-[520px] shrink-0 bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-md hover:shadow-xl text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E6FA8]"
+            >
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-100 border border-slate-200/70">
+                <img
+                  src={cert.image}
+                  alt={cert.title}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                />
+              </div>
+              <div class="pt-3 px-1">
+                <p class="text-sm sm:text-base font-extrabold text-slate-900 line-clamp-1">{cert.title}</p>
+                <p class="text-xs sm:text-sm text-slate-600 line-clamp-1 mt-0.5">{cert.subtitle}</p>
+                <p class="font-mono text-[11px] font-semibold text-slate-800 mt-1.5 truncate">{cert.year} · Klik perbesar</p>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="band-inner flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/70 pt-4 text-xs text-slate-600">
+        <p class="font-semibold">
+          Seluruh sertifikat terverifikasi HMPS Informatika &amp; UINIC Nasional UIN Sunan Kalijaga Yogyakarta.
+        </p>
+      </div>
+    </div>
+
+    <SectionBlend to="#1E6FA8" />
+  </section>
+
+  <!-- BAND 6B: LIST PRESTASI (Full-Bleed Terracotta + 2-Column List + Modal Archive Trigger) -->
+  <section
+    id="arsip"
+    aria-labelledby="heading-list-prestasi"
+    class="band-section overflow-hidden bg-gradient-to-b from-[#1E6FA8] via-[#1A6399] to-[#155785] text-white flex flex-col justify-between pt-14 sm:pt-16 pb-24 sm:pb-28"
+  >
+    <SkyBackdrop variant="day" align="left" />
+    <div data-reveal class="band-inner flex-1 flex flex-col justify-between gap-6">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 id="heading-list-prestasi" class="font-display text-2xl sm:text-4xl font-black text-white">
+            List Prestasi &amp; Rekam Jejak
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2.5 text-xs sm:text-sm leading-relaxed my-auto">
+        <ul class="flex flex-col gap-2 list-disc pl-5">
+          {leftHighlights.map((item) => (
+            <li class="text-white/95">{item}</li>
+          ))}
+        </ul>
+        <ul class="flex flex-col gap-2 list-disc pl-5">
+          {rightHighlights.map((item) => (
+            <li class="text-white/95">{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/20">
+        <p class="text-xs sm:text-sm text-white/90 font-medium">
+          Seluruh 36 proyek terdokumentasi di Master Portfolio tersedia untuk ditelusuri per bagian dan teknologi.
+        </p>
+        <button
+          type="button"
+          data-open-archive
+          class="px-5 py-2.5 rounded-full bg-[#E9C42D] text-[#17202A] text-xs sm:text-sm font-extrabold shadow-md hover:bg-[#F0CD3E] active:scale-[0.98] transition-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-white"
+        >
+          Buka Indeks Lengkap 36 Proyek
+        </button>
+      </div>
+    </div>
+
+    <SectionBlend to="#EEF4F9" />
+  </section>
+</div>
