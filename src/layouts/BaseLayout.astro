@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import 'lenis/dist/lenis.css';
 import { PROFILE } from '../data/master-portfolio';
 import CommandPalette from '../components/CommandPalette.astro';
 
@@ -81,10 +82,13 @@ const navLinks = [
               root.classList.add('curtain-cover');
             }
           } catch (e) {}
-          // Fail-safe: never leave a curtain stuck if the script bundle fails
+          // Fail-safe: never leave a curtain or hidden sections stuck if script bundle fails/lags
           setTimeout(function () {
             root.classList.remove('curtain-cover');
-          }, 7000);
+            if (!window.__aztMotionReady) {
+              root.classList.remove('reveal-ready');
+            }
+          }, 3500);
         }
       })();
     </script>
@@ -480,34 +484,43 @@ const navLinks = [
       let killMotion: (() => void) | null = null;
       let motionBooted = false;
 
+      function revealAllFallback() {
+        document.documentElement.classList.remove('reveal-ready', 'curtain-cover');
+        document.querySelectorAll<HTMLElement>('[data-reveal], [data-stagger], [data-hero-item]').forEach((el) => {
+          el.classList.add('is-revealed');
+        });
+      }
+
       async function bootMotion() {
         if (motionBooted || reducedMotion) return;
         motionBooted = true;
-        const isDesktop = window.innerWidth >= 768;
+        try {
+          const isDesktop = window.innerWidth >= 768;
 
-        if (!isDesktop) {
-          const { initCinematic } = await import('../scripts/cinematic');
-          initCinematic(null);
-          return;
-        }
+          if (!isDesktop) {
+            const { initCinematic } = await import('../scripts/cinematic');
+            initCinematic(null);
+            (window as unknown as { __aztMotionReady?: boolean }).__aztMotionReady = true;
+            return;
+          }
 
-        const [{ default: gsap }, { ScrollTrigger }, { initCinematic }] = await Promise.all([
-          import('gsap'),
-          import('gsap/ScrollTrigger'),
-          import('../scripts/cinematic'),
-        ]);
-        gsap.registerPlugin(ScrollTrigger);
-        ScrollTrigger.config({ ignoreMobileResize: true });
+          const [{ default: gsap }, { ScrollTrigger }, { initCinematic }] = await Promise.all([
+            import('gsap'),
+            import('gsap/ScrollTrigger'),
+            import('../scripts/cinematic'),
+          ]);
+          gsap.registerPlugin(ScrollTrigger);
+          ScrollTrigger.config({ ignoreMobileResize: true });
 
-        const useLenis = window.innerWidth >= 1024 && window.matchMedia('(pointer: fine)').matches;
-        let lenis: import('lenis').default | null = null;
-        if (useLenis) {
-          const [{ default: Lenis }] = await Promise.all([import('lenis'), import('lenis/dist/lenis.css')]);
-          lenis = new Lenis({
-            duration: 1.0,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            smoothWheel: true,
-          });
+          const useLenis = window.innerWidth >= 1024 && window.matchMedia('(pointer: fine)').matches;
+          let lenis: import('lenis').default | null = null;
+          if (useLenis) {
+            const { default: Lenis } = await import('lenis');
+            lenis = new Lenis({
+              duration: 1.0,
+              easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+              smoothWheel: true,
+            });
           if (win.__aztLandedAtBottom) {
             lenis.scrollTo(Math.max(0, document.documentElement.scrollHeight - window.innerHeight), { immediate: true });
           }
@@ -640,6 +653,7 @@ const navLinks = [
         });
 
         initCinematic(lenis);
+        (window as unknown as { __aztMotionReady?: boolean }).__aztMotionReady = true;
 
         const refreshTriggers = () => ScrollTrigger.refresh();
         window.addEventListener('azt:layout-change', refreshTriggers);
@@ -650,6 +664,9 @@ const navLinks = [
           gsap.globalTimeline.clear();
           lenis?.destroy();
         };
+        } catch {
+          revealAllFallback();
+        }
       }
 
       if (!reducedMotion) {
@@ -661,25 +678,34 @@ const navLinks = [
             window.removeEventListener('pointerdown', triggerBoot);
             window.removeEventListener('touchstart', triggerBoot);
             window.removeEventListener('keydown', triggerBoot);
+            window.removeEventListener('wheel', triggerBoot);
+            window.removeEventListener('scroll', triggerBoot);
           };
           window.addEventListener('pointerdown', triggerBoot, { once: true, passive: true });
           window.addEventListener('touchstart', triggerBoot, { once: true, passive: true });
           window.addEventListener('keydown', triggerBoot, { once: true, passive: true });
+          window.addEventListener('wheel', triggerBoot, { once: true, passive: true });
+          window.addEventListener('scroll', triggerBoot, { once: true, passive: true });
 
           const schedule = () => {
-            if ('requestIdleCallback' in window) {
-              window.requestIdleCallback(() => bootMotion(), { timeout: 1400 });
+            if (window.innerWidth >= 768) {
+              requestAnimationFrame(() => window.setTimeout(() => bootMotion(), 40));
+            } else if ('requestIdleCallback' in window) {
+              window.requestIdleCallback(() => bootMotion(), { timeout: 1200 });
             } else {
               window.setTimeout(() => bootMotion(), 220);
             }
           };
-          if (document.readyState === 'complete') schedule();
-          else window.addEventListener('load', schedule, { once: true });
+          if (window.innerWidth >= 768) {
+            schedule();
+          } else if (document.readyState === 'complete') {
+            schedule();
+          } else {
+            window.addEventListener('load', schedule, { once: true });
+          }
         }
       } else {
-        document.querySelectorAll<HTMLElement>('[data-reveal], [data-stagger], [data-hero-item]').forEach((el) => {
-          el.classList.add('is-revealed');
-        });
+        revealAllFallback();
       }
 
       // Motion toggle control (navbar + mobile drawer + Cmd+K)
