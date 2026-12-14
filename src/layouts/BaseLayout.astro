@@ -82,9 +82,7 @@ const switchHref = lang === 'id' ? enUrl : idUrl;
           root.classList.add('reduce-motion');
         }
         if (!reduced && 'IntersectionObserver' in window) {
-          if (window.innerWidth >= 768) {
-            root.classList.add('reveal-ready');
-          }
+          root.classList.add('reveal-ready');
           try {
             if (sessionStorage.getItem('azt-curtain') === '1') {
               sessionStorage.removeItem('azt-curtain');
@@ -531,15 +529,6 @@ const switchHref = lang === 'id' ? enUrl : idUrl;
         if (motionBooted || reducedMotion) return;
         motionBooted = true;
         try {
-          const isDesktop = window.innerWidth >= 768;
-
-          if (!isDesktop) {
-            const { initCinematic } = await import('../scripts/cinematic');
-            initCinematic(null);
-            (window as unknown as { __aztMotionReady?: boolean }).__aztMotionReady = true;
-            return;
-          }
-
           const [{ default: gsap }, { ScrollTrigger }, { initCinematic }] = await Promise.all([
             import('gsap'),
             import('gsap/ScrollTrigger'),
@@ -661,9 +650,11 @@ const switchHref = lang === 'id' ? enUrl : idUrl;
           gsap.to(ssoWires, { strokeDashoffset: -24, duration: 1.1, repeat: -1, ease: 'none' });
         }
 
+        const pFactor = window.innerWidth < 768 ? 0.55 : 1;
+
         // Multi-layer Hero scroll parallax
         document.querySelectorAll<HTMLElement>('[data-hero-parallax]').forEach((layer) => {
-          const deltaY = Number(layer.getAttribute('data-hero-parallax') || '0');
+          const deltaY = Number(layer.getAttribute('data-hero-parallax') || '0') * pFactor;
           if (!deltaY) return;
           gsap.to(layer, {
             y: deltaY,
@@ -674,7 +665,7 @@ const switchHref = lang === 'id' ? enUrl : idUrl;
 
         // Uniform section scroll parallax across all remaining sections
         document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((layer) => {
-          const deltaY = Number(layer.getAttribute('data-parallax') || '0');
+          const deltaY = Number(layer.getAttribute('data-parallax') || '0') * pFactor;
           const section = layer.closest('section');
           if (!deltaY || !section) return;
           gsap.fromTo(
@@ -723,22 +714,7 @@ const switchHref = lang === 'id' ? enUrl : idUrl;
           window.addEventListener('wheel', triggerBoot, { once: true, passive: true });
           window.addEventListener('scroll', triggerBoot, { once: true, passive: true });
 
-          const schedule = () => {
-            if (window.innerWidth >= 768) {
-              requestAnimationFrame(() => window.setTimeout(() => bootMotion(), 40));
-            } else if ('requestIdleCallback' in window) {
-              window.requestIdleCallback(() => bootMotion(), { timeout: 1200 });
-            } else {
-              window.setTimeout(() => bootMotion(), 220);
-            }
-          };
-          if (window.innerWidth >= 768) {
-            schedule();
-          } else if (document.readyState === 'complete') {
-            schedule();
-          } else {
-            window.addEventListener('load', schedule, { once: true });
-          }
+          requestAnimationFrame(() => window.setTimeout(() => bootMotion(), 40));
         }
       } else {
         revealAllFallback();

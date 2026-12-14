@@ -56,10 +56,6 @@ window.addEventListener('resize', () => activeLink && setNavIndicator(activeLink
 /* Hero: masked word reveal + outlined "o" spin                         */
 /* ------------------------------------------------------------------ */
 function prepareHero() {
-  if (window.innerWidth < 768) {
-    $$('[data-hero-item], [data-hero-word], [data-hero-o]').forEach((el) => el.classList.add('is-revealed'));
-    return null;
-  }
   const items = $$('[data-hero-item]');
   const words = $$('[data-hero-word]');
   const o = $('[data-hero-o]');
@@ -204,8 +200,8 @@ function initSectionTransitions() {
   const sections = gsap.utils.toArray<HTMLElement>('main section.band-section');
   const mm = gsap.matchMedia();
 
-  // Desktop / tablet: animate only inner content subtly, never clip/shrink section backgrounds
-  mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+  // Animate only inner content subtly, never clip/shrink section backgrounds
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
     sections.forEach((sec, i) => {
       if (i === 0 || sec.id === 'proyek-unggulan') return;
       const inner = $('.band-inner', sec);
@@ -323,7 +319,6 @@ function initHorizontalShowcase() {
 /* Headings: masked line reveal                                         */
 /* ------------------------------------------------------------------ */
 function initHeadings() {
-  if (window.innerWidth < 768) return;
   document.fonts.ready.then(() => {
     $$('main h2').forEach((h) => {
       if (h.closest('#portal')) return;
@@ -587,7 +582,6 @@ function initNavRoll() {
 }
 
 function initReadingFocus() {
-  if (window.innerWidth < 768) return;
   document.fonts.ready.then(() => {
     $$('#tentang p:not([class])').forEach((p) => {
       SplitText.create(p, {
@@ -797,7 +791,6 @@ const idle = (fn: () => void) =>
 export function initCinematic(lenis: Lenis | null) {
   lenisRef = lenis;
   const isIndex = !!document.getElementById('cover');
-  const isDesktop = window.innerWidth >= 768;
   const hero = isIndex ? prepareHero() : null;
   const sub = isIndex ? null : subpageIn();
 
@@ -806,10 +799,8 @@ export function initCinematic(lenis: Lenis | null) {
   initDialogs();
   if (isIndex) {
     initMobileCarousel();
-    if (isDesktop) {
-      initHorizontalShowcase();
-      initSectionTransitions();
-    }
+    initHorizontalShowcase();
+    initSectionTransitions();
   }
 
   if (root.classList.contains('curtain-cover')) {
@@ -823,10 +814,8 @@ export function initCinematic(lenis: Lenis | null) {
     sub?.play();
   }
 
-  if (isDesktop) {
-    ScrollTrigger.sort();
-    ScrollTrigger.refresh();
-  }
+  ScrollTrigger.sort();
+  ScrollTrigger.refresh();
 
   // Decorative polish runs when the main thread is idle (keeps first paint and TBT low)
   idle(() => {
@@ -839,13 +828,11 @@ export function initCinematic(lenis: Lenis | null) {
       initTilt();
       initCursor();
     }
-    if (isDesktop) {
-      initHeadings();
-      initCountUp();
-      initBackToTop();
-      if (isIndex) initReadingFocus();
-      ScrollTrigger.sort();
-      ScrollTrigger.refresh();
-    }
+    initHeadings();
+    initCountUp();
+    initBackToTop();
+    if (isIndex) initReadingFocus();
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
   });
 }
