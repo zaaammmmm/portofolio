@@ -1,14 +1,26 @@
 ---
-// Smooth Scroll-to-Contact Editorial Portal:
-// 1) Reach bottom cleanly without accidental auto-redirect
-// 2) Scroll down again at the bottom to charge & enter /contact smoothly
-// 3) Returning via /?from=contact lands smoothly at the bottom of the portfolio
 import SkyBackdrop from './SkyBackdrop.astro';
+import { DEFAULT_LANG, getLangPrefix, UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const t = UI[lang].portal;
+const prefix = getLangPrefix(lang);
+const homeUrl = prefix ? `${prefix}/` : '/';
+const contactUrl = `${prefix}/contact`;
 ---
 
 <section
   id="portal"
-  aria-label="Portal menuju halaman kontak"
+  aria-label={t.aria}
+  data-home-url={homeUrl}
+  data-contact-url={contactUrl}
+  data-hint-idle={t.hintIdle}
+  data-hint-bottom={t.hintBottom}
+  data-hint-charging={t.hintCharging}
   class="no-print relative bg-[#0F172A] text-white min-h-[135dvh]"
 >
   <div class="sticky top-0 h-dvh overflow-hidden flex items-center justify-center px-4">
@@ -20,11 +32,11 @@ import SkyBackdrop from './SkyBackdrop.astro';
       class="relative z-10 bg-[#FBF9F1] text-[#17202A] rounded-2xl border border-slate-900/10 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.45)] p-7 sm:p-10 max-w-lg w-full text-center flex flex-col items-center gap-4 will-change-transform"
     >
       <h2 class="font-display text-2xl sm:text-4xl font-black tracking-tight text-[#17202A] leading-tight">
-        Siap Berkolaborasi?
+        {t.heading}
       </h2>
 
       <p id="portal-copy" class="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">
-        Scroll sampai dasar halaman lalu teruskan sekali lagi untuk membuka halaman kontak, atau klik tombol di bawah.
+        {t.copy}
       </p>
 
       <!-- Smooth Charge Bar -->
@@ -37,15 +49,15 @@ import SkyBackdrop from './SkyBackdrop.astro';
 
       <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
         <a
-          href="/contact"
+          href={contactUrl}
           class="min-h-[44px] px-6 py-2.5 rounded-full bg-[#2B8AC6] text-white text-xs sm:text-sm font-bold shadow-sm hover:bg-[#2277AE] active:scale-[0.97] transition-transform duration-150 inline-flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B8AC6]"
         >
-          Buka Halaman Kontak
+          {t.cta}
         </a>
       </div>
 
       <p id="portal-hint" class="font-mono text-[11px] text-slate-500">
-        Scroll turun lagi di akhir halaman
+        {t.hintIdle}
       </p>
     </div>
   </div>
@@ -58,6 +70,12 @@ import SkyBackdrop from './SkyBackdrop.astro';
     var progressBar = document.getElementById('portal-progress');
     var hint = document.getElementById('portal-hint');
     if (!section || !card || !progressBar || !hint) return;
+
+    var homeUrl = section.getAttribute('data-home-url') || '/';
+    var contactUrl = section.getAttribute('data-contact-url') || '/contact';
+    var hintIdle = section.getAttribute('data-hint-idle') || 'Scroll down again at the bottom';
+    var hintBottom = section.getAttribute('data-hint-bottom') || 'At bottom · scroll down again for contact';
+    var hintCharging = section.getAttribute('data-hint-charging') || 'Opening contact… ';
 
     // Return smoothly to bottom of portfolio when coming back from /contact (zero Hero flash)
     var params = new URLSearchParams(window.location.search);
@@ -77,7 +95,7 @@ import SkyBackdrop from './SkyBackdrop.astro';
         card.style.transform = 'translateY(0) scale(1)';
       });
       if (window.history && window.history.replaceState) {
-        window.history.replaceState({}, '', '/');
+        window.history.replaceState({}, '', homeUrl);
       }
     }
 
@@ -101,15 +119,15 @@ import SkyBackdrop from './SkyBackdrop.astro';
       if (navigated) return;
       navigated = true;
       if (isMotionOff()) {
-        window.location.href = '/contact';
+        window.location.href = contactUrl;
         return;
       }
       card.style.transition = 'transform 280ms cubic-bezier(0.23, 1, 0.32, 1), opacity 240ms ease-out';
       card.style.transform = 'scale(1.04)';
       card.style.opacity = '0';
       setTimeout(function () {
-        if (window.__aztNavigate) window.__aztNavigate('/contact');
-        else window.location.href = '/contact';
+        if (window.__aztNavigate) window.__aztNavigate(contactUrl);
+        else window.location.href = contactUrl;
       }, 260);
     }
 
@@ -126,13 +144,13 @@ import SkyBackdrop from './SkyBackdrop.astro';
         progressBar.style.width = (chargeRatio * 100).toFixed(1) + '%';
         hint.textContent =
           chargeRatio > 0
-            ? 'Membuka kontak… ' + Math.round(chargeRatio * 100) + '%'
-            : 'Sudah di dasar halaman · scroll turun lagi untuk ke kontak';
+            ? hintCharging + Math.round(chargeRatio * 100) + '%'
+            : hintBottom;
       } else {
         atBottomSince = 0;
         overscroll = 0;
         progressBar.style.width = '0%';
-        hint.textContent = 'Scroll turun lagi di akhir halaman';
+        hint.textContent = hintIdle;
       }
 
       if (!isMotionOff() && !navigated) {

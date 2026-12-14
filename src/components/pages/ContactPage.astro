@@ -1,0 +1,373 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPortfolioData } from '../../data/master-portfolio';
+import { DEFAULT_LANG, getLangPrefix, UI, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const { PROFILE } = getPortfolioData(lang);
+const t = UI[lang];
+const c = t.contact;
+const prefix = getLangPrefix(lang);
+const returnUrl = `${prefix || ''}/?from=contact`;
+---
+
+<BaseLayout title={`${t.contactPageTitle} — ${PROFILE.name}`} isSubpage={true} lang={lang}>
+  <main
+    id="contact-main"
+    class="min-h-dvh bg-[#FBF9F1] text-[#17202A] flex flex-col items-center justify-center px-4 pt-24 pb-12 gap-5 transition-all duration-300 ease-out"
+  >
+    <!-- Scroll-up return indicator -->
+    <div class="w-full max-w-xl flex flex-col items-center gap-1.5 select-none">
+      <p id="return-hint" class="font-mono text-[11px] text-slate-600">
+        {c.returnIdle}
+      </p>
+      <div class="w-44 h-1.5 rounded-full bg-slate-200 overflow-hidden" aria-hidden="true">
+        <div id="return-progress" class="h-full rounded-full bg-[#2B8AC6] w-0 transition-[width] duration-75"></div>
+      </div>
+    </div>
+
+    <section class="w-full max-w-2xl rounded-2xl bg-white border border-slate-900/10 shadow-[0_20px_50px_-14px_rgba(15,23,42,0.14)] overflow-hidden">
+      <div class="p-6 sm:p-10 flex flex-col gap-6">
+        <header class="flex flex-col gap-2">
+          <h1 class="font-display text-2xl sm:text-4xl font-black tracking-tight text-[#17202A] leading-tight">
+            {c.heading}
+          </h1>
+          <p class="text-sm text-slate-600 leading-relaxed max-w-[60ch]">
+            {c.subtitle}
+          </p>
+        </header>
+
+        <!-- Direct email box with copy button -->
+        <div class="rounded-xl bg-[#FBF9F1] border border-[#E5DEC0] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-col">
+            <span class="text-xs font-semibold text-slate-500">{c.directEmail}</span>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              class="font-mono text-sm sm:text-base font-bold text-slate-900 hover:text-[#1E6FA8] break-all mt-0.5"
+            >
+              {PROFILE.email}
+            </a>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="copy-status" role="status" aria-live="polite" class="sr-only"></span>
+            <button
+              id="copy-email-btn"
+              type="button"
+              data-email={PROFILE.email}
+              class="min-h-[40px] px-4 py-2 rounded-full border border-[#1E6FA8]/30 bg-white text-[#1E6FA8] text-xs font-bold hover:bg-sky-50 active:scale-[0.97] transition-all cursor-pointer"
+            >
+              {c.copyBtn}
+            </button>
+          </div>
+        </div>
+
+        <!-- Pre-filled Email Composer Form (mailto + Gmail Web) -->
+        <form
+          id="contact-form"
+          data-target-email={PROFILE.email}
+          novalidate
+          class="flex flex-col gap-3.5 pt-1"
+        >
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex flex-col gap-1">
+              <label for="contact-name" class="text-xs font-bold text-slate-800">
+                {c.nameLabel}
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                placeholder={c.namePlaceholder}
+                class="min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E6FA8] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#1E6FA8]"
+              />
+              <p id="err-name" class="hidden text-[11px] font-semibold text-red-700" aria-live="polite"></p>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="contact-subject" class="text-xs font-bold text-slate-800">
+                {c.subjectLabel}
+              </label>
+              <input
+                id="contact-subject"
+                name="subject"
+                type="text"
+                autocomplete="off"
+                required
+                placeholder={c.subjectPlaceholder}
+                class="min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E6FA8] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#1E6FA8]"
+              />
+              <p id="err-subject" class="hidden text-[11px] font-semibold text-red-700" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="contact-message" class="text-xs font-bold text-slate-800">
+              {c.msgLabel}
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="3"
+              required
+              placeholder={c.msgPlaceholder}
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E6FA8] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#1E6FA8]"
+            ></textarea>
+            <p id="err-message" class="hidden text-[11px] font-semibold text-red-700" aria-live="polite"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="submit"
+                class="min-h-[42px] px-5 py-2.5 rounded-full bg-[#1E6FA8] text-white text-xs font-bold hover:bg-[#195E8F] active:scale-[0.97] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E6FA8]"
+              >
+                {c.submitBtn}
+              </button>
+              <a
+                id="gmail-fallback-link"
+                href={`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(PROFILE.email)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[42px] px-4 py-2.5 rounded-full border border-slate-300 bg-white text-slate-800 text-xs font-bold hover:bg-slate-50 inline-flex items-center focus-visible:outline-2 focus-visible:outline-slate-900"
+              >
+                {c.gmailBtn}
+              </a>
+            </div>
+            <span id="form-status" role="status" aria-live="polite" class="text-xs font-semibold text-[#1E6FA8]"></span>
+          </div>
+        </form>
+
+        <!-- Quick links grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <a
+            href={PROFILE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="slide-card-interactive min-h-[54px] px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center hover:bg-slate-100"
+          >
+            <span class="text-xs font-bold text-slate-900">GitHub</span>
+            <span class="font-mono text-[11px] text-slate-600 truncate">{PROFILE.githubHandle}</span>
+          </a>
+          <a
+            href={PROFILE.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="slide-card-interactive min-h-[54px] px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center hover:bg-slate-100"
+          >
+            <span class="text-xs font-bold text-slate-900">LinkedIn</span>
+            <span class="text-[11px] text-slate-600 truncate">{PROFILE.linkedinHandle}</span>
+          </a>
+          <a
+            href={PROFILE.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="slide-card-interactive min-h-[54px] px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center hover:bg-slate-100"
+          >
+            <span class="text-xs font-bold text-slate-900">Instagram</span>
+            <span class="font-mono text-[11px] text-slate-600 truncate">{PROFILE.instagramHandle}</span>
+          </a>
+        </div>
+
+        <footer class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <span class="font-mono text-xs text-slate-500">{PROFILE.location}</span>
+          <a
+            href={returnUrl}
+            class="min-h-[40px] inline-flex items-center text-xs font-bold text-[#1E6FA8] hover:underline underline-offset-4"
+          >
+            {c.backLink}
+          </a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script
+    id="contact-i18n-json"
+    type="application/json"
+    set:html={JSON.stringify({ ...c, returnUrl })}
+  ></script>
+
+  <script is:inline>
+    (function () {
+      var str = {};
+      try {
+        str = JSON.parse(document.getElementById('contact-i18n-json')?.textContent || '{}');
+      } catch (e) {}
+
+      var btn = document.getElementById('copy-email-btn');
+      var copyStatus = document.getElementById('copy-status');
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var email = btn.getAttribute('data-email') || '';
+          if (navigator.clipboard && email) {
+            navigator.clipboard.writeText(email).then(function () {
+              btn.textContent = str.copiedBtn || 'Copied';
+              if (copyStatus) copyStatus.textContent = str.copyOk || 'Copied';
+              setTimeout(function () {
+                btn.textContent = str.copyBtn || 'Copy Email';
+                if (copyStatus) copyStatus.textContent = '';
+              }, 1800);
+            }).catch(function () {
+              if (copyStatus) copyStatus.textContent = (str.copyFail || '') + email;
+            });
+          }
+        });
+      }
+
+      var form = document.getElementById('contact-form');
+      var nameInput = document.getElementById('contact-name');
+      var subjectInput = document.getElementById('contact-subject');
+      var messageInput = document.getElementById('contact-message');
+      var errName = document.getElementById('err-name');
+      var errSubject = document.getElementById('err-subject');
+      var errMessage = document.getElementById('err-message');
+      var formStatus = document.getElementById('form-status');
+      var gmailLink = document.getElementById('gmail-fallback-link');
+
+      function setFieldError(errEl, msg) {
+        if (!errEl) return;
+        errEl.textContent = msg;
+        errEl.classList.toggle('hidden', !msg);
+      }
+
+      function buildLinks() {
+        if (!form) return null;
+        var to = form.getAttribute('data-target-email') || '';
+        var name = (nameInput && nameInput.value ? nameInput.value : '').trim();
+        var subject = (subjectInput && subjectInput.value ? subjectInput.value : '').trim();
+        var msg = (messageInput && messageInput.value ? messageInput.value : '').trim();
+        var fullSubject = subject || (name ? (str.defaultSubjectPrefix || 'Message from ') + name : (str.defaultSubject || 'Portfolio Contact'));
+        var fullBody = (name ? (str.greetingPrefix || '') + name + '.\n\n' : '') + msg;
+        return {
+          name: name,
+          subject: subject,
+          msg: msg,
+          mailto: 'mailto:' + to + '?subject=' + encodeURIComponent(fullSubject) + '&body=' + encodeURIComponent(fullBody),
+          gmail: 'https://mail.google.com/mail/?view=cm&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(fullSubject) + '&body=' + encodeURIComponent(fullBody),
+        };
+      }
+
+      function syncGmailHref() {
+        var links = buildLinks();
+        if (gmailLink && links) gmailLink.setAttribute('href', links.gmail);
+      }
+
+      [nameInput, subjectInput, messageInput].forEach(function (el) {
+        el?.addEventListener('input', syncGmailHref);
+      });
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var links = buildLinks();
+          if (!links) return;
+          setFieldError(errName, links.name ? '' : (str.nameErr || 'Please enter your name.'));
+          setFieldError(errSubject, links.subject ? '' : (str.subjectErr || 'Please enter a subject.'));
+          setFieldError(errMessage, links.msg ? '' : (str.msgErr || 'Please write your message.'));
+
+          if (!links.name) { nameInput?.focus(); return; }
+          if (!links.subject) { subjectInput?.focus(); return; }
+          if (!links.msg) { messageInput?.focus(); return; }
+
+          syncGmailHref();
+          if (formStatus) formStatus.textContent = str.openingMsg || 'Opening email app…';
+          window.location.href = links.mailto;
+        });
+      }
+
+      // Smooth upward overscroll to return to bottom of portfolio
+      var mainEl = document.getElementById('contact-main');
+      var returnBar = document.getElementById('return-progress');
+      var returnHint = document.getElementById('return-hint');
+      var returnTarget = str.returnUrl || '/?from=contact';
+      var upPull = 0;
+      var UP_TARGET = 140;
+      var returning = false;
+      var decayTimer = null;
+      var touchStartY = null;
+      var armed = false;
+      setTimeout(function () { armed = true; }, 260);
+
+      function isMotionOff() {
+        return (
+          document.documentElement.classList.contains('reduce-motion') ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
+      }
+
+      function renderPull() {
+        var ratio = Math.min(1, upPull / UP_TARGET);
+        if (returnBar) returnBar.style.width = (ratio * 100).toFixed(1) + '%';
+        if (returnHint) {
+          returnHint.textContent =
+            ratio > 0
+              ? (str.returnPull || 'Returning to portfolio… ') + Math.round(ratio * 100) + '%'
+              : (str.returnIdle || 'Scroll up to return to portfolio');
+        }
+        if (mainEl && !isMotionOff() && !returning) {
+          mainEl.style.transform = 'translateY(' + (ratio * 24).toFixed(1) + 'px)';
+        }
+      }
+
+      function triggerReturn() {
+        if (returning) return;
+        returning = true;
+        if (isMotionOff() || !mainEl) {
+          window.location.href = returnTarget;
+          return;
+        }
+        mainEl.style.transform = 'translateY(48px) scale(0.96)';
+        mainEl.style.opacity = '0';
+        setTimeout(function () {
+          if (window.__aztNavigate) window.__aztNavigate(returnTarget);
+          else window.location.href = returnTarget;
+        }, 260);
+      }
+
+      function addUpPull(delta) {
+        if (!armed || returning || window.scrollY > 2) return;
+        upPull = Math.min(UP_TARGET, upPull + delta);
+        renderPull();
+        clearTimeout(decayTimer);
+        decayTimer = setTimeout(function () {
+          if (!returning) {
+            upPull = 0;
+            renderPull();
+          }
+        }, 600);
+        if (upPull >= UP_TARGET) triggerReturn();
+      }
+
+      window.addEventListener('wheel', function (e) {
+        if (e.deltaY < 0 && window.scrollY <= 2) {
+          addUpPull(Math.min(60, Math.abs(e.deltaY) * 0.6));
+        } else if (e.deltaY > 0 && upPull > 0) {
+          upPull = 0;
+          renderPull();
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchstart', function (e) {
+        if (e.touches.length === 1) touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      window.addEventListener('touchmove', function (e) {
+        if (touchStartY === null || e.touches.length !== 1) return;
+        var dy = e.touches[0].clientY - touchStartY;
+        if (dy > 20 && window.scrollY <= 2) {
+          addUpPull(dy * 0.7);
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', function () { touchStartY = null; }, { passive: true });
+    })();
+  </script>
+</BaseLayout>

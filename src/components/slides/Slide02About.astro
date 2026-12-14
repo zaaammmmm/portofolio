@@ -1,8 +1,17 @@
 ---
-import { PROFILE } from '../../data/master-portfolio';
+import { getPortfolioData } from '../../data/master-portfolio';
+import { DEFAULT_LANG, UI, type Lang } from '../../i18n/ui';
 import SectionBlend from '../SectionBlend.astro';
 import SkyBackdrop from '../SkyBackdrop.astro';
 import TechLogo from '../TechLogo.astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const { PROFILE } = getPortfolioData(lang);
+const t = UI[lang].about;
 ---
 
 <section
@@ -30,7 +39,7 @@ import TechLogo from '../TechLogo.astro';
 
     <div data-reveal class="relative z-10 flex flex-col gap-5 max-w-[660px]">
       <h2 id="heading-tentang" class="font-display text-2xl sm:text-4xl font-black text-[#1E6FA8]">
-        Tentang Saya
+        {t.heading}
       </h2>
 
       <div class="flex flex-col gap-3 max-w-[60ch] text-sm sm:text-[15px] text-slate-700 leading-relaxed">
@@ -41,7 +50,7 @@ import TechLogo from '../TechLogo.astro';
 
       <div class="flex flex-col gap-2.5 pt-1">
         <h3 class="font-display text-xs sm:text-sm font-black uppercase tracking-widest text-[#1E6FA8]">
-          PENDIDIKAN
+          {t.education}
         </h3>
         <div class="flex flex-col gap-2.5">
           {PROFILE.education.map((edu) => (
@@ -73,7 +82,7 @@ import TechLogo from '../TechLogo.astro';
 
       <div class="flex flex-col gap-2 pt-1">
         <h3 class="font-display text-sm sm:text-base font-black uppercase tracking-wide text-[#17202A]">
-          KONTAK
+          {t.contact}
         </h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-[#F4F0DC]/85 border border-[#E5DEC0] rounded-lg p-3.5">
           <a
@@ -175,7 +184,7 @@ import TechLogo from '../TechLogo.astro';
     <div data-parallax="72" class="relative z-10 flex items-end justify-center pt-16 will-change-transform">
       <img
         src={PROFILE.cutout}
-        alt="Potret Ahmad Zamroni Trikarta mengenakan jas almamater UIN Sunan Kalijaga"
+        alt={t.portraitAlt}
         width="286"
         height="501"
         loading="lazy"
@@ -186,20 +195,20 @@ import TechLogo from '../TechLogo.astro';
         data-parallax="-48"
         class="absolute top-28 -left-4 lg:-left-10 z-30 rounded-lg bg-[#FBF9F1] text-[#0F172A] border border-slate-900/10 px-3.5 py-2 shadow-[0_12px_28px_-6px_rgba(15,23,42,0.35)] will-change-transform"
       >
-        <span class="block text-[10px] font-semibold text-[#1E6FA8] leading-none">Pendidikan</span>
-        <span class="block text-xs font-extrabold leading-tight mt-0.5">S1 Informatika, UIN SUKA</span>
+        <span class="block text-[10px] font-semibold text-[#1E6FA8] leading-none">{t.badgeLabel}</span>
+        <span class="block text-xs font-extrabold leading-tight mt-0.5">{t.badgeProgram}</span>
       </div>
       <div
         data-parallax="-36"
         class="absolute top-[42%] -right-2 lg:-right-6 z-30 rounded-full bg-[#E9C42D] text-[#17202A] px-3.5 py-1.5 text-xs font-extrabold shadow-[0_12px_28px_-6px_rgba(15,23,42,0.4)] will-change-transform"
       >
-        UINIC 8.0 Best Favorite
+        {t.badgeAward}
       </div>
       <div
         data-parallax="-44"
         class="absolute bottom-40 -left-2 lg:-left-8 z-30 rounded-full bg-[#0F172A] text-white border border-sky-300/25 px-3.5 py-1.5 text-xs font-bold shadow-[0_12px_28px_-6px_rgba(15,23,42,0.45)] will-change-transform"
       >
-        Full-Stack &amp; AI Systems
+        {t.badgeDiscipline}
       </div>
       <div
         data-parallax="-30"

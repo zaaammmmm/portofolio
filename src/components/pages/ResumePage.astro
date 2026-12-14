@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPortfolioData } from '../../data/master-portfolio';
+import { DEFAULT_LANG, getLangPrefix, UI, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const {
+  CERTIFICATES,
+  ORGANIZATIONS,
+  PROFILE,
+  PROJECTS,
+  TOOL_GROUPS,
+} = getPortfolioData(lang);
+const t = UI[lang];
+const r = t.resume;
+const prefix = getLangPrefix(lang);
+const homeUrl = prefix ? `${prefix}/` : '/';
+
+const flagshipIds = ['my-suka', 'siska', 'posify', 'teras-sc', 'deen', 'lokara'];
+const featuredProjects = flagshipIds
+  .map((id) => PROJECTS.find((p) => p.id === id))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const additionalProjects = PROJECTS.filter((p) => !flagshipIds.includes(p.id)).slice(0, 14);
+const featuredOrgs = ORGANIZATIONS.filter((o) => o.featured);
+---
+
+<BaseLayout title={`${t.resumePageTitle} — ${PROFILE.name}`} isSubpage={true} lang={lang}>
+  <main class="min-h-dvh bg-[#F3F5F4] text-[#111827] pt-24 pb-16 px-4 sm:px-6 print:min-h-0 print:bg-white print:p-0 print:m-0">
+    <div class="max-w-[920px] mx-auto flex flex-col gap-5 print:max-w-none print:gap-0">
+      <!-- Screen-only Controls Bar -->
+      <div class="no-print bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <p class="font-mono text-xs font-bold uppercase tracking-wider text-[#1E6FA8]">
+            {r.badge}
+          </p>
+          <p class="text-xs text-slate-600 mt-0.5">
+            {r.sub}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href={homeUrl}
+            class="px-3.5 py-2 rounded-full border border-slate-300 bg-white text-slate-800 text-xs font-bold hover:bg-slate-50 transition-colors"
+          >
+            {r.backBtn}
+          </a>
+          <button
+            id="resume-print-btn"
+            type="button"
+            class="px-4 py-2 rounded-full bg-[#1E6FA8] text-white text-xs font-bold shadow-sm hover:bg-[#1A6399] transition-colors inline-flex items-center gap-2 cursor-pointer"
+          >
+            <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>{r.printBtn}</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable A4 Resume Sheet -->
+      <article
+        id="resume-sheet"
+        class="bg-white text-[#111827] rounded-2xl border border-slate-200 shadow-md p-6 sm:p-10 md:p-12 flex flex-col gap-5 print:rounded-none print:border-0 print:shadow-none print:p-0 print:gap-4"
+      >
+        <!-- Header -->
+        <header class="border-b-2 border-[#172D43] pb-4 flex items-start sm:items-center justify-between gap-4 print:pb-3">
+          <div class="flex flex-col gap-1 min-w-0">
+            <h1 class="font-display text-2xl sm:text-3xl font-black tracking-tight text-[#111827]">
+              {PROFILE.name}
+            </h1>
+            <p class="text-sm sm:text-base font-bold text-[#1E5B94]">
+              {PROFILE.roleTags.join(' · ')}
+            </p>
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-600 font-mono pt-1">
+              <span>{PROFILE.location}</span>
+              <span aria-hidden="true">·</span>
+              <a href={`mailto:${PROFILE.email}`} class="underline underline-offset-2">{PROFILE.email}</a>
+              <span aria-hidden="true">·</span>
+              <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">
+                {PROFILE.githubHandle}
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">
+                {PROFILE.linkedinUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
+              </a>
+            </div>
+          </div>
+
+          <div class="w-[82px] sm:w-[92px] print:w-[82px] aspect-[4/5] rounded-lg border-2 border-[#172D43] bg-slate-100 overflow-hidden shrink-0">
+            <img
+              src={PROFILE.portrait}
+              alt={`${r.photoAlt} ${PROFILE.name}`}
+              width="450"
+              height="600"
+              class="w-full h-full object-cover object-[50%_18%]"
+            />
+          </div>
+        </header>
+
+        <!-- Summary -->
+        <section class="flex flex-col gap-1.5">
+          <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-[#172D43] border-b border-slate-300 pb-1">
+            {r.summaryHeading}
+          </h2>
+          <p class="text-xs sm:text-[13px] leading-relaxed text-slate-700">
+            {PROFILE.bioParagraphs.join(' ')}
+          </p>
+        </section>
+
+        <!-- Technical Skills -->
+        <section class="flex flex-col gap-1.5">
+          <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-[#172D43] border-b border-slate-300 pb-1">
+            {r.skillsHeading}
+          </h2>
+          <ul class="flex flex-col gap-1 text-xs sm:text-[13px] text-slate-800">
+            {TOOL_GROUPS.map((group) => (
+              <li>
+                <strong class="font-bold text-[#111827]">{group.heading}:</strong>{' '}
+                {group.items.map((item) => item.label).join(', ')}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Featured Projects -->
+        <section class="flex flex-col gap-2.5">
+          <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-[#172D43] border-b border-slate-300 pb-1 break-after-avoid">
+            {r.featuredHeading}
+          </h2>
+          <div class="flex flex-col gap-3 print:gap-2">
+            {featuredProjects.map((project) => (
+              <div class="flex flex-col gap-0.5 break-inside-avoid">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="text-xs sm:text-sm font-bold text-[#111827]">
+                    {project.title} — <span class="font-semibold text-slate-700">{project.role}</span>
+                  </h3>
+                  <span class="font-mono text-[11px] text-slate-500">
+                    {project.commits || project.year}
+                  </span>
+                </div>
+                <p class="font-mono text-[11px] text-slate-500">
+                  Stack: {project.tech.join(', ')}
+                  {project.metricA ? ` · ${project.metricA.value} ${project.metricA.label}` : ''}
+                </p>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  {project.summary}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- Additional Projects -->
+        <section class="flex flex-col gap-1.5">
+          <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-[#172D43] border-b border-slate-300 pb-1 break-after-avoid">
+            {r.additionalHeading}
+          </h2>
+          <ul class="list-disc pl-4 text-xs text-slate-700 leading-relaxed flex flex-col gap-1">
+            {additionalProjects.map((item) => (
+              <li class="break-inside-avoid">
+                <strong class="font-semibold text-[#111827]">{item.title}</strong> ({item.role}): {item.summary} [{item.tech.slice(0, 4).join(', ')}]
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Awards & Certificates -->
+        <section class="flex flex-col gap-1.5">
+          <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-[#172D43] border-b border-slate-300 pb-1 break-after-avoid">
+            {r.certsHeading}
+          </h2>
+          <ul class="list-disc pl-4 text-xs text-slate-700 leading-relaxed flex flex-col gap-1">
+            {CERTIFICATES.map((cert) => (
+              <li class="break-inside-avoid">
+                <strong class="font-semibold text-[#111827]">{cert.title}</strong> — {cert.issuer} ({cert.year})
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Education & Leadership -->
+        <section class="flex flex-col gap-2">
+          <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-[#172D43] border-b border-slate-300 pb-1 break-after-avoid">
+            {r.eduHeading}
+          </h2>
+          <div class="flex flex-col gap-1 text-xs sm:text-[13px] text-slate-800 break-inside-avoid">
+            {PROFILE.education.map((edu) => (
+              <div>
+                <strong class="font-bold text-[#111827]">{edu.institution}</strong> — {edu.program}{' '}
+                <span class="font-mono text-[11px] text-slate-500">({edu.period})</span>
+              </div>
+            ))}
+          </div>
+          <div class="flex flex-col gap-1.5">
+            {featuredOrgs.map((org) => (
+              <div class="flex flex-col gap-0.5 break-inside-avoid">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="text-xs font-bold text-[#111827]">{org.institution} · {org.role}</h3>
+                  <span class="font-mono text-[11px] text-slate-500 shrink-0">{org.period}</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-snug">{org.points.join(' ')}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var printBtn = document.getElementById('resume-print-btn');
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

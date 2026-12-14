@@ -111,7 +111,9 @@ export function navigateWithCurtain(url: string) {
     window.location.href = url;
     return;
   }
-  const reverse = url.indexOf('from=contact') !== -1 || (window.location.pathname.indexOf('/contact') === 0 && url.indexOf('/') === 0);
+  const reverse =
+    url.indexOf('from=contact') !== -1 ||
+    (window.location.pathname.includes('/contact') && !url.includes('/contact'));
   try {
     sessionStorage.setItem('azt-curtain', '1');
     sessionStorage.setItem('azt-curtain-dir', reverse ? 'down' : 'up');

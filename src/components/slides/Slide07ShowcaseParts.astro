@@ -1,7 +1,16 @@
 ---
-import { ECOSYSTEM_BADGES, PROFILE, PROJECTS } from '../../data/master-portfolio';
+import { getPortfolioData } from '../../data/master-portfolio';
+import { DEFAULT_LANG, UI, type Lang } from '../../i18n/ui';
 import SectionBlend from '../SectionBlend.astro';
 import TechLogo from '../TechLogo.astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const { ECOSYSTEM_BADGES, PROFILE, PROJECTS } = getPortfolioData(lang);
+const t = UI[lang].showcase;
 
 const byId = (id: string) => PROJECTS.find((p) => p.id === id)!;
 
@@ -29,7 +38,7 @@ const part4Kkn = [
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="heading-bagian-1" class="font-display text-2xl sm:text-4xl font-black text-[#1E6FA8]">
-            Infrastruktur Kampus, SSO &amp; Sistem Keamanan
+            {t.heading1}
           </h2>
         </div>
       </div>
@@ -37,7 +46,7 @@ const part4Kkn = [
         <div data-parallax="-24" class="relative flex items-end justify-center pt-4 will-change-transform">
           <img
             src={PROFILE.cutout}
-            alt="Ahmad Zamroni Trikarta"
+            alt={t.mySukaAlt}
             width="286"
             height="501"
             loading="lazy"
@@ -49,20 +58,20 @@ const part4Kkn = [
             data-open-project="my-suka"
             class="absolute bottom-2 inset-x-1 z-20 bg-[#E9C42D] text-[#17202A] text-center text-xs font-extrabold py-1.5 px-3 rounded shadow-lg cursor-pointer hover:bg-[#F0CD3E] focus-visible:outline-2 focus-visible:outline-slate-900"
           >
-            Lead Backend &amp; SSO · My-SUKA
+            {t.mySukaBadge}
           </button>
         </div>
 
         <div class="flex flex-col items-center text-center gap-2.5">
           <p class="text-sm sm:text-base font-extrabold text-[#1E6FA8]">
-            Ekosistem SSO Kampus UIN Sunan Kalijaga
+            {t.ecosystemTitle}
           </p>
           <div class="w-full rounded-xl bg-white border border-sky-100 p-5 shadow-xs">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">KONTRIBUSI REPOSITORY</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{t.repoLabel}</p>
             <p class="font-display text-5xl sm:text-6xl font-black text-[#1E6FA8] leading-none mt-1 tabular-nums">
               <span data-count="19">19</span>/59 <span class="text-3xl">+</span>
             </p>
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mt-3.5">TERINTEGRASI LINTAS</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mt-3.5">{t.integratedLabel}</p>
             <p class="font-display text-2xl sm:text-3xl font-black text-[#1E6FA8] leading-none mt-1">
               <span data-count="6">6</span> Microapps · SSO
             </p>
@@ -72,16 +81,15 @@ const part4Kkn = [
             data-open-project="my-suka"
             class="mt-1 text-xs font-bold text-[#1E6FA8] hover:underline cursor-pointer"
           >
-            Buka Detail Arsitektur My-SUKA
+            {t.openMySukaBtn}
           </button>
         </div>
 
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-          Membangun <strong class="text-slate-900">identity-server</strong> (Central Identity Directory) dan{' '}
-          <strong class="text-slate-900">portal-api</strong> dengan FastAPI, PostgreSQL, Argon2id, dan Redis. Mengamankan
-          alur login CAPTCHA (formant/coarticulation audio synthesis &amp; countdown), menghubungkan 6 microapps{' '}
-          (<strong class="text-slate-900">SISKA, TERAS SC, CampusFix, SUKA-Ketemu, Box-Archive, PaaS</strong>) via SSO
-          v1.1, serta deployment Docker Compose + Caddy.
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          {t.ssoDescBefore} <strong class="text-slate-900">identity-server</strong> {t.ssoDescMid1}{' '}
+          <strong class="text-slate-900">portal-api</strong> {t.ssoDescMid2}
+          <strong class="text-slate-900">SISKA, TERAS SC, CampusFix, SUKA-Ketemu, Box-Archive, PaaS</strong>
+          {t.ssoDescAfter}
         </p>
       </div>
 
@@ -89,7 +97,7 @@ const part4Kkn = [
       <div class="rounded-2xl bg-white text-slate-900 border border-slate-200/90 p-4 sm:p-5 shadow-xs">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <span class="text-xs font-extrabold text-[#1E6FA8]">
-            Arsitektur SSO v1.1 — Klik node untuk detail
+            {t.ssoDiagramTitle}
           </span>
           <span id="sso-inspector-badge" class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded bg-sky-50 text-[#1E6FA8] border border-sky-200">
             IDENTITY SERVER
@@ -102,9 +110,9 @@ const part4Kkn = [
             data-sso-node="portal"
             class="sso-node rounded-xl border border-slate-200 bg-[#F8FAFC] hover:bg-slate-100/80 p-3 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
           >
-            <p class="font-mono text-[10px] font-bold text-[#1E6FA8] uppercase">01 · Gateway</p>
-            <p class="text-sm font-extrabold text-slate-900 mt-0.5">Portal Akademik</p>
-            <p class="text-[11px] text-slate-600 mt-0.5">portal-api · CAPTCHA Audio</p>
+            <p class="font-mono text-[10px] font-bold text-[#1E6FA8] uppercase">{t.ssoPortalStep}</p>
+            <p class="text-sm font-extrabold text-slate-900 mt-0.5">{t.ssoPortalTitle}</p>
+            <p class="text-[11px] text-slate-600 mt-0.5">{t.ssoPortalSub}</p>
           </button>
 
           <!-- Animated Flow Connector 1 -->
@@ -122,9 +130,9 @@ const part4Kkn = [
             aria-pressed="true"
             class="sso-node rounded-xl border-2 border-[#1E6FA8] bg-[#EEF4F9] p-3 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
           >
-            <p class="font-mono text-[10px] font-bold text-[#1E6FA8] uppercase">02 · Core Auth</p>
-            <p class="text-sm font-extrabold text-slate-900 mt-0.5">Identity Server</p>
-            <p class="text-[11px] text-slate-700 mt-0.5">FastAPI · Argon2id · Redis</p>
+            <p class="font-mono text-[10px] font-bold text-[#1E6FA8] uppercase">{t.ssoIdpStep}</p>
+            <p class="text-sm font-extrabold text-slate-900 mt-0.5">{t.ssoIdpTitle}</p>
+            <p class="text-[11px] text-slate-700 mt-0.5">{t.ssoIdpSub}</p>
           </button>
 
           <!-- Animated Flow Connector 2 -->
@@ -141,17 +149,17 @@ const part4Kkn = [
             data-sso-node="apps"
             class="sso-node rounded-xl border border-slate-200 bg-[#F8FAFC] hover:bg-slate-100/80 p-3 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
           >
-            <p class="font-mono text-[10px] font-bold text-emerald-700 uppercase">03 · Target</p>
-            <p class="text-sm font-extrabold text-slate-900 mt-0.5">6 Microapps Kampus</p>
-            <p class="text-[11px] text-slate-600 mt-0.5">SISKA, Teras SC, PaaS, dll</p>
+            <p class="font-mono text-[10px] font-bold text-emerald-700 uppercase">{t.ssoAppsStep}</p>
+            <p class="text-sm font-extrabold text-slate-900 mt-0.5">{t.ssoAppsTitle}</p>
+            <p class="text-[11px] text-slate-600 mt-0.5">{t.ssoAppsSub}</p>
           </button>
         </div>
 
         <div class="mt-3.5 pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <div>
-            <span id="sso-inspector-title" class="font-bold text-[#1E6FA8]">Identity Server (Central Directory):</span>{' '}
+            <span id="sso-inspector-title" class="font-bold text-[#1E6FA8]">{t.ssoDefaultTitle}</span>{' '}
             <span id="sso-inspector-desc" class="text-slate-600">
-              Validasi kredensial Argon2id, manajemen sesi Redis, serta penerbitan token SSO lintas 6 layanan kampus.
+              {t.ssoDefaultDesc}
             </span>
           </div>
         </div>
@@ -181,7 +189,7 @@ const part4Kkn = [
                   <h3 class="text-base font-extrabold text-slate-900">{proj.title}</h3>
                   <p class="text-xs text-slate-600 mt-1 line-clamp-3">{proj.summary}</p>
                 </div>
-                <span class="text-[11px] font-bold text-[#1E6FA8]">Lihat detail proyek</span>
+                <span class="text-[11px] font-bold text-[#1E6FA8]">{t.viewDetails}</span>
               </button>
             ))}
           </div>
@@ -194,11 +202,11 @@ const part4Kkn = [
           data-expand-btn="bagian-1"
           aria-controls="expand-bagian-1"
           aria-expanded="false"
-          data-more-label="Lihat selengkapnya (+3 proyek infrastruktur)"
-          data-less-label="Tampilkan lebih sedikit"
+          data-more-label={t.morePart1}
+          data-less-label={t.lessBtn}
           class="inline-flex items-center gap-2 rounded-full bg-white hover:bg-sky-50 border border-sky-200/90 px-5 py-2.5 text-xs font-extrabold text-[#1E6FA8] shadow-xs hover:shadow-sm transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
         >
-          <span data-expand-label>Lihat selengkapnya (+3 proyek infrastruktur)</span>
+          <span data-expand-label>{t.morePart1}</span>
           <svg data-expand-chevron class="size-4 transition-transform duration-250 ease-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
@@ -215,7 +223,7 @@ const part4Kkn = [
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="heading-bagian-2" class="font-display text-2xl sm:text-4xl font-black text-[#1E6FA8]">
-            AI, Mobile PWA, Game Dev, IoT &amp; KKN 120
+            {t.heading2}
           </h2>
         </div>
         <button
@@ -223,14 +231,14 @@ const part4Kkn = [
           data-open-archive
           class="text-xs font-bold text-[#1E6FA8] bg-[#1E6FA8]/10 hover:bg-[#1E6FA8]/18 px-4 py-2 rounded-full cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
         >
-          Indeks Lengkap 36 Proyek
+          {UI[lang].featured.indexShortBtn}
         </button>
       </div>
 
       <!-- Segmented Domain Tabs -->
       <div
         role="tablist"
-        aria-label="Filter domain karya terpadu"
+        aria-label={t.tabListAria}
         class="inline-flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-slate-900/5 border border-slate-900/10 self-start"
       >
         <button
@@ -240,7 +248,7 @@ const part4Kkn = [
           data-karya-tab="ai"
           class="karya-tab px-4 py-2 rounded-xl text-xs font-extrabold bg-[#1E6FA8] text-white shadow-xs transition-colors cursor-pointer"
         >
-          AI, EdTech &amp; Data (6)
+          {t.tabAi}
         </button>
         <button
           type="button"
@@ -249,7 +257,7 @@ const part4Kkn = [
           data-karya-tab="mobile"
           class="karya-tab px-4 py-2 rounded-xl text-xs font-extrabold text-slate-700 hover:bg-white/80 transition-colors cursor-pointer"
         >
-          Mobile, PWA &amp; Ekosistem (6)
+          {t.tabMobile}
         </button>
         <button
           type="button"
@@ -258,7 +266,7 @@ const part4Kkn = [
           data-karya-tab="game-kkn"
           class="karya-tab px-4 py-2 rounded-xl text-xs font-extrabold text-slate-700 hover:bg-white/80 transition-colors cursor-pointer"
         >
-          Game Dev, IoT &amp; KKN 120 (13)
+          {t.tabGameKkn}
         </button>
       </div>
 
@@ -299,7 +307,7 @@ const part4Kkn = [
                     <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700">{t}</span>
                   ))}
                 </div>
-                <span class="text-[11px] font-bold text-[#1E6FA8] shrink-0">Detail</span>
+                <span class="text-[11px] font-bold text-[#1E6FA8] shrink-0">{t.cardDetail}</span>
               </div>
             </button>
           ))}
@@ -332,8 +340,8 @@ const part4Kkn = [
                     <p class="text-xs text-slate-600 line-clamp-2 mt-1 leading-relaxed">{proj.summary}</p>
                   </div>
                   <div class="flex flex-wrap gap-1 pt-2 border-t border-slate-100">
-                    {proj.tech.slice(0, 4).map((t) => (
-                      <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700">{t}</span>
+                    {proj.tech.slice(0, 4).map((techItem) => (
+                      <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700">{techItem}</span>
                     ))}
                   </div>
                 </button>
@@ -364,11 +372,11 @@ const part4Kkn = [
               </div>
               <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
                 <div class="flex flex-wrap gap-1">
-                  {proj.tech.slice(0, 3).map((t) => (
-                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-50/70 text-sky-900">{t}</span>
+                  {proj.tech.slice(0, 3).map((techItem) => (
+                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-50/70 text-sky-900">{techItem}</span>
                   ))}
                 </div>
-                <span class="text-[11px] font-bold text-[#1E6FA8] shrink-0">Detail</span>
+                <span class="text-[11px] font-bold text-[#1E6FA8] shrink-0">{t.cardDetail}</span>
               </div>
             </button>
           ))}
@@ -383,7 +391,7 @@ const part4Kkn = [
           <div class="overflow-hidden pt-1">
             <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs">
               <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-[#1E6FA8] mb-3">
-                Institusi &amp; Ekosistem Teknologi Terhubung
+                {t.ecosystemHeading}
               </p>
               <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
                 {ECOSYSTEM_BADGES.map((item) => (
@@ -409,9 +417,9 @@ const part4Kkn = [
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-xs flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#1E6FA8]">
-                Game Dev, IoT &amp; Creative Coding
+                {t.gameDevGroup}
               </span>
-              <span class="font-mono text-[10px] text-slate-500">{part4Tech.length} Karya</span>
+              <span class="font-mono text-[10px] text-slate-500">{part4Tech.length} {t.worksCountSuffix}</span>
             </div>
             <div class="flex flex-col gap-2.5">
               {part4Tech.slice(0, 3).map((proj) => (
@@ -435,9 +443,9 @@ const part4Kkn = [
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-xs flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#1E6FA8]">
-                KKN 120 Magelang, UMKM &amp; Media Kreatif
+                {t.kknGroup}
               </span>
-              <span class="font-mono text-[10px] text-slate-500">{part4Kkn.length} Karya</span>
+              <span class="font-mono text-[10px] text-slate-500">{part4Kkn.length} {t.worksCountSuffix}</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {part4Kkn.slice(0, 4).map((proj) => (
@@ -451,7 +459,7 @@ const part4Kkn = [
                     <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">{proj.title}</h3>
                     <p class="text-[11px] text-slate-600 line-clamp-2 mt-0.5">{proj.summary}</p>
                   </div>
-                  <span class="text-[10px] font-bold text-[#1E6FA8]">Detail</span>
+                  <span class="text-[10px] font-bold text-[#1E6FA8]">{t.cardDetail}</span>
                 </button>
               ))}
             </div>
@@ -496,7 +504,7 @@ const part4Kkn = [
                       <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">{proj.title}</h3>
                       <p class="text-[11px] text-slate-600 line-clamp-2 mt-0.5">{proj.summary}</p>
                     </div>
-                    <span class="text-[10px] font-bold text-[#1E6FA8]">Detail</span>
+                    <span class="text-[10px] font-bold text-[#1E6FA8]">{t.cardDetail}</span>
                   </button>
                 ))}
               </div>
@@ -511,11 +519,11 @@ const part4Kkn = [
           data-expand-btn="bagian-2"
           aria-controls="expand-bagian-2-ai"
           aria-expanded="false"
-          data-more-label="Lihat selengkapnya (+3 alat AI & Data)"
-          data-less-label="Tampilkan lebih sedikit"
+          data-more-label={t.tabMoreLabels.ai}
+          data-less-label={t.lessBtn}
           class="inline-flex items-center gap-2 rounded-full bg-white hover:bg-sky-50 border border-slate-300/80 px-5 py-2.5 text-xs font-extrabold text-[#1E6FA8] shadow-xs hover:shadow-sm transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
         >
-          <span data-expand-label>Lihat selengkapnya (+3 alat AI &amp; Data)</span>
+          <span data-expand-label>{t.tabMoreLabels.ai}</span>
           <svg data-expand-chevron class="size-4 transition-transform duration-250 ease-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
@@ -526,6 +534,8 @@ const part4Kkn = [
     <SectionBlend to="#0F172A" />
   </section>
 </div>
+
+<script id="tab-more-labels-json" type="application/json" set:html={JSON.stringify(t.tabMoreLabels)}></script>
 
 <style>
   [data-expand-box] {
@@ -561,11 +571,10 @@ const part4Kkn = [
     var btn2 = document.querySelector('[data-expand-btn="bagian-2"]');
     var activeTab = 'ai';
     var expandedMap = { 'bagian-1': false, 'bagian-2': false };
-    var tabMoreLabels = {
-      ai: 'Lihat selengkapnya (+3 alat AI & Data)',
-      mobile: 'Lihat selengkapnya (Ekosistem & Institusi)',
-      'game-kkn': 'Lihat selengkapnya (+6 Game, IoT & KKN)',
-    };
+    var tabMoreLabels = {};
+    try {
+      tabMoreLabels = JSON.parse(document.getElementById('tab-more-labels-json')?.textContent || '{}');
+    } catch (e) {}
 
     document.querySelectorAll('[data-expand-box]').forEach(function (box) {
       box.inert = true;
@@ -576,11 +585,12 @@ const part4Kkn = [
       var open = expandedMap['bagian-2'];
       var labelEl = btn2.querySelector('[data-expand-label]');
       var chevron = btn2.querySelector('[data-expand-chevron]');
-      var moreText = tabMoreLabels[activeTab] || 'Lihat selengkapnya';
+      var moreText = tabMoreLabels[activeTab] || 'Show more';
+      var lessText = btn2.getAttribute('data-less-label') || 'Show less';
       btn2.setAttribute('data-more-label', moreText);
       btn2.setAttribute('aria-controls', 'expand-bagian-2-' + activeTab);
       btn2.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (labelEl) labelEl.textContent = open ? 'Tampilkan lebih sedikit' : moreText;
+      if (labelEl) labelEl.textContent = open ? lessText : moreText;
       if (chevron) chevron.style.transform = open ? 'rotate(180deg)' : '';
     }
 

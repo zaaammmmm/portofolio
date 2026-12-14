@@ -1,12 +1,21 @@
 ---
-import { PROFILE } from '../../data/master-portfolio';
+import { getPortfolioData } from '../../data/master-portfolio';
+import { DEFAULT_LANG, UI, type Lang } from '../../i18n/ui';
 import SectionBlend from '../SectionBlend.astro';
 import SkyBackdrop from '../SkyBackdrop.astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const { PROFILE } = getPortfolioData(lang);
+const t = UI[lang].hero;
 ---
 
 <section
   id="cover"
-  aria-label="Halaman Pembuka Portofolio"
+  aria-label={t.sectionAria}
   class="band-section overflow-hidden bg-gradient-to-br from-[#2B8AC6] via-[#3A9AD6] to-[#1E6FA8] text-white flex flex-col justify-between pt-20 pb-20 sm:pb-24"
 >
   <SkyBackdrop variant="day" align="right" softTop={false} />
@@ -58,7 +67,7 @@ import SkyBackdrop from '../SkyBackdrop.astro';
         {PROFILE.eyebrow}
       </p>
       <div class="text-right leading-tight">
-        <p class="text-xs sm:text-sm font-semibold tracking-widest uppercase text-white/85">TAHUN</p>
+        <p class="text-xs sm:text-sm font-semibold tracking-widest uppercase text-white/85">{t.yearLabel}</p>
         <p class="font-display text-lg sm:text-2xl font-black tracking-tight text-white">{PROFILE.year}</p>
       </div>
     </div>
@@ -105,14 +114,14 @@ import SkyBackdrop from '../SkyBackdrop.astro';
 
         <a
           href="#tentang"
-          aria-label="Scroll down ke bagian Tentang Saya"
+          aria-label={t.scrollAria}
           class="group hidden sm:inline-flex shrink-0 items-center gap-2.5 rounded-full bg-slate-950/40 hover:bg-slate-950/60 backdrop-blur-sm border border-white/35 px-4 py-2.5 text-white shadow-lg transition-all duration-200 hover:translate-y-0.5 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <span class="relative w-[18px] h-[28px] rounded-full border-2 border-white/90 flex justify-center pt-1.5" aria-hidden="true">
             <span class="hero-mouse-wheel w-1 h-1.5 rounded-full bg-[#E9C42D]"></span>
           </span>
           <span class="font-mono text-[11px] font-bold uppercase tracking-[0.16em] whitespace-nowrap">
-            Scroll Down
+            {t.scrollDown}
           </span>
         </a>
       </div>

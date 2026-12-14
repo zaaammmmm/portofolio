@@ -1,21 +1,29 @@
 ---
 import { PROFILE } from '../data/master-portfolio';
+import { DEFAULT_LANG, getLangPrefix, UI, type Lang } from '../i18n/ui';
 
 interface Props {
   isSubpage?: boolean;
+  lang?: Lang;
 }
 
-const { isSubpage = false } = Astro.props;
+const { isSubpage = false, lang = DEFAULT_LANG } = Astro.props;
+const t = UI[lang].cmd;
+const prefix = getLangPrefix(lang);
+const homeUrl = prefix ? `${prefix}/` : '/';
 ---
 
 <dialog
   id="cmd-palette"
   data-lenis-prevent
-  aria-label="Command palette cepat"
+  aria-label={t.aria}
   data-subpage={isSubpage ? '1' : '0'}
+  data-home-url={homeUrl}
   data-email={PROFILE.email}
   data-github={PROFILE.githubUrl}
   data-linkedin={PROFILE.linkedinUrl}
+  data-no-match={t.noMatch}
+  data-copied={t.copied}
   class="no-print p-0 bg-transparent border-0 w-[calc(100%-2rem)] max-w-lg m-auto overflow-visible backdrop:bg-slate-950/60 backdrop:backdrop-blur-xs"
 >
   <div class="bg-[#FBF9F1] text-slate-900 rounded-2xl border border-slate-900/15 shadow-2xl overflow-hidden">
@@ -23,7 +31,7 @@ const { isSubpage = false } = Astro.props;
     <div class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider">
         <span class="size-2 rounded-full bg-[#E9C42D] inline-block" aria-hidden="true"></span>
-        <span>AZT.CMD // COMMAND PALETTE</span>
+        <span>{t.title}</span>
       </div>
       <button
         id="cmd-close"
@@ -40,7 +48,7 @@ const { isSubpage = false } = Astro.props;
       <input
         id="cmd-input"
         type="search"
-        placeholder="Cari section, proyek, CV/Resume, atau aksi..."
+        placeholder={t.placeholder}
         autocomplete="off"
         class="w-full bg-transparent text-slate-900 font-mono text-xs sm:text-sm placeholder:text-slate-400 focus:outline-none"
       />
@@ -52,11 +60,13 @@ const { isSubpage = false } = Astro.props;
 
     <!-- Footer hints -->
     <div class="px-4 py-2 bg-[#F4F1E8] border-t border-slate-200 flex items-center justify-between font-mono text-[11px] text-slate-500">
-      <span>↑↓ Navigasi · ↵ Jalankan · Cmd/Ctrl+K</span>
+      <span>{t.footerHint}</span>
       <span id="cmd-feedback" class="text-[#1E6FA8] font-bold"></span>
     </div>
   </div>
 </dialog>
+
+<script id="cmd-items-json" type="application/json" set:html={JSON.stringify(t.items)}></script>
 
 <script is:inline>
   (function () {
@@ -68,77 +78,64 @@ const { isSubpage = false } = Astro.props;
     if (!dialog || !input || !list) return;
 
     var isSubpage = dialog.getAttribute('data-subpage') === '1';
+    var homeUrl = dialog.getAttribute('data-home-url') || '/';
     var email = dialog.getAttribute('data-email') || '';
     var github = dialog.getAttribute('data-github') || '';
     var linkedin = dialog.getAttribute('data-linkedin') || '';
+    var noMatchText = dialog.getAttribute('data-no-match') || 'No matching commands.';
+    var copiedText = dialog.getAttribute('data-copied') || 'COPIED!';
 
-    var commands = [
-      { id: 'nav-hero', group: 'NAV', label: 'Ke Beranda / Hero', run: function () { goSection('#cover'); } },
-      { id: 'nav-about', group: 'NAV', label: 'Ke Tentang Saya & Pendidikan', run: function () { goSection('#tentang'); } },
-      { id: 'nav-skills', group: 'NAV', label: 'Ke Keahlian & Tech Stack', run: function () { goSection('#keahlian'); } },
-      { id: 'nav-org', group: 'NAV', label: 'Ke Pengalaman Organisasi', run: function () { goSection('#organisasi'); } },
-      { id: 'nav-comm', group: 'NAV', label: 'Ke Pengalaman Kepanitiaan', run: function () { goSection('#kepanitiaan'); } },
-      { id: 'nav-featured', group: 'NAV', label: 'Ke Proyek Engineering Unggulan', run: function () { goSection('#proyek-unggulan'); } },
-      { id: 'nav-certs', group: 'NAV', label: 'Ke Sertifikat Prestasi & Peran', run: function () { goSection('#sertifikat'); } },
-      { id: 'nav-archive', group: 'NAV', label: 'Ke Arsip & Indeks 36 Proyek', run: function () { goSection('#arsip'); } },
-      { id: 'nav-karya', group: 'NAV', label: 'Ke Rekam Jejak Karya (Bagian 1–4)', run: function () { goSection('#karya'); } },
-      { id: 'nav-resume', group: 'CV', label: 'Buka Resume / CV Template (/resume)', run: function () { (window.__aztNavigate ? window.__aztNavigate('/resume') : (window.location.href = '/resume')); } },
-      { id: 'nav-contact', group: 'NAV', label: 'Buka Halaman Kontak (/contact)', run: function () { (window.__aztNavigate ? window.__aztNavigate('/contact') : (window.location.href = '/contact')); } },
-      { id: 'mod-archive', group: 'MODAL', label: 'Buka Modal Indeks Lengkap 36 Proyek', run: function () { clickTrigger('[data-open-archive]', '/#arsip'); } },
-      { id: 'mod-timeline', group: 'MODAL', label: 'Buka Modal Timeline 2018–2026', run: function () { clickTrigger('[data-open-timeline]', '/#organisasi'); } },
-      { id: 'mod-comm', group: 'MODAL', label: 'Buka Modal 17 Kepanitiaan & Acara', run: function () { clickTrigger('[data-open-committees]', '/#kepanitiaan'); } },
-      {
-        id: 'act-email',
-        group: 'AKSI',
-        label: 'Salin Email (' + email + ')',
-        keepOpen: true,
+    var rawItems = [];
+    try {
+      rawItems = JSON.parse(document.getElementById('cmd-items-json')?.textContent || '[]');
+    } catch (e) {
+      rawItems = [];
+    }
+
+    var commands = rawItems.map(function (item) {
+      var label = item.labelPrefix ? item.labelPrefix + ' (' + email + ')' : item.label;
+      return {
+        id: item.id,
+        group: item.group,
+        label: label,
+        keepOpen: item.action === 'email',
         run: function () {
-          if (navigator.clipboard && email) {
-            navigator.clipboard.writeText(email).then(function () {
-              if (feedback) feedback.textContent = 'TERUSALIN!';
-              setTimeout(function () {
-                if (feedback) feedback.textContent = '';
-                dialog.close();
-              }, 650);
-            });
+          if (item.action === 'section') {
+            goSection(item.target);
+          } else if (item.action === 'route' || item.action === 'lang') {
+            (window.__aztNavigate ? window.__aztNavigate(item.target) : (window.location.href = item.target));
+          } else if (item.action === 'trigger') {
+            clickTrigger(item.target, item.fallback);
+          } else if (item.action === 'email') {
+            if (navigator.clipboard && email) {
+              navigator.clipboard.writeText(email).then(function () {
+                if (feedback) feedback.textContent = copiedText;
+                setTimeout(function () {
+                  if (feedback) feedback.textContent = '';
+                  dialog.close();
+                }, 650);
+              });
+            }
+          } else if (item.action === 'motion') {
+            var btn = document.querySelector('[data-motion-toggle]');
+            if (btn) btn.click();
+          } else if (item.action === 'print') {
+            window.print();
+          } else if (item.action === 'ext') {
+            var extUrl = item.target === 'github' ? github : linkedin;
+            if (extUrl) window.open(extUrl, '_blank', 'noopener,noreferrer');
           }
         },
-      },
-      {
-        id: 'act-motion',
-        group: 'AKSI',
-        label: 'Kurangi / Aktifkan Animasi (Hemat Data & RAM)',
-        run: function () {
-          var btn = document.querySelector('[data-motion-toggle]');
-          if (btn) btn.click();
-        },
-      },
-      {
-        id: 'act-print',
-        group: 'AKSI',
-        label: 'Cetak / Ekspor PDF Halaman Ini',
-        run: function () { window.print(); },
-      },
-      {
-        id: 'ext-gh',
-        group: 'LINK',
-        label: 'Buka Profil GitHub',
-        run: function () { window.open(github, '_blank', 'noopener,noreferrer'); },
-      },
-      {
-        id: 'ext-li',
-        group: 'LINK',
-        label: 'Buka Profil LinkedIn',
-        run: function () { window.open(linkedin, '_blank', 'noopener,noreferrer'); },
-      },
-    ];
+      };
+    });
 
     var filtered = commands.slice();
     var activeIdx = 0;
 
     function goSection(hash) {
       if (isSubpage) {
-        (window.__aztNavigate ? window.__aztNavigate('/' + hash) : (window.location.href = '/' + hash));
+        var destUrl = homeUrl + hash;
+        (window.__aztNavigate ? window.__aztNavigate(destUrl) : (window.location.href = destUrl));
         return;
       }
       if (window.__aztScrollTo) {
@@ -183,7 +180,7 @@ const { isSubpage = false } = Astro.props;
       if (!filtered.length) {
         var empty = document.createElement('li');
         empty.className = 'px-4 py-6 text-center font-mono text-xs text-slate-400';
-        empty.textContent = 'Tidak ada perintah yang cocok.';
+        empty.textContent = noMatchText;
         list.appendChild(empty);
         return;
       }

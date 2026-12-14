@@ -1,8 +1,17 @@
 ---
-import { COMMITTEES, ORGANIZATIONS, PROFILE } from '../../data/master-portfolio';
+import { getPortfolioData } from '../../data/master-portfolio';
+import { DEFAULT_LANG, UI, type Lang } from '../../i18n/ui';
 import SectionBlend from '../SectionBlend.astro';
 import SkyBackdrop from '../SkyBackdrop.astro';
 import TechLogo from '../TechLogo.astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const { COMMITTEES, ORGANIZATIONS, PROFILE } = getPortfolioData(lang);
+const t = UI[lang].org;
 
 const orgOrder = ['MPK', 'DA', 'PRMD', 'HMPS', 'SC'];
 const featuredOrgs = ORGANIZATIONS.filter((o) => o.featured).sort(
@@ -26,7 +35,7 @@ const featuredCommittees = COMMITTEES.filter((c) => c.featured).sort(
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="heading-organisasi" class="font-display text-2xl sm:text-4xl font-black text-[#1E6FA8]">
-            Pengalaman Organisasi
+            {t.heading}
           </h2>
         </div>
         <button
@@ -34,7 +43,7 @@ const featuredCommittees = COMMITTEES.filter((c) => c.featured).sort(
           data-open-timeline
           class="text-xs font-bold text-[#1E6FA8] hover:bg-[#1E6FA8]/15 transition-colors cursor-pointer px-4 py-2 rounded-full bg-[#1E6FA8]/10 focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
         >
-          Timeline 2018–2026
+          {t.timelineBtn}
         </button>
       </div>
 
@@ -55,7 +64,7 @@ const featuredCommittees = COMMITTEES.filter((c) => c.featured).sort(
         <!-- Road Start Marker -->
         <div class="relative z-10 flex items-center md:justify-center pl-14 md:pl-0 mb-6">
           <span class="font-mono text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-slate-900 text-white shadow-sm">
-            Jejak Kepemimpinan
+            {t.roadStart}
           </span>
         </div>
 
@@ -118,7 +127,7 @@ const featuredCommittees = COMMITTEES.filter((c) => c.featured).sort(
         <!-- Road End Marker -->
         <div class="relative z-10 flex items-center md:justify-center pl-14 md:pl-0 mt-6">
           <span class="font-mono text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-[#1E6FA8] text-white shadow-sm">
-            2025 – Sekarang
+            {t.roadEnd}
           </span>
         </div>
       </div>
@@ -156,7 +165,7 @@ const featuredCommittees = COMMITTEES.filter((c) => c.featured).sort(
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 id="heading-kepanitiaan" class="font-display text-2xl sm:text-4xl font-black text-[#1E6FA8]">
-              Pengalaman Kepanitiaan
+              {t.committeeHeading}
             </h2>
           </div>
           <button
@@ -164,7 +173,7 @@ const featuredCommittees = COMMITTEES.filter((c) => c.featured).sort(
             data-open-committees
             class="text-xs font-bold text-[#17202A] bg-[#E9C42D]/25 hover:bg-[#E9C42D]/40 px-4 py-2 rounded-full cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#17202A]"
           >
-            Semua 17 Kepanitiaan &amp; Acara
+            {t.committeeBtn}
           </button>
         </div>
 

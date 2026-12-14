@@ -1,7 +1,16 @@
 ---
-import { ARCHIVE_HIGHLIGHTS, CERTIFICATES } from '../../data/master-portfolio';
+import { getPortfolioData } from '../../data/master-portfolio';
+import { DEFAULT_LANG, UI, type Lang } from '../../i18n/ui';
 import SectionBlend from '../SectionBlend.astro';
 import SkyBackdrop from '../SkyBackdrop.astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const { ARCHIVE_HIGHLIGHTS, CERTIFICATES } = getPortfolioData(lang);
+const t = UI[lang].featured;
 
 const leftHighlights = ARCHIVE_HIGHLIGHTS.slice(0, 8);
 const rightHighlights = ARCHIVE_HIGHLIGHTS.slice(8);
@@ -17,7 +26,7 @@ const rightHighlights = ARCHIVE_HIGHLIGHTS.slice(8);
     <div class="band-inner mb-8 flex flex-wrap items-end justify-between gap-3">
       <div>
         <h2 id="heading-sertifikat" class="font-display text-2xl sm:text-4xl font-black text-[#1E6FA8]">
-          Sertifikat &amp; Penghargaan
+          {t.certsHeading}
         </h2>
       </div>
       <button
@@ -26,7 +35,7 @@ const rightHighlights = ARCHIVE_HIGHLIGHTS.slice(8);
         data-open-cert-title={`${CERTIFICATES[0].title} — ${CERTIFICATES[0].subtitle} (${CERTIFICATES[0].credentialNo})`}
         class="text-xs font-bold text-[#17202A] bg-[#E9C42D]/90 hover:bg-[#F0CD3E] px-4 py-2 rounded-full cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
       >
-        Lihat Sertifikat
+        {t.viewCertBtn}
       </button>
     </div>
 
@@ -52,7 +61,7 @@ const rightHighlights = ARCHIVE_HIGHLIGHTS.slice(8);
               <div class="pt-3 px-1">
                 <p class="text-sm sm:text-base font-extrabold text-slate-900 line-clamp-1">{cert.title}</p>
                 <p class="text-xs sm:text-sm text-slate-600 line-clamp-1 mt-0.5">{cert.subtitle}</p>
-                <p class="font-mono text-[11px] font-semibold text-slate-800 mt-1.5 truncate">{cert.year} · Klik perbesar</p>
+                <p class="font-mono text-[11px] font-semibold text-slate-800 mt-1.5 truncate">{cert.year} · {t.clickEnlarge}</p>
               </div>
             </button>
           ))}
@@ -61,7 +70,7 @@ const rightHighlights = ARCHIVE_HIGHLIGHTS.slice(8);
 
       <div class="band-inner flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/70 pt-4 text-xs text-slate-600">
         <p class="font-semibold">
-          Seluruh sertifikat terverifikasi HMPS Informatika &amp; UINIC Nasional UIN Sunan Kalijaga Yogyakarta.
+          {t.certsNote}
         </p>
       </div>
     </div>
@@ -80,7 +89,7 @@ const rightHighlights = ARCHIVE_HIGHLIGHTS.slice(8);
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="heading-list-prestasi" class="font-display text-2xl sm:text-4xl font-black text-white">
-            List Prestasi &amp; Rekam Jejak
+            {t.archiveHeading}
           </h2>
         </div>
       </div>
@@ -100,14 +109,14 @@ const rightHighlights = ARCHIVE_HIGHLIGHTS.slice(8);
 
       <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/20">
         <p class="text-xs sm:text-sm text-white/90 font-medium">
-          Seluruh 36 proyek terdokumentasi di Master Portfolio tersedia untuk ditelusuri per bagian dan teknologi.
+          {t.archiveDesc}
         </p>
         <button
           type="button"
           data-open-archive
           class="px-5 py-2.5 rounded-full bg-[#E9C42D] text-[#17202A] text-xs sm:text-sm font-extrabold shadow-md hover:bg-[#F0CD3E] active:scale-[0.98] transition-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-white"
         >
-          Buka Indeks Lengkap 36 Proyek
+          {t.openIndexBtn}
         </button>
       </div>
     </div>

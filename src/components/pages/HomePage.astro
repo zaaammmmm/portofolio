@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Slide01Hero from '../slides/Slide01Hero.astro';
+import Slide02About from '../slides/Slide02About.astro';
+import Slide03Skills from '../slides/Slide03Skills.astro';
+import Slide04OrgCommittee from '../slides/Slide04OrgCommittee.astro';
+import Slide05FeaturedProjectsAndCerts from '../slides/Slide05FeaturedProjectsAndCerts.astro';
+import Slide06AwardsAndArchive from '../slides/Slide06AwardsAndArchive.astro';
+import Slide07ShowcaseParts from '../slides/Slide07ShowcaseParts.astro';
+import ScrollPortal from '../ScrollPortal.astro';
+import DeckModals from '../DeckModals.astro';
+import { getPortfolioData } from '../../data/master-portfolio';
+import { DEFAULT_LANG, UI, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const { PROFILE } = getPortfolioData(lang);
+const t = UI[lang].footer;
+---
+
+<BaseLayout lang={lang}>
+  <main class="w-full flex flex-col">
+    <Slide01Hero lang={lang} />
+    <Slide02About lang={lang} />
+    <Slide03Skills lang={lang} />
+    <Slide04OrgCommittee lang={lang} />
+    <Slide05FeaturedProjectsAndCerts lang={lang} />
+    <Slide06AwardsAndArchive lang={lang} />
+    <Slide07ShowcaseParts lang={lang} />
+
+    <footer class="no-print w-full bg-[#0F172A] text-slate-300 border-t border-white/10">
+      <div class="band-inner py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+        <div class="flex flex-col gap-1">
+          <p class="text-sm font-extrabold text-white">
+            {PROFILE.name}
+          </p>
+          <p class="text-slate-400">
+            {PROFILE.location} · {t.subtitle}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 font-semibold">
+          <a href={`mailto:${PROFILE.email}`} class="hover:text-white underline underline-offset-4">
+            {PROFILE.email}
+          </a>
+          <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-white">
+            GitHub
+          </a>
+          <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" class="hover:text-white">
+            LinkedIn
+          </a>
+          <a href={PROFILE.instagramUrl} target="_blank" rel="noopener noreferrer" class="hover:text-white">
+            Instagram
+          </a>
+          <a href="#cover" class="text-[#E9C42D] hover:underline">
+            {t.backTop}
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <ScrollPortal lang={lang} />
+  </main>
+
+  <DeckModals lang={lang} />
+</BaseLayout>

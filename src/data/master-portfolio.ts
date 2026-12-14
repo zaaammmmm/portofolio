@@ -1,3 +1,18 @@
+import type { Lang } from '../i18n/ui';
+import {
+  ALL_COMMITTEE_ROWS_EN,
+  ARCHIVE_HIGHLIGHTS_EN,
+  CERT_EN,
+  COMMITTEE_EN,
+  KEY_PILLARS_EN,
+  ORG_EN,
+  PROFILE_EN,
+  PROJECT_EN,
+  TECHNICAL_ROLES_EN,
+  TIMELINE_BLOCKS_EN,
+  TOOL_GROUP_HEADINGS_EN,
+} from './master-portfolio.en';
+
 export type ProjectPart = 'bagian-1' | 'bagian-2' | 'bagian-3' | 'bagian-4';
 
 export interface ProjectEntry {
@@ -1081,3 +1096,61 @@ export const TIMELINE_BLOCKS = [
     ],
   },
 ] as const;
+
+export function getPortfolioData(lang: Lang) {
+  if (lang === 'id') {
+    return {
+      PROFILE,
+      KEY_PILLARS,
+      TECHNICAL_ROLES,
+      TOOL_GROUPS,
+      ORGANIZATIONS,
+      COMMITTEES,
+      ALL_COMMITTEE_ROWS,
+      CERTIFICATES,
+      PROJECTS,
+      ARCHIVE_HIGHLIGHTS,
+      ECOSYSTEM_BADGES,
+      TIMELINE_BLOCKS,
+    };
+  }
+
+  return {
+    PROFILE: {
+      ...PROFILE,
+      eyebrow: PROFILE_EN.eyebrow,
+      bioParagraphs: PROFILE_EN.bioParagraphs,
+      education: PROFILE.education.map((edu, idx) => ({
+        ...edu,
+        program: PROFILE_EN.educationPrograms[idx] ?? edu.program,
+        period: PROFILE_EN.educationPeriods[idx] ?? edu.period,
+      })),
+    },
+    KEY_PILLARS: KEY_PILLARS_EN,
+    TECHNICAL_ROLES: TECHNICAL_ROLES_EN,
+    TOOL_GROUPS: TOOL_GROUPS.map((group, idx) => ({
+      ...group,
+      heading: TOOL_GROUP_HEADINGS_EN[idx] ?? group.heading,
+    })),
+    ORGANIZATIONS: ORGANIZATIONS.map((org) => ({
+      ...org,
+      ...(ORG_EN[org.badgeCode] ?? {}),
+    })),
+    COMMITTEES: COMMITTEES.map((c, idx) => ({
+      ...c,
+      ...(COMMITTEE_EN[idx] ?? {}),
+    })),
+    ALL_COMMITTEE_ROWS: ALL_COMMITTEE_ROWS_EN,
+    CERTIFICATES: CERTIFICATES.map((cert) => ({
+      ...cert,
+      ...(CERT_EN[cert.id] ?? {}),
+    })),
+    PROJECTS: PROJECTS.map((proj) => ({
+      ...proj,
+      ...(PROJECT_EN[proj.id] ?? {}),
+    })),
+    ARCHIVE_HIGHLIGHTS: ARCHIVE_HIGHLIGHTS_EN,
+    ECOSYSTEM_BADGES,
+    TIMELINE_BLOCKS: TIMELINE_BLOCKS_EN,
+  };
+}

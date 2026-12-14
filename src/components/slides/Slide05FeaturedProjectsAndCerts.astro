@@ -1,7 +1,16 @@
 ---
-import { PROJECTS } from '../../data/master-portfolio';
+import { getPortfolioData } from '../../data/master-portfolio';
+import { DEFAULT_LANG, UI, type Lang } from '../../i18n/ui';
 import SectionBlend from '../SectionBlend.astro';
 import SkyBackdrop from '../SkyBackdrop.astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const { PROJECTS } = getPortfolioData(lang);
+const t = UI[lang].featured;
 
 const flagshipIds = ['my-suka', 'siska', 'posify', 'teras-sc', 'deen', 'lokara'];
 const flagshipProjects = flagshipIds
@@ -21,11 +30,11 @@ const flagshipProjects = flagshipIds
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="heading-unggulan" class="font-display text-2xl sm:text-4xl font-black text-white">
-            Proyek Engineering Unggulan
+            {t.heading}
           </h2>
         </div>
         <p class="text-xs font-semibold text-sky-200">
-          Terverifikasi riwayat commit GitHub
+          {t.verifiedSub}
         </p>
       </div>
 

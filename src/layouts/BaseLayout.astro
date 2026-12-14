@@ -1,40 +1,49 @@
 ---
 import '../styles/global.css';
 import 'lenis/dist/lenis.css';
-import { PROFILE } from '../data/master-portfolio';
+import { getPortfolioData } from '../data/master-portfolio';
+import { DEFAULT_LANG, getLangPrefix, UI, type Lang } from '../i18n/ui';
 import CommandPalette from '../components/CommandPalette.astro';
 
 interface Props {
   title?: string;
   description?: string;
   isSubpage?: boolean;
+  lang?: Lang;
 }
 
+const { lang = DEFAULT_LANG, isSubpage = false } = Astro.props;
+const t = UI[lang];
+const { PROFILE } = getPortfolioData(lang);
+const prefix = getLangPrefix(lang);
+const homeUrl = prefix ? `${prefix}/` : '/';
+const hashBase = isSubpage ? homeUrl : '';
+
 const {
-  title = `${PROFILE.name} — Portofolio Profesional 2026`,
+  title = `${PROFILE.name} — ${t.siteTitleSuffix}`,
   description = PROFILE.bioParagraphs[0],
-  isSubpage = false,
 } = Astro.props;
 
-const p = isSubpage ? '/' : '';
+const navLinks = t.links.map((item) => ({
+  id: item.id,
+  href: `${hashBase}#${item.id}`,
+  label: item.label,
+}));
 
-const navLinks = [
-  { href: `${p}#cover`, label: 'Beranda' },
-  { href: `${p}#tentang`, label: 'Tentang' },
-  { href: `${p}#keahlian`, label: 'Keahlian' },
-  { href: `${p}#organisasi`, label: 'Organisasi' },
-  { href: `${p}#proyek-unggulan`, label: 'Unggulan' },
-  { href: `${p}#sertifikat`, label: 'Prestasi' },
-  { href: `${p}#karya`, label: 'Karya' },
-];
+const rawPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const enUrl = rawPath.replace(/^\/id(?=\/|$)/, '') || '/';
+const idUrl = enUrl === '/' ? '/id/' : `/id${enUrl}`;
+const switchHref = lang === 'id' ? enUrl : idUrl;
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content={description} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="id" href={idUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -103,8 +112,8 @@ const navLinks = [
       <div class="pointer-events-auto max-w-[1160px] mx-auto rounded-full bg-[#FBF9F1]/90 backdrop-blur-md border border-slate-900/12 shadow-[0_14px_34px_-8px_rgba(15,23,42,0.22)] px-2 sm:px-3.5 py-1.5 flex items-center justify-between gap-2 relative overflow-hidden">
         <div class="shrink-0 flex items-center gap-2">
           <a
-            href={`${p}#cover`}
-            aria-label="Ahmad Zamroni Trikarta — Kembali ke Beranda"
+            href={`${hashBase}#cover`}
+            aria-label={t.brandAria}
             class="shrink-0 flex items-center gap-2 text-slate-900 font-extrabold tracking-tight text-sm pl-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 rounded-full"
           >
             <span class="size-8 md:size-7 rounded-full bg-[#2B8AC6] text-white flex items-center justify-center text-[11px] font-extrabold shadow-xs">
@@ -117,11 +126,13 @@ const navLinks = [
             aria-hidden="true"
             class="md:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/5 text-slate-800 text-xs font-bold overflow-hidden"
           >
-            <span data-mobile-active-label class="inline-block max-w-[104px] truncate">{isSubpage ? 'Portofolio' : 'Beranda'}</span>
+            <span data-mobile-active-label class="inline-block max-w-[104px] truncate">
+              {isSubpage ? (lang === 'id' ? 'Portofolio' : 'Portfolio') : navLinks[0].label}
+            </span>
           </span>
         </div>
 
-        <nav aria-label="Navigasi utama portofolio" class="hidden md:flex relative items-center gap-0.5">
+        <nav aria-label={t.navAria} class="hidden md:flex relative items-center gap-0.5">
           <span
             id="nav-indicator"
             aria-hidden="true"
@@ -130,7 +141,7 @@ const navLinks = [
           {navLinks.map((item, idx) => (
             <a
               href={item.href}
-              data-nav-link={item.href.replace(/^\/?#/, '')}
+              data-nav-link={item.id}
               class={`relative shrink-0 px-2.5 lg:px-3 py-1.5 rounded-full text-xs font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 ${
                 !isSubpage && idx === 0 ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-900/10'
               }`}
@@ -141,23 +152,38 @@ const navLinks = [
         </nav>
 
         <div class="shrink-0 flex items-center gap-1.5">
+          <a
+            href={switchHref}
+            aria-label={t.langSwitchAria}
+            title={t.langSwitchAria}
+            class="min-h-[36px] md:min-h-[34px] px-2.5 py-1.5 rounded-full border border-slate-900/15 bg-white/85 text-slate-900 font-mono text-[11px] font-bold hover:bg-slate-900/8 transition-colors inline-flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          >
+            <svg class="size-3.5 shrink-0 text-[#1E6FA8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20"></path>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"></path>
+            </svg>
+            <span>{t.langSwitchLabel}</span>
+          </a>
           <button
             type="button"
             data-motion-toggle
-            aria-label="Kurangi animasi"
-            title="Kurangi animasi (Hemat Data & RAM)"
+            data-on-label={t.motionLabelOn}
+            data-off-label={t.motionLabelOff}
+            aria-label={t.motionAria}
+            title={t.motionTitle}
             aria-pressed="false"
             class="hidden md:inline-flex min-h-[34px] px-2.5 py-1.5 rounded-full border border-slate-900/15 bg-white/80 text-slate-900 text-[11px] font-bold hover:bg-slate-900/10 transition-colors cursor-pointer items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
           >
             <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
             </svg>
-            <span class="hidden lg:inline" data-motion-label>Animasi</span>
+            <span class="hidden lg:inline" data-motion-label>{t.motionLabelOn}</span>
           </button>
           <button
             type="button"
             data-cmd-trigger
-            aria-label="Cari proyek atau perintah (Ctrl+K / Cmd+K)"
+            aria-label={t.cmdTriggerAria}
             class="size-[36px] md:size-auto md:min-h-[34px] md:px-2.5 md:py-1.5 rounded-full border border-slate-900/15 bg-white/85 text-slate-900 font-mono text-[11px] font-bold hover:bg-[#E9C42D]/40 transition-colors cursor-pointer grid place-items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
           >
             <svg class="size-4 md:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
@@ -167,7 +193,7 @@ const navLinks = [
             <span class="hidden md:inline">⌘K</span>
           </button>
           <a
-            href="/resume"
+            href={`${prefix}/resume`}
             class="min-h-[36px] md:min-h-[34px] px-3 py-1.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-xs hover:bg-slate-800 active:scale-[0.97] transition-transform duration-150 inline-flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
           >
             <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -176,15 +202,17 @@ const navLinks = [
               <line x1="16" y1="13" x2="8" y2="13"></line>
               <line x1="16" y1="17" x2="8" y2="17"></line>
             </svg>
-            <span class="hidden sm:inline">Resume / CV</span>
-            <span class="sm:hidden">CV</span>
+            <span class="hidden sm:inline">{t.resumeFull}</span>
+            <span class="sm:hidden">{t.resumeShort}</span>
           </a>
           <button
             type="button"
             data-mobile-menu-toggle
+            data-open-aria={t.menuOpenAria}
+            data-close-aria={t.menuCloseAria}
             aria-expanded="false"
             aria-controls="mobile-nav-drawer"
-            aria-label="Buka menu navigasi"
+            aria-label={t.menuOpenAria}
             class="md:hidden size-[36px] rounded-full bg-slate-900/8 hover:bg-slate-900/15 text-slate-900 grid place-items-center cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
           >
             <span class="relative w-4 h-3.5 block" aria-hidden="true">
@@ -209,14 +237,14 @@ const navLinks = [
       >
         <div class="overflow-hidden">
           <nav
-            aria-label="Menu navigasi mobile"
+            aria-label={t.mobileNavAria}
             class="rounded-2xl bg-[#FBF9F1]/96 backdrop-blur-xl border border-slate-900/12 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.3)] p-3.5"
           >
             <div class="grid grid-cols-2 gap-2">
               {navLinks.map((item, idx) => (
                 <a
                   href={item.href}
-                  data-mobile-nav-link={item.href.replace(/^\/?#/, '')}
+                  data-mobile-nav-link={item.id}
                   data-mobile-label={item.label}
                   class={`min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold flex items-center transition-colors ${
                     !isSubpage && idx === 0
@@ -231,23 +259,25 @@ const navLinks = [
 
             <div class="mt-3 pt-3 border-t border-slate-900/10 flex flex-wrap items-center gap-2">
               <a
-                href="/contact"
+                href={`${prefix}/contact`}
                 data-mobile-close
                 class="min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold bg-white/85 text-slate-900 border border-slate-900/12 hover:bg-slate-900/8 flex items-center justify-center"
               >
-                Kontak
+                {t.drawerContact}
               </a>
               <button
                 type="button"
                 data-motion-toggle
-                aria-label="Kurangi animasi"
+                data-on-label={t.motionLabelOn}
+                data-off-label={t.motionLabelOff}
+                aria-label={t.motionAria}
                 aria-pressed="false"
                 class="min-h-[40px] px-3 py-2 rounded-xl border border-slate-900/15 bg-white/85 text-slate-900 text-xs font-bold hover:bg-slate-900/8 cursor-pointer inline-flex items-center gap-1.5"
               >
                 <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
                 </svg>
-                <span data-motion-label>Animasi</span>
+                <span data-motion-label>{t.motionLabelOn}</span>
               </button>
             </div>
           </nav>
@@ -256,7 +286,8 @@ const navLinks = [
     </header>
 
     <slot />
-    <CommandPalette isSubpage={isSubpage} />
+    <CommandPalette isSubpage={isSubpage} lang={lang} />
+    <script id="sso-i18n-json" type="application/json" set:html={JSON.stringify(t.showcase.ssoDetails)}></script>
 
     <script>
       const reducedMotion = document.documentElement.classList.contains('reduce-motion');
@@ -312,7 +343,9 @@ const navLinks = [
         mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
         mobileDrawer.inert = !open;
         mobileMenuBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
-        mobileMenuBtn?.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+        const openAria = mobileMenuBtn?.getAttribute('data-open-aria') || 'Open navigation menu';
+        const closeAria = mobileMenuBtn?.getAttribute('data-close-aria') || 'Close navigation menu';
+        mobileMenuBtn?.setAttribute('aria-label', open ? closeAria : openAria);
         if (barTop) {
           barTop.style.transform = open ? 'translateY(6px) rotate(45deg)' : '';
         }
@@ -396,8 +429,11 @@ const navLinks = [
           btn.classList.toggle('bg-amber-100', isReduced);
           btn.classList.toggle('border-amber-400', isReduced);
         });
+        const sample = motionBtns[0];
+        const onText = sample?.getAttribute('data-on-label') || 'Motion';
+        const offText = sample?.getAttribute('data-off-label') || 'Reduced';
         motionLabels.forEach((label) => {
-          label.textContent = isReduced ? 'Hemat' : 'Animasi';
+          label.textContent = isReduced ? offText : onText;
         });
       }
       syncMotionBtn(reducedMotion);
@@ -731,23 +767,10 @@ const navLinks = [
       });
 
       // Interactive SSO Architecture Node Inspector (#bagian-1)
-      const ssoDetails: Record<string, { badge: string; title: string; desc: string }> = {
-        portal: {
-          badge: 'PORTAL GATEWAY',
-          title: 'Portal Akademik (portal-api):',
-          desc: 'Gerbang masuk terproteksi FastAPI + CAPTCHA audio formant synthesis & countdown untuk mencegah brute-force.',
-        },
-        idp: {
-          badge: 'IDENTITY SERVER',
-          title: 'Identity Server (Central Directory):',
-          desc: 'Validasi kredensial Argon2id, manajemen sesi Redis, serta penerbitan token SSO lintas 6 layanan kampus.',
-        },
-        apps: {
-          badge: '6 MICROAPPS SSO',
-          title: 'Ekosistem Microapps Terhubung:',
-          desc: 'Integrasi SSO v1.1 ke SISKA, TERAS SC, CampusFix, SUKA-Ketemu, Box-Archive, dan PaaS lewat reverse proxy Caddy.',
-        },
-      };
+      let ssoDetails: Record<string, { badge: string; title: string; desc: string }> = {};
+      try {
+        ssoDetails = JSON.parse(document.getElementById('sso-i18n-json')?.textContent || '{}');
+      } catch {}
       const ssoNodes = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-sso-node]'));
       const ssoBadge = document.getElementById('sso-inspector-badge');
       const ssoTitle = document.getElementById('sso-inspector-title');
