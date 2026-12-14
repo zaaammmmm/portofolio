@@ -104,8 +104,15 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/ahmad-zamroni-trikarta',
   instagramHandle: '@ahmadtrykarta',
   instagramUrl: 'https://www.instagram.com/ahmadtrykarta/',
-  portrait: '/profile-resume.webp',
-  cutout: '/profile-cutout.webp',
+  portrait: '/profile/profile-resume.webp',
+  cutout: '/profile/home.webp',
+  sectionPhotos: {
+    home: '/profile/home.webp',
+    about: '/profile/about.webp',
+    skills: '/profile/skills.webp',
+    experience: '/profile/experience.webp',
+    projects: '/profile/projects.webp',
+  },
 } as const;
 
 export const KEY_PILLARS = [
