@@ -433,6 +433,15 @@ export const CERTIFICATES: CertificateEntry[] = [
     image: '/certificates/hmps/koor-sdm.webp',
   },
   {
+    id: 'cert-infonic-2025',
+    title: 'Panitia — INFONIC 2025 (PDD & Kabim)',
+    subtitle: 'Staff Divisi PDD & Kabim · Introduction to Future of Informatics 2025',
+    issuer: 'HMPS Informatika UIN Sunan Kalijaga',
+    year: '2025',
+    credentialNo: '032/SERT/PAN-OSJUR/HMIT/I/2026',
+    image: '/certificates/hmps/infonic-2025.webp',
+  },
+  {
     id: 'cert-uinic-6',
     title: 'Panitia — UI & UX Competition UINIC 6.0',
     subtitle: 'Koordinator Acara · UINIC 6.0 2024',
@@ -766,6 +775,25 @@ export const PROJECTS: ProjectEntry[] = [
     repoUrl: 'https://github.com/zaaammmmm/buku-saku-digital',
   },
   {
+    no: 11,
+    id: 'smart-water-filter',
+    title: 'Smart Water Filter',
+    category: 'IoT / Smart System',
+    part: 'bagian-4',
+    commits: '3/5 commit di repo ESP32',
+    image: '/projects/smartwaterfilter.webp',
+    summary:
+      'Sistem penyaringan air pintar dengan monitoring kekeruhan air (TDS) & ultrasonik berbasis ESP32 via Wi-Fi, dashboard Python, dan prototipe fisik 5 tahap filtrasi.',
+    highlights: [
+      'Prototipe fisik 5 tahap filtrasi (busa filter, arang, batu kerikil, pasir putih, kapas) dipamerkan pada UINIC 7.0.',
+      'Integrasi sensor TDS (ppm kekeruhan) dan sensor ultrasonik menggunakan mikrokontroler ESP32 via Wi-Fi.',
+      'Pengembangan UI dashboard monitoring berbasis Python serta refactoring & packaging executable (.exe) di repo ESP32.',
+    ],
+    tech: ['Python', 'ESP32', 'IoT'],
+    repoUrl: 'https://github.com/zaaammmmm/Smart-Water-Filter-ESP32',
+    secondaryRepoUrl: 'https://github.com/zaaammmmm/smart-water-filter',
+  },
+  {
     no: 12,
     id: 'misteri-kkn',
     title: 'Misteri KKN: Desa Terkutuk',
@@ -773,6 +801,7 @@ export const PROJECTS: ProjectEntry[] = [
     part: 'bagian-4',
     role: 'Solo Game Developer',
     commits: '8/8 commit',
+    image: '/projects/misterikkn.webp',
     summary:
       'Game horror 3D first-person berlatar desa terpencil dan atmosfer KKN dengan protagonis Azzam, eksplorasi 11 area dunia, sistem flashlight & sanity, serta Ghost AI 9 state.',
     highlights: [
@@ -792,23 +821,6 @@ export const PROJECTS: ProjectEntry[] = [
     summary:
       'Website promosi interaktif bergaya cinematic dark horror untuk memperkenalkan cerita, karakter, environment, fitur, galeri, dan system requirements game Misteri KKN: Desa Terkutuk.',
     tech: ['HTML', 'CSS', 'JavaScript'],
-  },
-  {
-    no: 11,
-    id: 'smart-water-filter',
-    title: 'Smart Water Filter',
-    category: 'IoT / Smart System',
-    part: 'bagian-4',
-    commits: '3/5 commit di repo ESP32',
-    summary:
-      'Sistem penyaringan air pintar dengan antarmuka dashboard monitoring berbasis Python dan integrasi perangkat keras ESP32.',
-    highlights: [
-      'Pengembangan UI dashboard monitoring berbasis Python.',
-      'Refactoring dan packaging executable (.exe) pada repository integrasi ESP32.',
-    ],
-    tech: ['Python', 'ESP32', 'IoT'],
-    repoUrl: 'https://github.com/zaaammmmm/smart-water-filter',
-    secondaryRepoUrl: 'https://github.com/zaaammmmm/Smart-Water-Filter-ESP32',
   },
   {
     no: 36,

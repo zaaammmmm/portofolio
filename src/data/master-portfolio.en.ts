@@ -179,6 +179,11 @@ export const CERT_EN: Record<string, Partial<CertificateEntry>> = {
     subtitle: 'Aksata Swatika Cabinet · 2025 Term',
     issuer: 'HMPS Informatics UIN Sunan Kalijaga',
   },
+  'cert-infonic-2025': {
+    title: 'Committee — INFONIC 2025 (PDD & Mentor)',
+    subtitle: 'Staff of PDD Division & Mentor (Kabim) · Introduction to Future of Informatics 2025',
+    issuer: 'HMPS Informatics UIN Sunan Kalijaga',
+  },
   'cert-uinic-6': {
     title: 'Committee — UI & UX Competition UINIC 6.0',
     subtitle: 'Event Coordinator · UINIC 6.0 2024',
@@ -388,10 +393,11 @@ export const PROJECT_EN: Record<string, Partial<ProjectEntry>> = {
   'smart-water-filter': {
     commits: '3/5 commits in ESP32 repo',
     summary:
-      'Smart water filtration system combining a Python monitoring dashboard with ESP32 hardware telemetry.',
+      'Smart water filtration prototype pairing ESP32 Wi-Fi telemetry (TDS turbidity & ultrasonic sensors), a Python monitoring dashboard, and a 5-stage physical filter column.',
     highlights: [
-      'Developed the Python monitoring dashboard UI.',
-      'Refactored and packaged standalone Windows executable (.exe) for ESP32 integration.',
+      'Physical 5-stage filtration prototype (filter foam, charcoal, gravel, white sand, cotton) showcased at UINIC 7.0.',
+      'Real-time water turbidity (TDS ppm) and ultrasonic level sensing controlled over Wi-Fi with ESP32.',
+      'Built the Python monitoring dashboard UI plus refactored & packaged a standalone Windows executable (.exe) in the ESP32 repository.',
     ],
   },
   'mqtt-iot-monitor': {

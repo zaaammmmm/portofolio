@@ -18,7 +18,7 @@ const part1Cards = [byId('siska'), byId('teras-sc'), byId('kopkas')];
 const part2Top = [byId('deen'), byId('posify'), byId('lokara')];
 const part2Tools = [byId('repomind'), byId('crawling-algoritma'), byId('sistem-procurement-ai')];
 const part3Showcase = [byId('bukuqu'), byId('ada-titik'), byId('village-quiz'), byId('anies'), byId('justfriend'), byId('buku-saku-digital')];
-const part4Tech = [byId('misteri-kkn'), byId('web-misteri-kkn'), byId('smart-water-filter'), byId('mqtt-iot-monitor'), byId('processing-3d')];
+const part4Tech = [byId('smart-water-filter'), byId('misteri-kkn'), byId('web-misteri-kkn'), byId('mqtt-iot-monitor'), byId('processing-3d')];
 const part4Kkn = [
   byId('website-kkn-120'),
   byId('digitalisasi-umkm'),
@@ -430,13 +430,26 @@ const part4Kkn = [
                 <button
                   type="button"
                   data-open-project={proj.id}
-                  class="slide-card-interactive rounded-xl border border-slate-200 bg-[#FBF9F1]/60 hover:bg-white p-3.5 text-left cursor-pointer flex items-start justify-between gap-3 transition-colors focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+                  class="slide-card-interactive rounded-xl border border-slate-200 bg-[#FBF9F1]/60 hover:bg-white p-3.5 text-left cursor-pointer flex items-center justify-between gap-3 transition-colors focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
                 >
-                  <div class="min-w-0">
+                  {proj.image && (
+                    <div class="shrink-0 w-24 sm:w-28 aspect-[16/10] rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+                      <img
+                        src={proj.image}
+                        alt={proj.title}
+                        width="280"
+                        height="175"
+                        loading="lazy"
+                        decoding="async"
+                        class="w-full h-full object-cover"
+                      />
+                    </div>
+                  )}
+                  <div class="min-w-0 flex-1">
                     <h3 class="text-sm font-extrabold text-slate-900">{proj.title}</h3>
                     <p class="text-xs text-slate-600 line-clamp-2 mt-0.5 leading-relaxed">{proj.summary}</p>
                   </div>
-                  <span class="shrink-0 font-mono text-[10px] font-semibold px-2.5 py-1 rounded bg-sky-50 text-[#1E6FA8] border border-sky-200">
+                  <span class="shrink-0 self-start font-mono text-[10px] font-semibold px-2.5 py-1 rounded bg-sky-50 text-[#1E6FA8] border border-sky-200">
                     {proj.tech[0]}
                   </span>
                 </button>
