@@ -155,70 +155,99 @@ const t = UI[lang].about;
     ></div>
 
     <!-- Organic SVG Contour Lines (Subtle Depth) -->
-    <svg
-      data-parallax="-95"
-      class="pointer-events-none absolute inset-0 w-full h-full opacity-20 will-change-transform"
-      viewBox="0 0 600 720"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      <circle cx="300" cy="390" r="210" fill="none" stroke="#BFE0F5" stroke-width="1.5" stroke-dasharray="6 8" />
-      <circle cx="300" cy="390" r="155" fill="none" stroke="#E9C42D" stroke-width="1" opacity="0.7" />
-      <path d="M-40,180 Q180,80 340,210 T640,150" fill="none" stroke="#BFE0F5" stroke-width="2" />
-      <path d="M-40,560 Q180,460 360,570 T640,510" fill="none" stroke="#BFE0F5" stroke-width="1.5" />
-    </svg>
+    <div data-hero-mouse="-8" data-hero-mouse-y="-4" class="pointer-events-none absolute inset-0 will-change-transform" aria-hidden="true">
+      <svg
+        data-parallax="-95"
+        class="w-full h-full opacity-20 will-change-transform"
+        viewBox="0 0 600 720"
+        preserveAspectRatio="none"
+      >
+        <circle cx="300" cy="390" r="210" fill="none" stroke="#BFE0F5" stroke-width="1.5" stroke-dasharray="6 8" />
+        <circle cx="300" cy="390" r="155" fill="none" stroke="#E9C42D" stroke-width="1" opacity="0.7" />
+        <path d="M-40,180 Q180,80 340,210 T640,150" fill="none" stroke="#BFE0F5" stroke-width="2" />
+        <path d="M-40,560 Q180,460 360,570 T640,510" fill="none" stroke="#BFE0F5" stroke-width="1.5" />
+      </svg>
+    </div>
 
     <!-- Editorial Parallax Watermark Directly Behind Cutout -->
     <div
       aria-hidden="true"
       class="pointer-events-none select-none absolute top-[46%] -translate-y-1/2 inset-x-0 z-0 flex justify-center overflow-hidden"
     >
-      <span
-        data-parallax="-180"
-        class="inline-block font-display text-[clamp(4.6rem,7.2vw,6.8rem)] font-black tracking-[-0.03em] leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.28)] [text-shadow:0_12px_32px_rgba(15,23,42,0.18)] uppercase will-change-transform"
-      >
-        ENGINEER
-      </span>
+      <div data-hero-mouse="-14" data-hero-mouse-y="-5" class="will-change-transform">
+        <span
+          data-parallax="-180"
+          class="inline-block font-display text-[clamp(4.6rem,7.2vw,6.8rem)] font-black tracking-[-0.03em] leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.28)] [text-shadow:0_12px_32px_rgba(15,23,42,0.18)] uppercase will-change-transform"
+        >
+          ENGINEER
+        </span>
+      </div>
     </div>
 
     <div data-parallax="72" class="relative z-10 flex items-end justify-center pt-16 will-change-transform">
-      <img
-        src={PROFILE.cutout}
-        alt={t.portraitAlt}
-        width="286"
-        height="501"
-        loading="lazy"
-        decoding="async"
-        class="cutout-pop relative z-10 w-[290px] sm:w-[345px] h-auto object-contain"
-      />
+      <div data-hero-mouse="16" data-hero-mouse-y="3" data-hero-mouse-rot="1.4" class="relative z-10 will-change-transform">
+        <img
+          src={PROFILE.cutout}
+          alt={t.portraitAlt}
+          width="286"
+          height="501"
+          loading="lazy"
+          decoding="async"
+          class="cutout-pop w-[290px] sm:w-[345px] h-auto object-contain"
+        />
+      </div>
       <div
         data-parallax="-48"
-        class="absolute top-28 -left-4 lg:-left-10 z-30 rounded-lg bg-[#FBF9F1] text-[#0F172A] border border-slate-900/10 px-3.5 py-2 shadow-[0_12px_28px_-6px_rgba(15,23,42,0.35)] will-change-transform"
+        class="absolute top-28 -left-4 lg:-left-10 z-30 will-change-transform"
       >
-        <span class="block text-[10px] font-semibold text-[#1E6FA8] leading-none">{t.badgeLabel}</span>
-        <span class="block text-xs font-extrabold leading-tight mt-0.5">{t.badgeProgram}</span>
+        <div
+          data-hero-mouse="22"
+          data-hero-mouse-y="6"
+          class="rounded-lg bg-[#FBF9F1] text-[#0F172A] border border-slate-900/10 px-3.5 py-2 shadow-[0_12px_28px_-6px_rgba(15,23,42,0.35)] will-change-transform"
+        >
+          <span class="block text-[10px] font-semibold text-[#1E6FA8] leading-none">{t.badgeLabel}</span>
+          <span class="block text-xs font-extrabold leading-tight mt-0.5">{t.badgeProgram}</span>
+        </div>
       </div>
       <div
         data-parallax="-36"
-        class="absolute top-[42%] -right-2 lg:-right-6 z-30 rounded-full bg-[#E9C42D] text-[#17202A] px-3.5 py-1.5 text-xs font-extrabold shadow-[0_12px_28px_-6px_rgba(15,23,42,0.4)] will-change-transform"
+        class="absolute top-[42%] -right-2 lg:-right-6 z-30 will-change-transform"
       >
-        {t.badgeAward}
+        <div
+          data-hero-mouse="24"
+          data-hero-mouse-y="5"
+          class="rounded-full bg-[#E9C42D] text-[#17202A] px-3.5 py-1.5 text-xs font-extrabold shadow-[0_12px_28px_-6px_rgba(15,23,42,0.4)] will-change-transform"
+        >
+          {t.badgeAward}
+        </div>
       </div>
       <div
         data-parallax="-44"
-        class="absolute bottom-40 -left-2 lg:-left-8 z-30 rounded-full bg-[#0F172A] text-white border border-sky-300/25 px-3.5 py-1.5 text-xs font-bold shadow-[0_12px_28px_-6px_rgba(15,23,42,0.45)] will-change-transform"
+        class="absolute bottom-40 -left-2 lg:-left-8 z-30 will-change-transform"
       >
-        {t.badgeDiscipline}
+        <div
+          data-hero-mouse="20"
+          data-hero-mouse-y="7"
+          class="rounded-full bg-[#0F172A] text-white border border-sky-300/25 px-3.5 py-1.5 text-xs font-bold shadow-[0_12px_28px_-6px_rgba(15,23,42,0.45)] will-change-transform"
+        >
+          {t.badgeDiscipline}
+        </div>
       </div>
       <div
         data-parallax="-30"
-        class="absolute bottom-24 right-0 lg:right-2 z-30 rounded-full bg-[#FBF9F1] text-[#0F172A] border border-slate-900/10 px-3.5 py-1.5 text-xs font-bold shadow-[0_12px_28px_-6px_rgba(15,23,42,0.35)] inline-flex items-center gap-1.5 will-change-transform"
+        class="absolute bottom-24 right-0 lg:right-2 z-30 will-change-transform"
       >
-        <svg class="size-3.5 text-[#1E6FA8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
-          <circle cx="12" cy="10" r="3"></circle>
-        </svg>
-        <span>{PROFILE.location}</span>
+        <div
+          data-hero-mouse="18"
+          data-hero-mouse-y="6"
+          class="rounded-full bg-[#FBF9F1] text-[#0F172A] border border-slate-900/10 px-3.5 py-1.5 text-xs font-bold shadow-[0_12px_28px_-6px_rgba(15,23,42,0.35)] inline-flex items-center gap-1.5 will-change-transform"
+        >
+          <svg class="size-3.5 text-[#1E6FA8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>{PROFILE.location}</span>
+        </div>
       </div>
     </div>
   </div>

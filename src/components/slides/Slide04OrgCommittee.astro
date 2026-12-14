@@ -150,15 +150,17 @@ const featuredCommittees = COMMITTEES.filter((c) => c.featured).sort(
         class="hidden lg:flex pointer-events-none absolute -bottom-24 right-0 z-10 items-end will-change-transform"
       >
         <div class="absolute bottom-10 right-6 size-52 rounded-full bg-[#E9C42D]/25 blur-2xl"></div>
-        <img
-          src={PROFILE.cutout}
-          alt=""
-          width="286"
-          height="501"
-          loading="lazy"
-          decoding="async"
-          class="cutout-pop-soft relative z-10 w-[270px] h-auto object-contain"
-        />
+        <div data-hero-mouse="-10" data-hero-mouse-y="2" data-hero-mouse-rot="-1" class="relative z-10 will-change-transform">
+          <img
+            src={PROFILE.cutout}
+            alt=""
+            width="286"
+            height="501"
+            loading="lazy"
+            decoding="async"
+            class="cutout-pop-soft w-[270px] h-auto object-contain"
+          />
+        </div>
       </div>
 
       <div data-reveal class="relative z-10 lg:pr-64 flex flex-col gap-5">

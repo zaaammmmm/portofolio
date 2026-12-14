@@ -107,7 +107,7 @@ const switchHref = lang === 'id' ? enUrl : idUrl;
     </div>
     <!-- Floating Pill Glass Navbar -->
     <header class="no-print fixed top-[max(0.75rem,env(safe-area-inset-top))] sm:top-4 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
-      <div class="pointer-events-auto max-w-[1160px] mx-auto rounded-full bg-[#FBF9F1]/90 backdrop-blur-md border border-slate-900/12 shadow-[0_14px_34px_-8px_rgba(15,23,42,0.22)] px-2 sm:px-3.5 py-1.5 flex items-center justify-between gap-2 relative overflow-hidden">
+      <div class="nav-pop-in pointer-events-auto max-w-[1160px] mx-auto rounded-full bg-[#FBF9F1]/90 backdrop-blur-md border border-slate-900/12 shadow-[0_14px_34px_-8px_rgba(15,23,42,0.22)] px-2 sm:px-3.5 py-1.5 flex items-center justify-between gap-2 relative overflow-hidden">
         <div class="shrink-0 flex items-center gap-2">
           <a
             href={`${hashBase}#cover`}
@@ -773,6 +773,43 @@ const switchHref = lang === 'id' ? enUrl : idUrl;
     </script>
 
     <style>
+      @keyframes navPopIn {
+        0% {
+          opacity: 0.05;
+          transform: translateY(-20px) scale(0.95);
+        }
+        65% {
+          opacity: 1;
+          transform: translateY(2px) scale(1.01);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .nav-pop-in {
+        animation: navPopIn 540ms cubic-bezier(0.22, 1.2, 0.36, 1) 40ms both;
+      }
+
+      :global(html.curtain-cover) .nav-pop-in {
+        animation-play-state: paused !important;
+      }
+
+      :global(html.reduce-motion) .nav-pop-in {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .nav-pop-in {
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
+
       #mobile-nav-drawer {
         display: grid;
         grid-template-rows: 0fr;

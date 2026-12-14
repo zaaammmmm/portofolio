@@ -56,43 +56,10 @@ window.addEventListener('resize', () => activeLink && setNavIndicator(activeLink
 /* Hero: masked word reveal + outlined "o" spin                         */
 /* ------------------------------------------------------------------ */
 function prepareHero() {
-  const items = $$('[data-hero-item]');
-  const words = $$('[data-hero-word]');
-  const o = $('[data-hero-o]');
-
-  // Keep Hero text and LCP portrait painted from frame 0; animate subtle motion only
-  words.forEach((w) => w.classList.add('is-revealed'));
-  o?.classList.add('is-revealed');
-
-  const tl = gsap.timeline({ paused: true });
-  tl.from('header > div', { y: -24, duration: 0.65, ease: 'expo.out', clearProps: 'transform' }, 0);
-  tl.fromTo(
-    words,
-    { yPercent: 18 },
-    {
-      yPercent: 0,
-      duration: 0.75,
-      stagger: 0.08,
-      ease: 'expo.out',
-      clearProps: 'transform',
-    },
-    0
-  );
-  if (o) tl.fromTo(o, { rotation: -90 }, { rotation: 0, duration: 0.8, ease: 'back.out(1.5)', clearProps: 'transform' }, 0.08);
-  tl.fromTo(
-    items,
-    { y: 18 },
-    {
-      y: 0,
-      duration: 0.7,
-      stagger: 0.07,
-      ease: 'power3.out',
-      clearProps: 'transform',
-      onComplete: () => items.forEach((el) => el.classList.add('is-revealed')),
-    },
-    0.05
-  );
-  return tl;
+  // Initial Hero entrance uses native Frame-0 CSS keyframes in Slide01Hero.astro;
+  // GSAP handles continuous scroll parallax ([data-hero-parallax]) cleanly on children/parents.
+  $$('[data-hero-item], [data-hero-word], [data-hero-o]').forEach((el) => el.classList.add('is-revealed'));
+  return null;
 }
 
 /* ------------------------------------------------------------------ */
@@ -782,6 +749,88 @@ function initTouchExtras() {
   }
 }
 
+function initMouseParallax() {
+  if (reduced() || !finePointer()) return;
+
+  type MouseLayer = {
+    mx: number;
+    my: number;
+    mr: number;
+    xTo: gsap.QuickToFunc;
+    yTo: gsap.QuickToFunc;
+    rTo: gsap.QuickToFunc | null;
+  };
+  type SectionGroup = {
+    visible: boolean;
+    layers: MouseLayer[];
+    reset: () => void;
+  };
+
+  const groups = new Map<Element, SectionGroup>();
+  $$('main section').forEach((sec) => {
+    const els = $$('[data-hero-mouse]', sec);
+    if (!els.length) return;
+    const layers: MouseLayer[] = els.map((el) => {
+      const mx = Number(el.dataset.heroMouse || '0');
+      const my = Number(el.dataset.heroMouseY || '0');
+      const mr = Number(el.dataset.heroMouseRot || '0');
+      if (mr) gsap.set(el, { transformOrigin: 'center bottom' });
+      return {
+        mx,
+        my,
+        mr,
+        xTo: gsap.quickTo(el, 'x', { duration: 0.75, ease: 'power3.out' }),
+        yTo: gsap.quickTo(el, 'y', { duration: 0.75, ease: 'power3.out' }),
+        rTo: mr ? gsap.quickTo(el, 'rotation', { duration: 0.85, ease: 'power3.out' }) : null,
+      };
+    });
+    const reset = () => {
+      layers.forEach((l) => {
+        l.xTo(0);
+        l.yTo(0);
+        l.rTo?.(0);
+      });
+    };
+    groups.set(sec, { visible: sec.id === 'cover', layers, reset });
+  });
+  if (!groups.size) return;
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const g = groups.get(entry.target);
+          if (!g) return;
+          g.visible = entry.isIntersecting;
+          if (!g.visible) g.reset();
+        });
+      },
+      { threshold: 0.05 }
+    );
+    groups.forEach((_g, sec) => io.observe(sec));
+  }
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (reduced() || (e.pointerType && e.pointerType !== 'mouse')) return;
+      const nx = Math.max(-1, Math.min(1, (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2));
+      const ny = Math.max(-1, Math.min(1, (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2));
+      groups.forEach((g) => {
+        if (!g.visible) return;
+        g.layers.forEach((l) => {
+          l.xTo(nx * l.mx);
+          l.yTo(ny * l.my);
+          l.rTo?.(nx * l.mr);
+        });
+      });
+    },
+    { passive: true }
+  );
+
+  document.documentElement.addEventListener('mouseleave', () => groups.forEach((g) => g.reset()));
+}
+
 /* ------------------------------------------------------------------ */
 /* Entry point                                                          */
 /* ------------------------------------------------------------------ */
@@ -823,6 +872,7 @@ export function initCinematic(lenis: Lenis | null) {
       initTouchPress();
       initTouchExtras();
     } else {
+      if (isIndex) initMouseParallax();
       initNavRoll();
       initMagnetic();
       initTilt();

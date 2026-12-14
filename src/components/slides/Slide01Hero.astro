@@ -22,51 +22,62 @@ const t = UI[lang].hero;
   <!-- Layer 1 (Far Back): Organic Curved Ribbon Watermark -->
   <div data-hero-parallax="48" class="pointer-events-none absolute inset-0 z-0 will-change-transform" aria-hidden="true">
     <svg
-      class="w-full h-full opacity-20"
+      data-hero-mouse="8"
+      data-hero-mouse-y="5"
+      class="w-full h-full opacity-20 will-change-transform"
       viewBox="0 0 1440 800"
       preserveAspectRatio="none"
     >
       <path
+        class="hero-ribbon-path"
+        pathLength="100"
         d="M-40,200 C200,20 460,360 740,150 C980,-30 1200,300 1500,110"
         fill="none"
         stroke="#FFFFFF"
         stroke-width="64"
         stroke-linecap="round"
+        style="--hero-delay: 40ms;"
       />
       <path
+        class="hero-ribbon-path"
+        pathLength="100"
         d="M-60,640 C260,460 580,740 940,510 C1180,350 1320,550 1500,420"
         fill="none"
         stroke="#155785"
         stroke-width="72"
         stroke-linecap="round"
         opacity="0.45"
+        style="--hero-delay: 180ms;"
       />
     </svg>
   </div>
 
-  <!-- Layer 3 (Subject Cutout): Outer handles entrance, inner handles scroll speed -->
+  <!-- Layer 3 (Subject Cutout): Outer bleed, mouse depth, scroll parallax, img CSS pop-up -->
   <div
     data-hero-item
-    class="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center"
+    class="pointer-events-none absolute inset-x-0 -bottom-2.5 z-20 flex justify-center"
     aria-hidden="true"
   >
-    <div data-hero-parallax="-26" class="will-change-transform">
-      <img
-        src={PROFILE.cutout}
-        alt=""
-        width="286"
-        height="501" fetchpriority="high"
-        class="cutout-pop w-[285px] sm:w-[365px] md:w-[420px] h-auto object-contain"
-      />
+    <div data-hero-mouse="20" data-hero-mouse-y="4" data-hero-mouse-rot="1.6" class="will-change-transform">
+      <div data-hero-parallax="-26" class="will-change-transform">
+        <img
+          src={PROFILE.cutout}
+          alt=""
+          width="286"
+          height="501" fetchpriority="high"
+          class="cutout-pop hero-pop-cutout w-[285px] sm:w-[365px] md:w-[420px] h-auto object-contain"
+          style="--hero-delay: 110ms;"
+        />
+      </div>
     </div>
   </div>
 
   <div class="band-inner z-auto! flex-1 flex flex-col justify-between">
     <div data-hero-item class="relative z-30 flex items-start justify-between gap-4">
-      <p class="text-xs sm:text-base font-bold tracking-wider uppercase leading-snug max-w-[260px] text-white/95 drop-shadow-sm">
+      <p class="hero-pop text-xs sm:text-base font-bold tracking-wider uppercase leading-snug max-w-[260px] text-white/95 drop-shadow-sm" style="--hero-delay: 80ms;">
         {PROFILE.eyebrow}
       </p>
-      <div class="text-right leading-tight">
+      <div class="hero-pop text-right leading-tight" style="--hero-delay: 160ms;">
         <p class="text-xs sm:text-sm font-semibold tracking-widest uppercase text-white/85">{t.yearLabel}</p>
         <p class="font-display text-lg sm:text-2xl font-black tracking-tight text-white">{PROFILE.year}</p>
       </div>
@@ -74,39 +85,45 @@ const t = UI[lang].hero;
 
     <!-- Layer 2 (Back "Port / folio.") & Layer 4 (Front Outlined "o") -->
     <div class="relative my-auto py-16 sm:py-24 flex items-center justify-center select-none pointer-events-none">
-      <p
-        aria-hidden="true"
-        data-hero-parallax="74"
-        class="font-display relative z-10 text-[clamp(3.8rem,13.5vw,10.8rem)] font-black tracking-[-0.03em] leading-none text-white drop-shadow-[0_8px_24px_rgba(12,48,78,0.34)] flex items-center will-change-transform"
-      >
-        <span data-hero-word>Port</span>
-        <span class="opacity-0 mx-0.5">o</span>
-        <span data-hero-word>folio.</span>
-      </p>
+      <div data-hero-mouse="-12" data-hero-mouse-y="-6" class="relative z-10 will-change-transform">
+        <p
+          aria-hidden="true"
+          data-hero-parallax="74"
+          class="font-display text-[clamp(3.8rem,13.5vw,10.8rem)] font-black tracking-[-0.03em] leading-none text-white drop-shadow-[0_8px_24px_rgba(12,48,78,0.34)] flex items-center will-change-transform"
+        >
+          <span data-hero-word class="inline-block hero-pop-word" style="--hero-delay: 140ms;">Port</span>
+          <span class="opacity-0 mx-0.5">o</span>
+          <span data-hero-word class="inline-block hero-pop-word" style="--hero-delay: 220ms;">folio.</span>
+        </p>
+      </div>
 
-      <p
-        aria-hidden="true"
-        data-hero-parallax="108"
-        class="font-display absolute z-10 text-[clamp(3.8rem,13.5vw,10.8rem)] font-black tracking-[-0.03em] leading-none flex items-center will-change-transform"
-      >
-        <span class="opacity-0">Port</span>
-        <span data-hero-o class="text-transparent [-webkit-text-stroke:3px_rgba(255,255,255,0.96)] mx-0.5">o</span>
-        <span class="opacity-0">folio.</span>
-      </p>
+      <div data-hero-mouse="24" data-hero-mouse-y="8" class="absolute z-10 will-change-transform">
+        <p
+          aria-hidden="true"
+          data-hero-parallax="108"
+          class="font-display text-[clamp(3.8rem,13.5vw,10.8rem)] font-black tracking-[-0.03em] leading-none flex items-center will-change-transform"
+        >
+          <span class="opacity-0">Port</span>
+          <span data-hero-o class="inline-block hero-pop-o text-transparent [-webkit-text-stroke:3px_rgba(255,255,255,0.96)] mx-0.5" style="--hero-delay: 280ms;">o</span>
+          <span class="opacity-0">folio.</span>
+        </p>
+      </div>
     </div>
 
-    <!-- Layer 5 (Foreground Name, Role Pill & Arrow): Outer entrance, inner parallax -->
+    <!-- Layer 5 (Foreground Name, Role Pill & Arrow): Mouse micro-depth outer, scroll parallax inner -->
     <div data-hero-item class="relative z-30">
-      <div data-hero-parallax="-34" class="flex items-end justify-between gap-4 pt-4 pb-6 sm:pt-6 sm:pb-10 will-change-transform">
+      <div data-hero-mouse="-8" data-hero-mouse-y="-3" class="will-change-transform">
+        <div data-hero-parallax="-34" class="flex items-end justify-between gap-4 pt-4 pb-6 sm:pt-6 sm:pb-10 will-change-transform">
         <div class="flex flex-col items-start gap-2 sm:gap-2.5 w-full sm:w-auto">
-          <h1 class="font-display text-[clamp(1.2rem,5.3vw,1.55rem)] sm:text-4xl md:text-[44px] font-black tracking-tight uppercase leading-none text-white drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]">
+          <h1 class="hero-pop font-display text-[clamp(1.2rem,5.3vw,1.55rem)] sm:text-4xl md:text-[44px] font-black tracking-tight uppercase leading-none text-white drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]" style="--hero-delay: 320ms;">
             {PROFILE.shortName}
           </h1>
-          <p class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 sm:gap-x-2.5 sm:gap-y-1 xl:max-w-[calc(50vw_-_330px)] bg-[#E9C42D] text-[#17202A] px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-[3px] text-[10.5px] sm:text-base font-extrabold shadow-xl">
+          <p class="hero-pop relative overflow-hidden inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 sm:gap-x-2.5 sm:gap-y-1 xl:max-w-[calc(50vw_-_330px)] bg-[#E9C42D] text-[#17202A] px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-[3px] text-[10.5px] sm:text-base font-extrabold shadow-xl" style="--hero-delay: 400ms;">
+            <span aria-hidden="true" class="hero-pill-sheen pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/60 to-transparent -skew-x-12"></span>
             {PROFILE.roleTags.map((tag, idx) => (
               <>
-                <span>{tag}</span>
-                {idx < PROFILE.roleTags.length - 1 && <span aria-hidden="true">|</span>}
+                <span class="relative z-[1]">{tag}</span>
+                {idx < PROFILE.roleTags.length - 1 && <span aria-hidden="true" class="relative z-[1]">|</span>}
               </>
             ))}
           </p>
@@ -115,7 +132,8 @@ const t = UI[lang].hero;
         <a
           href="#tentang"
           aria-label={t.scrollAria}
-          class="group hidden sm:inline-flex shrink-0 items-center gap-2.5 rounded-full bg-slate-950/40 hover:bg-slate-950/60 backdrop-blur-sm border border-white/35 px-4 py-2.5 text-white shadow-lg transition-all duration-200 hover:translate-y-0.5 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          class="hero-pop group hidden sm:inline-flex shrink-0 items-center gap-2.5 rounded-full bg-slate-950/40 hover:bg-slate-950/60 backdrop-blur-sm border border-white/35 px-4 py-2.5 text-white shadow-lg transition-all duration-200 hover:translate-y-0.5 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          style="--hero-delay: 480ms;"
         >
           <span class="relative w-[18px] h-[28px] rounded-full border-2 border-white/90 flex justify-center pt-1.5" aria-hidden="true">
             <span class="hero-mouse-wheel w-1 h-1.5 rounded-full bg-[#E9C42D]"></span>
@@ -124,6 +142,7 @@ const t = UI[lang].hero;
             {t.scrollDown}
           </span>
         </a>
+        </div>
       </div>
     </div>
   </div>
@@ -132,6 +151,142 @@ const t = UI[lang].hero;
 </section>
 
 <style>
+  @keyframes heroPop {
+    0% {
+      opacity: 0.01;
+      transform: translateY(22px) scale(0.86);
+    }
+    65% {
+      opacity: 1;
+      transform: translateY(-3px) scale(1.03);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes heroPopWord {
+    0% {
+      opacity: 0.01;
+      transform: translateY(34px) scale(0.82);
+    }
+    68% {
+      opacity: 1;
+      transform: translateY(-4px) scale(1.03);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes heroPopO {
+    0% {
+      opacity: 0.01;
+      transform: translateY(28px) scale(0.62) rotate(-32deg);
+    }
+    65% {
+      opacity: 1;
+      transform: translateY(-4px) scale(1.08) rotate(6deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(0deg);
+    }
+  }
+
+  @keyframes heroPopCutout {
+    0% {
+      opacity: 0.12;
+      transform: translateY(52px) scale(0.84);
+    }
+    68% {
+      opacity: 1;
+      transform: translateY(-6px) scale(1.02);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes heroRibbonDraw {
+    0% {
+      stroke-dashoffset: 100;
+      opacity: 0.05;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+  }
+
+  @keyframes heroPillSheen {
+    0% {
+      transform: translateX(0) skewX(-12deg);
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(420%) skewX(-12deg);
+      opacity: 0;
+    }
+  }
+
+  .hero-pop {
+    animation: heroPop 560ms cubic-bezier(0.22, 1.24, 0.36, 1) var(--hero-delay, 0ms) both;
+    will-change: transform, opacity;
+  }
+
+  .hero-pop-word {
+    animation: heroPopWord 620ms cubic-bezier(0.22, 1.22, 0.36, 1) var(--hero-delay, 0ms) both;
+    will-change: transform, opacity;
+  }
+
+  .hero-pop-o {
+    animation: heroPopO 700ms cubic-bezier(0.22, 1.32, 0.36, 1) var(--hero-delay, 0ms) both;
+    will-change: transform, opacity;
+  }
+
+  .hero-pop-cutout {
+    transform-origin: center bottom;
+    animation: heroPopCutout 680ms cubic-bezier(0.22, 1.2, 0.36, 1) var(--hero-delay, 0ms) both;
+    will-change: transform, opacity;
+  }
+
+  .hero-ribbon-path {
+    stroke-dasharray: 100;
+    animation: heroRibbonDraw 950ms cubic-bezier(0.22, 1, 0.36, 1) var(--hero-delay, 0ms) both;
+  }
+
+  .hero-pill-sheen {
+    animation: heroPillSheen 820ms cubic-bezier(0.22, 1, 0.36, 1) 860ms both;
+  }
+
+  :global(html.curtain-cover) .hero-pop,
+  :global(html.curtain-cover) .hero-pop-word,
+  :global(html.curtain-cover) .hero-pop-o,
+  :global(html.curtain-cover) .hero-pop-cutout,
+  :global(html.curtain-cover) .hero-ribbon-path,
+  :global(html.curtain-cover) .hero-pill-sheen {
+    animation-play-state: paused !important;
+  }
+
+  :global(html.reduce-motion) .hero-pop,
+  :global(html.reduce-motion) .hero-pop-word,
+  :global(html.reduce-motion) .hero-pop-o,
+  :global(html.reduce-motion) .hero-pop-cutout,
+  :global(html.reduce-motion) .hero-ribbon-path,
+  :global(html.reduce-motion) .hero-pill-sheen {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
   @keyframes heroMouseWheel {
     0% {
       opacity: 1;
@@ -149,8 +304,17 @@ const t = UI[lang].hero;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .hero-pop,
+    .hero-pop-word,
+    .hero-pop-o,
+    .hero-pop-cutout,
+    .hero-ribbon-path,
+    .hero-pill-sheen,
     .hero-mouse-wheel {
-      animation: none;
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      stroke-dashoffset: 0 !important;
     }
   }
 </style>

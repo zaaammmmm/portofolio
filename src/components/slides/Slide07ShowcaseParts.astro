@@ -44,22 +44,26 @@ const part4Kkn = [
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-[270px_1fr_310px] gap-6 items-center my-auto">
         <div data-parallax="-24" class="relative flex items-end justify-center pt-4 will-change-transform">
-          <img
-            src={PROFILE.cutout}
-            alt={t.mySukaAlt}
-            width="286"
-            height="501"
-            loading="lazy"
-            decoding="async"
-            class="cutout-pop-soft relative z-10 w-[235px] h-auto object-contain"
-          />
-          <button
-            type="button"
-            data-open-project="my-suka"
-            class="absolute bottom-2 inset-x-1 z-20 bg-[#E9C42D] text-[#17202A] text-center text-xs font-extrabold py-1.5 px-3 rounded shadow-lg cursor-pointer hover:bg-[#F0CD3E] focus-visible:outline-2 focus-visible:outline-slate-900"
-          >
-            {t.mySukaBadge}
-          </button>
+          <div data-hero-mouse="10" data-hero-mouse-y="2" data-hero-mouse-rot="1" class="relative z-10 will-change-transform">
+            <img
+              src={PROFILE.cutout}
+              alt={t.mySukaAlt}
+              width="286"
+              height="501"
+              loading="lazy"
+              decoding="async"
+              class="cutout-pop-soft w-[235px] h-auto object-contain"
+            />
+          </div>
+          <div data-hero-mouse="16" data-hero-mouse-y="4" class="absolute bottom-2 inset-x-1 z-20 will-change-transform">
+            <button
+              type="button"
+              data-open-project="my-suka"
+              class="w-full bg-[#E9C42D] text-[#17202A] text-center text-xs font-extrabold py-1.5 px-3 rounded shadow-lg cursor-pointer hover:bg-[#F0CD3E] focus-visible:outline-2 focus-visible:outline-slate-900"
+            >
+              {t.mySukaBadge}
+            </button>
+          </div>
         </div>
 
         <div class="flex flex-col items-center text-center gap-2.5">
