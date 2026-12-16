@@ -128,8 +128,8 @@ export const ORG_EN: Record<string, Partial<OrganizationEntry>> = {
 
 export const COMMITTEE_EN: Partial<CommitteeEntry>[] = [
   { role: 'Event Coordinator', event: 'UINIC 6.0 National (UIN Informatics Competition)' },
-  { role: 'Event Chair', event: 'National Career Preparation Seminar — HMPS Informatics' },
-  { role: 'PDD Division & Mentor (Kabim)', event: 'INFONIC — Introduction for Informatics (2 Terms)' },
+  { role: 'Event Chair', event: 'National Career Preparation Seminar - HMPS Informatics' },
+  { role: 'PDD Division & Mentor (Kabim)', event: 'INFONIC - Introduction for Informatics (2 Terms)' },
   { role: 'Event & PR/Media Staff', event: 'UINIC 7.0 National & SPORTIF HMPS Informatics' },
   { role: 'Secretary II & Committee Secretary', event: 'Mubes IV & V PERMADANI Sunan Kalijaga' },
   { role: 'Event Chair, Presidium & Field Coord.', event: 'Ramadhan Fest, MPLS, General Assembly (2 Terms) & FEDUS National' },
@@ -146,21 +146,21 @@ export const ALL_COMMITTEE_ROWS_EN: Array<{ year: string; institution: string; r
   { year: '2022', institution: 'SMAN 3 Palu', role: 'Field Coordinator', event: 'FEDUS (Festival Education Smanti) National' },
   { year: '2023', institution: 'UIN Sunan Kalijaga', role: 'Secretary II', event: 'Mubes IV PERMADANI Sunan Kalijaga (KIP-K)' },
   { year: '2024', institution: 'UIN Sunan Kalijaga', role: 'Event Div. & Permanent Presidium', event: 'HMPS Informatics Working Meeting' },
-  { year: '2024', institution: 'UIN Sunan Kalijaga', role: 'Event Chair', event: 'National Career Preparation Seminar — HMPS Informatics' },
+  { year: '2024', institution: 'UIN Sunan Kalijaga', role: 'Event Chair', event: 'National Career Preparation Seminar - HMPS Informatics' },
   { year: '2024', institution: 'UIN Sunan Kalijaga', role: 'Logistics Division', event: 'PBAK FST UIN Sunan Kalijaga' },
-  { year: '2024', institution: 'UIN Sunan Kalijaga', role: 'PDD Division & Mentor', event: 'INFONIC — Introduction for Informatics, HMPS Informatics' },
+  { year: '2024', institution: 'UIN Sunan Kalijaga', role: 'PDD Division & Mentor', event: 'INFONIC - Introduction for Informatics, HMPS Informatics' },
   { year: '2024', institution: 'UIN Sunan Kalijaga', role: 'Event Coordinator', event: 'UINIC 6.0 (UIN Informatics Competition) National' },
   { year: '2024', institution: 'UIN Sunan Kalijaga', role: 'Committee Secretary', event: 'Mubes V PERMADANI Sunan Kalijaga (KIP-K)' },
   { year: '2025', institution: 'UIN Sunan Kalijaga', role: 'Event Div. & Permanent Presidium', event: 'HMPS Informatics Working Meeting' },
-  { year: '2025', institution: 'UIN Sunan Kalijaga', role: 'PDD Division & Mentor', event: 'INFONIC — Introduction for Informatics, HMPS Informatics' },
+  { year: '2025', institution: 'UIN Sunan Kalijaga', role: 'PDD Division & Mentor', event: 'INFONIC - Introduction for Informatics, HMPS Informatics' },
   { year: '2025', institution: 'UIN Sunan Kalijaga', role: 'Event Division Staff', event: 'UINIC 7.0 (UIN Informatics Competition) National' },
   { year: '2025', institution: 'UIN Sunan Kalijaga', role: 'PR & PDD Division', event: 'SPORTIF (Sport and Art Informatics), HMPS Informatics' },
-  { year: '2026', institution: 'Digital Future Leaders 3.0 × UNDP Indonesia', role: 'Workshop Speaker', event: 'Workshop "Pakai AI, Pakai Hati" — Ethical AI Use (Zoom)' },
+  { year: '2026', institution: 'Digital Future Leaders 3.0 × UNDP Indonesia', role: 'Workshop Speaker', event: 'Workshop "Pakai AI, Pakai Hati" - Ethical AI Use (Zoom)' },
 ];
 
 export const CERT_EN: Record<string, Partial<CertificateEntry>> = {
   'cert-uinic-8': {
-    title: 'Best Favorite — Web Dev UINIC 8.0',
+    title: 'Best Favorite - Web Dev UINIC 8.0',
     subtitle: 'Team TWONCE · Project: DEEN-Islamic Interactive Learning Platform',
     issuer: 'HMPS Informatics UIN Sunan Kalijaga',
   },
@@ -170,7 +170,7 @@ export const CERT_EN: Record<string, Partial<CertificateEntry>> = {
     issuer: 'Digital Future Leaders 3.0 × UNDP Indonesia',
   },
   'cert-kkn-120': {
-    title: 'PDD Division — KKN 120 Tempak Kulon',
+    title: 'PDD Division - KKN 120 Tempak Kulon',
     subtitle: 'Publication, Decoration & Documentation · Magelang',
     issuer: 'LPPM UIN Sunan Kalijaga Yogyakarta',
   },
@@ -180,12 +180,12 @@ export const CERT_EN: Record<string, Partial<CertificateEntry>> = {
     issuer: 'HMPS Informatics UIN Sunan Kalijaga',
   },
   'cert-infonic-2025': {
-    title: 'Committee — INFONIC 2025 (PDD & Mentor)',
+    title: 'Committee - INFONIC 2025 (PDD & Mentor)',
     subtitle: 'Staff of PDD Division & Mentor (Kabim) · Introduction to Future of Informatics 2025',
     issuer: 'HMPS Informatics UIN Sunan Kalijaga',
   },
   'cert-uinic-6': {
-    title: 'Committee — UI & UX Competition UINIC 6.0',
+    title: 'Committee - UI & UX Competition UINIC 6.0',
     subtitle: 'Event Coordinator · UINIC 6.0 2024',
     issuer: 'HMPS Informatics UIN Sunan Kalijaga',
   },
@@ -195,22 +195,22 @@ export const CERT_EN: Record<string, Partial<CertificateEntry>> = {
     issuer: 'HMPS Informatics UIN Sunan Kalijaga',
   },
   'cert-permadani-sekre1': {
-    title: 'Secretary I — PERMADANI UIN Sunan Kalijaga',
+    title: 'Secretary I - PERMADANI UIN Sunan Kalijaga',
     subtitle: 'KIP-K Student Organization Board · 2024/2025',
     issuer: 'PERMADANI UIN Sunan Kalijaga',
   },
   'cert-permadani-sekre2': {
-    title: 'Secretary II — PERMADANI UIN Sunan Kalijaga',
+    title: 'Secretary II - PERMADANI UIN Sunan Kalijaga',
     subtitle: 'KIP-K Student Organization Board · 2023/2024',
     issuer: 'PERMADANI UIN Sunan Kalijaga',
   },
   'cert-sma-mpk': {
-    title: 'Student Assembly President (MPK) — SMAN 3 Palu',
+    title: 'Student Assembly President (MPK) - SMAN 3 Palu',
     subtitle: 'Majelis Perwakilan Kelas · 2021/2022 Term',
     issuer: 'SMA Negeri 3 Palu',
   },
   'cert-sma-pramuka': {
-    title: 'Scout Executive Board — Boys Secretary',
+    title: 'Scout Executive Board - Boys Secretary',
     subtitle: 'Gerakan Pramuka Front Group SMAN 3 Palu',
     issuer: 'SMA Negeri 3 Palu',
   },
@@ -283,7 +283,7 @@ export const PROJECT_EN: Record<string, Partial<ProjectEntry>> = {
     metricA: { value: '36/81', label: 'GitHub Commits' },
     metricB: { value: 'UINIC 8.0', label: 'Best Favorite' },
     metricC: { value: 'Ziya AI', label: 'LLM + Retriever' },
-    award: 'Best Favorite Web Development — UINIC 8.0 National 2026',
+    award: 'Best Favorite Web Development - UINIC 8.0 National 2026',
     summary:
       'Gamified Islamic learning web platform for TPA students powered by the Ziya AI assistant.',
     highlights: [
@@ -299,7 +299,7 @@ export const PROJECT_EN: Record<string, Partial<ProjectEntry>> = {
     metricA: { value: '14/24', label: 'Commits (4 Branches)' },
     metricB: { value: 'ONNX', label: 'AI & RapidFuzz' },
     metricC: { value: '5 Suites', label: 'E2E & Security Tests' },
-    status: 'On-going — Web Development Polytechnic Computer Club',
+    status: 'On-going - Web Development Polytechnic Computer Club',
     summary:
       'Public facility reporting & 3D Digital Twin platform for Palu City (“Report, monitor, resolve”) built for Web Development PCC.',
     highlights: [
@@ -349,7 +349,7 @@ export const PROJECT_EN: Record<string, Partial<ProjectEntry>> = {
       'Developer-tool monorepo and VS Code extension (core, eval, extension) with SQLite code indexing and Gemini-based LLM scoring.',
   },
   'village-quiz': {
-    title: 'Village Quiz — Buzzer & Display',
+    title: 'Village Quiz - Buzzer & Display',
     summary:
       'Local Wi-Fi quiz buzzer platform using participants’ smartphones as buzzers paired with a real-time scoreboard display.',
     highlights: [
@@ -427,21 +427,21 @@ export const PROJECT_EN: Record<string, Partial<ProjectEntry>> = {
   'sistem-procurement-ai': {
     title: 'AI Procurement System',
     summary: 'Information system integrating Artificial Intelligence to assist procurement workflows and decision support.',
-    note: 'Archive summary — full technical specification resides in the original project documentation.',
+    note: 'Archive summary - full technical specification resides in the original project documentation.',
   },
   'sistem-manajemen-risiko': {
     title: 'Risk Management Information System',
     summary: 'Information system focused on structured risk assessment, tracking, and mitigation workflows.',
-    note: 'Archive summary — full specification resides in the original project documentation.',
+    note: 'Archive summary - full specification resides in the original project documentation.',
   },
   'sistem-indomaret': {
     title: 'Retail Operations System (Indomaret)',
     summary: 'Information system and business-process simulation modeling retail store operations.',
-    note: 'Archive summary — full specification resides in the original project documentation.',
+    note: 'Archive summary - full specification resides in the original project documentation.',
   },
   'sticky-notes': {
     summary: 'Lightweight productivity note-taking desktop/web application.',
-    note: 'Archive summary — detailed features reside in original project notes.',
+    note: 'Archive summary - detailed features reside in original project notes.',
   },
   'digitalisasi-umkm': {
     title: 'MSME Digitalization Program',
@@ -465,7 +465,7 @@ export const PROJECT_EN: Record<string, Partial<ProjectEntry>> = {
   },
   rdn: {
     summary: 'Youth outreach and student engagement session hosted at SMA 1 Candimulyo during KKN 120.',
-    note: 'Archive summary — detailed activity report resides in KKN documentation.',
+    note: 'Archive summary - detailed activity report resides in KKN documentation.',
   },
   'snack-mbak-dah': {
     summary:
@@ -487,22 +487,22 @@ export const PROJECT_EN: Record<string, Partial<ProjectEntry>> = {
 };
 
 export const ARCHIVE_HIGHLIGHTS_EN: string[] = [
-  'Best Favorite Web Development — UINIC 8.0 National 2026 (Team TWONCE · Deen)',
-  'Backend, Identity/SSO v1.1 & Infra Engineer — My-SUKA Campus Super App (19/59 commits)',
-  'PM & Lead Full-Stack/Security Engineer — SISKA UIN Sunan Kalijaga (43/74 commits, 7 branches)',
-  'Lead Full-Stack & AI Engineer — Posify Digital Posyandu PWA + AI RAG (86% share)',
-  'Lead Full-Stack Developer — TERAS SC Room Reservation + My-SUKA SSO (85% share)',
-  'Backend & AI Service (ONNX + RapidFuzz + PostGIS) — Lokara 3D Digital Twin Palu City',
-  'Lead Mobile Developer (Flutter) — Ada Titik Real-Time Aid Mapping (35/37 commits)',
-  'Solo Developer — RepoMind VS Code Extension & LLM Eval (Gemini API + SQLite)',
-  'Solo PWA Developer — BukuQu Local-First MSME Bookkeeping (IndexedDB + Encrypted Backup)',
-  'Solo Game Developer — Misteri KKN: Desa Terkutuk (Unity 3D C#, 9-state Ghost AI)',
-  'Head of HR Department — HMPS Informatics UIN Sunan Kalijaga (2024/2025)',
-  'General Secretary I — PERMADANI UIN Sunan Kalijaga (2024/2025)',
-  'Event Coordinator — UINIC 6.0 National (2024) & Chair of National Career Preparation Seminar',
-  'Student Assembly President (MPK) — SMAN 3 Palu (2021/2022) & FEDUS National Field Coordinator (2022)',
-  'PDD Division KKN 120 Tempak Kulon (2026) — MSME Digitalization, Branding & After Movie',
-  'Workshop Speaker "Use AI, Use Heart" — Ethical AI Use (Digital Future Leaders 3.0 × UNDP Indonesia, 2026)',
+  'Best Favorite Web Development - UINIC 8.0 National 2026 (Team TWONCE · Deen)',
+  'Backend, Identity/SSO v1.1 & Infra Engineer - My-SUKA Campus Super App (19/59 commits)',
+  'PM & Lead Full-Stack/Security Engineer - SISKA UIN Sunan Kalijaga (43/74 commits, 7 branches)',
+  'Lead Full-Stack & AI Engineer - Posify Digital Posyandu PWA + AI RAG (86% share)',
+  'Lead Full-Stack Developer - TERAS SC Room Reservation + My-SUKA SSO (85% share)',
+  'Backend & AI Service (ONNX + RapidFuzz + PostGIS) - Lokara 3D Digital Twin Palu City',
+  'Lead Mobile Developer (Flutter) - Ada Titik Real-Time Aid Mapping (35/37 commits)',
+  'Solo Developer - RepoMind VS Code Extension & LLM Eval (Gemini API + SQLite)',
+  'Solo PWA Developer - BukuQu Local-First MSME Bookkeeping (IndexedDB + Encrypted Backup)',
+  'Solo Game Developer - Misteri KKN: Desa Terkutuk (Unity 3D C#, 9-state Ghost AI)',
+  'Head of HR Department - HMPS Informatics UIN Sunan Kalijaga (2024/2025)',
+  'General Secretary I - PERMADANI UIN Sunan Kalijaga (2024/2025)',
+  'Event Coordinator - UINIC 6.0 National (2024) & Chair of National Career Preparation Seminar',
+  'Student Assembly President (MPK) - SMAN 3 Palu (2021/2022) & FEDUS National Field Coordinator (2022)',
+  'PDD Division KKN 120 Tempak Kulon (2026) - MSME Digitalization, Branding & After Movie',
+  'Workshop Speaker "Use AI, Use Heart" - Ethical AI Use (Digital Future Leaders 3.0 × UNDP Indonesia, 2026)',
   '36 Documented Projects across 10 Domains (Software, AI, Game, IoT, Web, Creative Media, MSME)',
 ];
 
@@ -521,7 +521,7 @@ export const TIMELINE_BLOCKS_EN = [
     place: 'SMA Negeri 3 Palu',
     items: [
       'Commission A Staff (2020/2021) -> Student Assembly (MPK) President (2021/2022)',
-      'Scout Executive Board — Boys Secretary (2021/2022)',
+      'Scout Executive Board - Boys Secretary (2021/2022)',
       'Chair of Ramadhan Fest (2020) & MPLS Mentor (2021)',
       'Permanent Presidium for General Assembly & Working Meetings (2021–2022)',
       'Field Coordinator for MPLS & FEDUS National (2022)',
@@ -531,16 +531,16 @@ export const TIMELINE_BLOCKS_EN = [
     period: '2023',
     place: 'UIN Sunan Kalijaga Yogyakarta',
     items: [
-      'HR Department Staff — HMPS Informatics (2023/2024)',
-      'Secretary II — PERMADANI (2023/2024) & Secretary II of Mubes IV PERMADANI',
+      'HR Department Staff - HMPS Informatics (2023/2024)',
+      'Secretary II - PERMADANI (2023/2024) & Secretary II of Mubes IV PERMADANI',
     ],
   },
   {
     period: '2024',
     place: 'UIN Sunan Kalijaga Yogyakarta',
     items: [
-      'Head of HR Department — HMPS Informatics (2024/2025)',
-      'General Secretary I — PERMADANI (2024/2025) & Committee Secretary of Mubes V',
+      'Head of HR Department - HMPS Informatics (2024/2025)',
+      'General Secretary I - PERMADANI (2024/2025) & Committee Secretary of Mubes V',
       'Event Coordinator of UINIC 6.0 & Chair of National Career Preparation Seminar',
       'Event Division & Presidium at HMPS Working Meeting, PBAK FST Logistics, PDD & Mentor at INFONIC',
     ],
@@ -550,7 +550,7 @@ export const TIMELINE_BLOCKS_EN = [
     place: 'UIN Sunan Kalijaga Yogyakarta',
     items: [
       'Continued term as Head of HR (HMPS Informatics) & General Secretary I (PERMADANI)',
-      'Public Relations — Informatics Study Club UIN Sunan Kalijaga',
+      'Public Relations - Informatics Study Club UIN Sunan Kalijaga',
       'Event Staff at UINIC 7.0 National & Permanent Presidium at HMPS Working Meeting',
       'PDD & Mentor at INFONIC; PR & Media Division at SPORTIF',
     ],
@@ -559,9 +559,9 @@ export const TIMELINE_BLOCKS_EN = [
     period: '2026',
     place: 'KKN 120 & National Digital Projects',
     items: [
-      'PDD Division KKN 120 Tempak Kulon — MSME Digitalization, Branding, After Movie & Bumpers',
+      'PDD Division KKN 120 Tempak Kulon - MSME Digitalization, Branding, After Movie & Bumpers',
       'Best Favorite Web Dev UINIC 8.0 National (Deen); engineered My-SUKA, SISKA, Posify, Lokara, BukuQu, RepoMind',
-      'Workshop Speaker "Pakai AI, Pakai Hati" (Ethical AI Use) — Digital Future Leaders 3.0 × UNDP Indonesia',
+      'Workshop Speaker "Pakai AI, Pakai Hati" (Ethical AI Use) - Digital Future Leaders 3.0 × UNDP Indonesia',
     ],
   },
 ] as const;

@@ -311,7 +311,7 @@ export const COMMITTEES: CommitteeEntry[] = [
     institution: 'UIN Sunan Kalijaga Yogyakarta',
     year: '2024–2025',
     role: 'Divisi PDD & Kakak Pembimbing (Kabim)',
-    event: 'INFONIC — Introduction for Informatics (2 Periode)',
+    event: 'INFONIC - Introduction for Informatics (2 Periode)',
     featured: true,
     badgeCode: 'INFO',
     accent: '#d97706',
@@ -385,20 +385,20 @@ export const ALL_COMMITTEE_ROWS: Array<{
   { year: '2024', institution: 'UIN Sunan Kalijaga', role: 'Divisi Acara & Presidium Tetap', event: 'Rapat Kerja HMPS Informatika' },
   { year: '2024', institution: 'UIN Sunan Kalijaga', role: 'Ketua Panitia', event: 'Seminar Career Preparation Nasional HMPS Informatika' },
   { year: '2024', institution: 'UIN Sunan Kalijaga', role: 'Divisi Logistik', event: 'PBAK FST UIN Sunan Kalijaga' },
-  { year: '2024', institution: 'UIN Sunan Kalijaga', role: 'Divisi PDD & Kabim', event: 'INFONIC — Introduction for Informatics, HMPS Informatika' },
+  { year: '2024', institution: 'UIN Sunan Kalijaga', role: 'Divisi PDD & Kabim', event: 'INFONIC - Introduction for Informatics, HMPS Informatika' },
   { year: '2024', institution: 'UIN Sunan Kalijaga', role: 'Koordinator Acara', event: 'UINIC 6.0 (UIN Informatics Competition) Nasional' },
   { year: '2024', institution: 'UIN Sunan Kalijaga', role: 'Sekretaris Panitia', event: 'Mubes V PERMADANI Sunan Kalijaga (organisasi KIP-K)' },
   { year: '2025', institution: 'UIN Sunan Kalijaga', role: 'Divisi Acara & Presidium Tetap', event: 'Rapat Kerja HMPS Informatika' },
-  { year: '2025', institution: 'UIN Sunan Kalijaga', role: 'Divisi PDD & Kabim', event: 'INFONIC — Introduction for Informatics, HMPS Informatika' },
+  { year: '2025', institution: 'UIN Sunan Kalijaga', role: 'Divisi PDD & Kabim', event: 'INFONIC - Introduction for Informatics, HMPS Informatika' },
   { year: '2025', institution: 'UIN Sunan Kalijaga', role: 'Staf Divisi Acara', event: 'UINIC 7.0 (UIN Informatics Competition) Nasional' },
   { year: '2025', institution: 'UIN Sunan Kalijaga', role: 'Divisi Humas & PDD', event: 'SPORTIF (Sport and Art Informatics), HMPS Informatika' },
-  { year: '2026', institution: 'Digital Future Leaders 3.0 × UNDP Indonesia', role: 'Pemateri Workshop', event: 'Workshop "Pakai AI, Pakai Hati" — Ethical AI Use (Daring via Zoom)' },
+  { year: '2026', institution: 'Digital Future Leaders 3.0 × UNDP Indonesia', role: 'Pemateri Workshop', event: 'Workshop "Pakai AI, Pakai Hati" - Ethical AI Use (Daring via Zoom)' },
 ];
 
 export const CERTIFICATES: CertificateEntry[] = [
   {
     id: 'cert-uinic-8',
-    title: 'Best Favorite — Web Dev UINIC 8.0',
+    title: 'Best Favorite - Web Dev UINIC 8.0',
     subtitle: 'Tim TWONCE · Karya: DEEN-Islamic Interactive Learning Platform',
     issuer: 'HMPS Informatika UIN Sunan Kalijaga',
     year: '2026',
@@ -416,7 +416,7 @@ export const CERTIFICATES: CertificateEntry[] = [
   },
   {
     id: 'cert-kkn-120',
-    title: 'Divisi PDD — KKN 120 Tempak Kulon',
+    title: 'Divisi PDD - KKN 120 Tempak Kulon',
     subtitle: 'Publikasi, Dekorasi & Dokumentasi · Magelang',
     issuer: 'LPPM UIN Sunan Kalijaga Yogyakarta',
     year: '2026',
@@ -434,7 +434,7 @@ export const CERTIFICATES: CertificateEntry[] = [
   },
   {
     id: 'cert-infonic-2025',
-    title: 'Panitia — INFONIC 2025 (PDD & Kabim)',
+    title: 'Panitia - INFONIC 2025 (PDD & Kabim)',
     subtitle: 'Staff Divisi PDD & Kabim · Introduction to Future of Informatics 2025',
     issuer: 'HMPS Informatika UIN Sunan Kalijaga',
     year: '2025',
@@ -443,7 +443,7 @@ export const CERTIFICATES: CertificateEntry[] = [
   },
   {
     id: 'cert-uinic-6',
-    title: 'Panitia — UI & UX Competition UINIC 6.0',
+    title: 'Panitia - UI & UX Competition UINIC 6.0',
     subtitle: 'Koordinator Acara · UINIC 6.0 2024',
     issuer: 'HMPS Informatika UIN Sunan Kalijaga',
     year: '2025',
@@ -461,7 +461,7 @@ export const CERTIFICATES: CertificateEntry[] = [
   },
   {
     id: 'cert-permadani-sekre1',
-    title: 'Sekretaris 1 — PERMADANI UIN Sunan Kalijaga',
+    title: 'Sekretaris 1 - PERMADANI UIN Sunan Kalijaga',
     subtitle: 'Pengurus Organisasi Mahasiswa KIP-K · 2024/2025',
     issuer: 'PERMADANI UIN Sunan Kalijaga',
     year: '2025',
@@ -470,7 +470,7 @@ export const CERTIFICATES: CertificateEntry[] = [
   },
   {
     id: 'cert-permadani-sekre2',
-    title: 'Sekretaris 2 — PERMADANI UIN Sunan Kalijaga',
+    title: 'Sekretaris 2 - PERMADANI UIN Sunan Kalijaga',
     subtitle: 'Pengurus Organisasi Mahasiswa KIP-K · 2023/2024',
     issuer: 'PERMADANI UIN Sunan Kalijaga',
     year: '2024',
@@ -479,7 +479,7 @@ export const CERTIFICATES: CertificateEntry[] = [
   },
   {
     id: 'cert-sma-mpk',
-    title: 'Ketua MPK — SMA Negeri 3 Palu',
+    title: 'Ketua MPK - SMA Negeri 3 Palu',
     subtitle: 'Majelis Perwakilan Kelas · Periode 2021/2022',
     issuer: 'SMA Negeri 3 Palu',
     year: '2022',
@@ -488,7 +488,7 @@ export const CERTIFICATES: CertificateEntry[] = [
   },
   {
     id: 'cert-sma-pramuka',
-    title: 'Dewan Ambalan — Sekretaris Putra',
+    title: 'Dewan Ambalan - Sekretaris Putra',
     subtitle: 'Gerakan Pramuka Gugus Depan SMAN 3 Palu',
     issuer: 'SMA Negeri 3 Palu',
     year: '2022',
@@ -610,7 +610,7 @@ export const PROJECTS: ProjectEntry[] = [
     metricA: { value: '36/81', label: 'Commit GitHub' },
     metricB: { value: 'UINIC 8.0', label: 'Best Favorite' },
     metricC: { value: 'Ziya AI', label: 'LLM + Retriever' },
-    award: 'Best Favorite Web Development — UINIC 8.0 Nasional 2026',
+    award: 'Best Favorite Web Development - UINIC 8.0 Nasional 2026',
     summary:
       'Aplikasi pembelajaran Islam berbasis gamifikasi untuk santri TPA yang dilengkapi asisten AI Ziya.',
     highlights: [
@@ -636,7 +636,7 @@ export const PROJECTS: ProjectEntry[] = [
     metricA: { value: '14/24', label: 'Commit (4 Branch)' },
     metricB: { value: 'ONNX', label: 'AI & RapidFuzz' },
     metricC: { value: '5 Suite', label: 'E2E & Security Test' },
-    status: 'On-going — Web Development Polytechnic Computer Club',
+    status: 'On-going - Web Development Polytechnic Computer Club',
     summary:
       'Platform pelaporan fasilitas publik dan 3D Digital Twin Kota Palu (“Lapor, pantau, selesaikan”) untuk proyek Web Development Polytechnic Computer Club.',
     highlights: [
@@ -725,7 +725,7 @@ export const PROJECTS: ProjectEntry[] = [
   {
     no: 2,
     id: 'village-quiz',
-    title: 'Village Quiz — Buzzer & Display',
+    title: 'Village Quiz - Buzzer & Display',
     category: 'Realtime Web Application',
     part: 'bagian-3',
     summary:
@@ -838,7 +838,7 @@ export const PROJECTS: ProjectEntry[] = [
   {
     no: 10,
     id: 'processing-3d',
-    title: '3D Processing — processing.pde',
+    title: '3D Processing - processing.pde',
     category: 'Creative Coding',
     part: 'bagian-4',
     summary:
@@ -884,7 +884,7 @@ export const PROJECTS: ProjectEntry[] = [
     part: 'bagian-2',
     summary: 'Sistem procurement yang mengintegrasikan pendekatan Artificial Intelligence untuk mendukung proses pengadaan dan pengambilan keputusan.',
     tech: ['Artificial Intelligence', 'Information System', 'Decision Support'],
-    note: 'Ringkasan arsip — detail lanjutan merujuk dokumentasi project asli.',
+    note: 'Ringkasan arsip - detail lanjutan merujuk dokumentasi project asli.',
   },
   {
     no: 5,
@@ -894,7 +894,7 @@ export const PROJECTS: ProjectEntry[] = [
     part: 'bagian-1',
     summary: 'Project sistem informasi yang berfokus pada pengelolaan dan manajemen risiko (risk management, system design, data management).',
     tech: ['Information System', 'Risk Management', 'System Design'],
-    note: 'Ringkasan arsip — detail lanjutan merujuk dokumentasi project asli.',
+    note: 'Ringkasan arsip - detail lanjutan merujuk dokumentasi project asli.',
   },
   {
     no: 6,
@@ -904,7 +904,7 @@ export const PROJECTS: ProjectEntry[] = [
     part: 'bagian-1',
     summary: 'Project sistem informasi dan simulasi proses bisnis yang berkaitan dengan operasional ritel Indomaret.',
     tech: ['Information System', 'Business Process', 'System Analysis'],
-    note: 'Ringkasan arsip — detail lanjutan merujuk dokumentasi project asli.',
+    note: 'Ringkasan arsip - detail lanjutan merujuk dokumentasi project asli.',
   },
   {
     no: 17,
@@ -914,7 +914,7 @@ export const PROJECTS: ProjectEntry[] = [
     part: 'bagian-3',
     summary: 'Project aplikasi produktivitas Sticky Notes.',
     tech: ['Productivity', 'Software'],
-    note: 'Ringkasan arsip — detail fitur/teknologi merujuk dokumentasi asli.',
+    note: 'Ringkasan arsip - detail fitur/teknologi merujuk dokumentasi asli.',
   },
   {
     no: 18,
@@ -972,7 +972,7 @@ export const PROJECTS: ProjectEntry[] = [
     part: 'bagian-4',
     summary: 'Program/kegiatan KKN 120 yang dilaksanakan bersama siswa di SMA 1 Candimulyo.',
     tech: ['Community Project', 'Education'],
-    note: 'Ringkasan arsip — detail rincian kegiatan merujuk dokumentasi asli.',
+    note: 'Ringkasan arsip - detail rincian kegiatan merujuk dokumentasi asli.',
   },
   {
     no: 24,
@@ -991,7 +991,7 @@ export const PROJECTS: ProjectEntry[] = [
     category: 'Branding / Visual Design',
     part: 'bagian-4',
     summary:
-      'Branding UMKM pangan lokal dengan karakter sederhana, sehat, rumahan, autentik, dan jujur—mencakup logo, sticker, banner, dan packaging identity.',
+      'Branding UMKM pangan lokal dengan karakter sederhana, sehat, rumahan, autentik, dan jujur-mencakup logo, sticker, banner, dan packaging identity.',
     tech: ['Logo', 'Packaging Identity', 'Banner', 'Sticker'],
   },
   {
@@ -1016,22 +1016,22 @@ export const PROJECTS: ProjectEntry[] = [
 ];
 
 export const ARCHIVE_HIGHLIGHTS: string[] = [
-  'Best Favorite Web Development — UINIC 8.0 Nasional 2026 (Tim TWONCE · Deen)',
-  'Backend, Identity/SSO v1.1 & Infra Engineer — My-SUKA Campus Super App (19/59 commit)',
-  'PM & Lead Full-Stack/Security Engineer — SISKA UIN Sunan Kalijaga (43/74 commit, 7 branch)',
-  'Lead Full-Stack & AI Engineer — Posify Digital Posyandu PWA + AI RAG (86% kontribusi)',
-  'Lead Full-Stack Developer — TERAS SC Room Reservation + My-SUKA SSO (85% kontribusi)',
-  'Backend & AI Service (ONNX + RapidFuzz + PostGIS) — Lokara 3D Digital Twin Kota Palu',
-  'Lead Mobile Developer Flutter — Ada Titik Pemetaan Donasi Real-time (35/37 commit)',
-  'Solo Developer — RepoMind VS Code Extension & LLM Eval (Gemini API + SQLite)',
-  'Solo PWA Developer — BukuQu Local-First UMKM Bookkeeping (IndexedDB + Encrypted Backup)',
-  'Solo Game Developer — Misteri KKN: Desa Terkutuk (Unity 3D C#, 9-state Ghost AI)',
-  'Koordinator Departemen SDM — HMPS Informatika UIN Sunan Kalijaga (2024/2025)',
-  'Sekretaris 1 — PERMADANI UIN Sunan Kalijaga (2024/2025)',
-  'Koordinator Acara — UINIC 6.0 Nasional (2024) & Ketua Panitia Seminar Career Preparation',
-  'Ketua MPK — SMA Negeri 3 Palu (2021/2022) & Koorlap FEDUS Nasional (2022)',
-  'Divisi PDD KKN 120 Tempak Kulon (2026) — Digitalisasi UMKM, Media & After Movie',
-  'Pemateri Workshop "Pakai AI, Pakai Hati" — Ethical AI Use (Digital Future Leaders 3.0 × UNDP Indonesia, 2026)',
+  'Best Favorite Web Development - UINIC 8.0 Nasional 2026 (Tim TWONCE · Deen)',
+  'Backend, Identity/SSO v1.1 & Infra Engineer - My-SUKA Campus Super App (19/59 commit)',
+  'PM & Lead Full-Stack/Security Engineer - SISKA UIN Sunan Kalijaga (43/74 commit, 7 branch)',
+  'Lead Full-Stack & AI Engineer - Posify Digital Posyandu PWA + AI RAG (86% kontribusi)',
+  'Lead Full-Stack Developer - TERAS SC Room Reservation + My-SUKA SSO (85% kontribusi)',
+  'Backend & AI Service (ONNX + RapidFuzz + PostGIS) - Lokara 3D Digital Twin Kota Palu',
+  'Lead Mobile Developer Flutter - Ada Titik Pemetaan Donasi Real-time (35/37 commit)',
+  'Solo Developer - RepoMind VS Code Extension & LLM Eval (Gemini API + SQLite)',
+  'Solo PWA Developer - BukuQu Local-First UMKM Bookkeeping (IndexedDB + Encrypted Backup)',
+  'Solo Game Developer - Misteri KKN: Desa Terkutuk (Unity 3D C#, 9-state Ghost AI)',
+  'Koordinator Departemen SDM - HMPS Informatika UIN Sunan Kalijaga (2024/2025)',
+  'Sekretaris 1 - PERMADANI UIN Sunan Kalijaga (2024/2025)',
+  'Koordinator Acara - UINIC 6.0 Nasional (2024) & Ketua Panitia Seminar Career Preparation',
+  'Ketua MPK - SMA Negeri 3 Palu (2021/2022) & Koorlap FEDUS Nasional (2022)',
+  'Divisi PDD KKN 120 Tempak Kulon (2026) - Digitalisasi UMKM, Media & After Movie',
+  'Pemateri Workshop "Pakai AI, Pakai Hati" - Ethical AI Use (Digital Future Leaders 3.0 × UNDP Indonesia, 2026)',
   'Total 36 Proyek Terdokumentasi di 10 Domain (Software, AI, Game, IoT, Web, Creative, UMKM)',
 ];
 
@@ -1071,7 +1071,7 @@ export const TIMELINE_BLOCKS = [
     place: 'SMA Negeri 3 Palu',
     items: [
       'Staf Komisi A MPK (2020/2021) → Ketua MPK (2021/2022)',
-      'Dewan Ambalan — Sekretaris Putra (2021/2022)',
+      'Dewan Ambalan - Sekretaris Putra (2021/2022)',
       'Ketua Panitia Ramadhan Fest (2020) & Kabim MPLS (2021)',
       'Presidium Tetap Mubes dan Rapat Kerja (2021–2022)',
       'Koordinator Lapangan MPLS & FEDUS Nasional (2022)',
@@ -1100,7 +1100,7 @@ export const TIMELINE_BLOCKS = [
     place: 'UIN Sunan Kalijaga Yogyakarta',
     items: [
       'Melanjutkan kepengurusan HMPS Informatika (Koor SDM) & PERMADANI (Sekretaris 1)',
-      'Public Relations (Humas) — Study Club Informatika UIN Sunan Kalijaga',
+      'Public Relations (Humas) - Study Club Informatika UIN Sunan Kalijaga',
       'Staf Divisi Acara UINIC 7.0, Raker HMPS (Divisi Acara & Presidium Tetap)',
       'Divisi PDD & Kabim INFONIC, Divisi Humas & PDD SPORTIF',
     ],
@@ -1109,9 +1109,9 @@ export const TIMELINE_BLOCKS = [
     period: '2026',
     place: 'KKN 120 & Proyek Digital Nasional',
     items: [
-      'PDD KKN 120 Tempak Kulon — Digitalisasi UMKM, Branding, After Movie & Bumper',
+      'PDD KKN 120 Tempak Kulon - Digitalisasi UMKM, Branding, After Movie & Bumper',
       'Best Favorite Web Development UINIC 8.0 Nasional (Deen) & Pengembang My-SUKA, SISKA, Posify, Lokara, BukuQu, RepoMind',
-      'Pemateri Workshop "Pakai AI, Pakai Hati" (Ethical AI Use) — Digital Future Leaders 3.0 × UNDP Indonesia',
+      'Pemateri Workshop "Pakai AI, Pakai Hati" (Ethical AI Use) - Digital Future Leaders 3.0 × UNDP Indonesia',
     ],
   },
 ] as const;

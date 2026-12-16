@@ -13,7 +13,7 @@ export const UI = {
     resumePageTitle: 'Resume / CV',
     navAria: 'Main portfolio navigation',
     mobileNavAria: 'Mobile navigation menu',
-    brandAria: 'Ahmad Zamroni Trikarta — Back to Home',
+    brandAria: 'Ahmad Zamroni Trikarta - Back to Home',
     links: [
       { id: 'cover', label: 'Home' },
       { id: 'tentang', label: 'About' },
@@ -93,7 +93,7 @@ export const UI = {
       ssoDescMid2:
         'with FastAPI, PostgreSQL, Argon2id, and Redis. Hardened login CAPTCHA flows (formant/coarticulation audio synthesis & countdown), connected 6 microapps (',
       ssoDescAfter: ') via SSO v1.1, and configured Docker Compose + Caddy deployment.',
-      ssoDiagramTitle: 'SSO v1.1 Architecture — Click node to inspect',
+      ssoDiagramTitle: 'SSO v1.1 Architecture - Click node to inspect',
       ssoPortalStep: '01 · Gateway',
       ssoPortalTitle: 'Academic Portal',
       ssoPortalSub: 'portal-api · Audio CAPTCHA',
@@ -189,7 +189,7 @@ export const UI = {
         openDemo: 'Open Live Demo ↗',
         openRepo: 'GitHub Repository ↗',
         relatedRepo: 'Related Repo ↗',
-        noPublicLinks: 'Archive / offline project — no public links available.',
+        noPublicLinks: 'Archive / offline project - no public links available.',
         statusPrefix: 'Status: ',
         projectAltPrefix: 'Project preview ',
         certFallback: 'Certificate',
@@ -272,7 +272,7 @@ export const UI = {
     resumePageTitle: 'Resume / CV',
     navAria: 'Navigasi utama portofolio',
     mobileNavAria: 'Menu navigasi mobile',
-    brandAria: 'Ahmad Zamroni Trikarta — Kembali ke Beranda',
+    brandAria: 'Ahmad Zamroni Trikarta - Kembali ke Beranda',
     links: [
       { id: 'cover', label: 'Beranda' },
       { id: 'tentang', label: 'Tentang' },
@@ -352,7 +352,7 @@ export const UI = {
       ssoDescMid2:
         'dengan FastAPI, PostgreSQL, Argon2id, dan Redis. Mengamankan alur login CAPTCHA (formant/coarticulation audio synthesis & countdown), menghubungkan 6 microapps (',
       ssoDescAfter: ') via SSO v1.1, serta deployment Docker Compose + Caddy.',
-      ssoDiagramTitle: 'Arsitektur SSO v1.1 — Klik node untuk detail',
+      ssoDiagramTitle: 'Arsitektur SSO v1.1 - Klik node untuk detail',
       ssoPortalStep: '01 · Gateway',
       ssoPortalTitle: 'Portal Akademik',
       ssoPortalSub: 'portal-api · CAPTCHA Audio',
@@ -448,7 +448,7 @@ export const UI = {
         openDemo: 'Buka Live Demo ↗',
         openRepo: 'Repository GitHub ↗',
         relatedRepo: 'Repo Terkait ↗',
-        noPublicLinks: 'Proyek arsip / offline — belum tersedia tautan publik.',
+        noPublicLinks: 'Proyek arsip / offline - belum tersedia tautan publik.',
         statusPrefix: 'Status: ',
         projectAltPrefix: 'Tampilan proyek ',
         certFallback: 'Sertifikat',

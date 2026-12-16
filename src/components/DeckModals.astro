@@ -12,7 +12,7 @@ const t = UI[lang].modals;
 
 const certList = CERTIFICATES.map((c) => ({
   image: c.image,
-  title: `${c.title} — ${c.subtitle} (${c.credentialNo})`,
+  title: `${c.title} - ${c.subtitle} (${c.credentialNo})`,
   short: c.title,
 }));
 
@@ -318,7 +318,7 @@ const sortedProjects = [...PROJECTS].sort((a, b) => a.no - b.no);
       openDemo: 'Open Live Demo ↗',
       openRepo: 'GitHub Repository ↗',
       relatedRepo: 'Related Repo ↗',
-      noPublicLinks: 'Archive / offline project — no public links available.',
+      noPublicLinks: 'Archive / offline project - no public links available.',
       statusPrefix: 'Status: ',
       projectAltPrefix: 'Project preview ',
       certFallback: 'Certificate',

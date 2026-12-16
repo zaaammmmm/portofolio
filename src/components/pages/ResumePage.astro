@@ -29,7 +29,7 @@ const additionalProjects = PROJECTS.filter((p) => !flagshipIds.includes(p.id)).s
 const featuredOrgs = ORGANIZATIONS.filter((o) => o.featured);
 ---
 
-<BaseLayout title={`${t.resumePageTitle} — ${PROFILE.name}`} isSubpage={true} lang={lang}>
+<BaseLayout title={`${t.resumePageTitle} - ${PROFILE.name}`} isSubpage={true} lang={lang}>
   <main class="min-h-dvh bg-[#F3F5F4] text-[#111827] pt-24 pb-16 px-4 sm:px-6 print:min-h-0 print:bg-white print:p-0 print:m-0">
     <div class="max-w-[920px] mx-auto flex flex-col gap-5 print:max-w-none print:gap-0">
       <!-- Screen-only Controls Bar -->
@@ -140,7 +140,7 @@ const featuredOrgs = ORGANIZATIONS.filter((o) => o.featured);
               <div class="flex flex-col gap-0.5 break-inside-avoid">
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 class="text-xs sm:text-sm font-bold text-[#111827]">
-                    {project.title} — <span class="font-semibold text-slate-700">{project.role}</span>
+                    {project.title} - <span class="font-semibold text-slate-700">{project.role}</span>
                   </h3>
                   <span class="font-mono text-[11px] text-slate-500">
                     {project.commits || project.year}
@@ -180,7 +180,7 @@ const featuredOrgs = ORGANIZATIONS.filter((o) => o.featured);
           <ul class="list-disc pl-4 text-xs text-slate-700 leading-relaxed flex flex-col gap-1">
             {CERTIFICATES.map((cert) => (
               <li class="break-inside-avoid">
-                <strong class="font-semibold text-[#111827]">{cert.title}</strong> — {cert.issuer} ({cert.year})
+                <strong class="font-semibold text-[#111827]">{cert.title}</strong> - {cert.issuer} ({cert.year})
               </li>
             ))}
           </ul>
@@ -194,7 +194,7 @@ const featuredOrgs = ORGANIZATIONS.filter((o) => o.featured);
           <div class="flex flex-col gap-1 text-xs sm:text-[13px] text-slate-800 break-inside-avoid">
             {PROFILE.education.map((edu) => (
               <div>
-                <strong class="font-bold text-[#111827]">{edu.institution}</strong> — {edu.program}{' '}
+                <strong class="font-bold text-[#111827]">{edu.institution}</strong> - {edu.program}{' '}
                 <span class="font-mono text-[11px] text-slate-500">({edu.period})</span>
               </div>
             ))}
