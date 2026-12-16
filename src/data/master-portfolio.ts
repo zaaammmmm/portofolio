@@ -543,7 +543,7 @@ export const PROJECTS: ProjectEntry[] = [
       'Masking identifier sensitif dan pengembangan UI admin audit log.',
       'Pengembangan fitur chat dan penghapusan percakapan, perbaikan dokumen PDF (pdfjs-dist), rute AI/RAG, serta test suite Firebase rules.',
     ],
-    tech: ['Next.js', 'TypeScript', 'React', 'Firebase / Firestore', 'Zustand', 'Tailwind CSS', 'PDF.js'],
+    tech: ['Next.js', 'TypeScript', 'React', 'Firebase / Firestore', 'Redis', 'Zustand', 'Tailwind CSS', 'PDF.js'],
     demoUrl: 'https://siska-theta.vercel.app/siska',
     repoUrl: 'https://github.com/zaaammmmm/SISKA',
     image: '/projects/siska.webp',
