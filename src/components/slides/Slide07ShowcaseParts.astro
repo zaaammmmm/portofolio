@@ -18,7 +18,8 @@ const part1Cards = [byId('siska'), byId('teras-sc'), byId('kopkas')];
 const part2Top = [byId('deen'), byId('posify'), byId('lokara')];
 const part2Tools = [byId('repomind'), byId('crawling-algoritma'), byId('sistem-procurement-ai')];
 const part3Showcase = [byId('bukuqu'), byId('ada-titik'), byId('village-quiz'), byId('anies'), byId('justfriend'), byId('buku-saku-digital')];
-const part4Tech = [byId('smart-water-filter'), byId('misteri-kkn'), byId('web-misteri-kkn'), byId('mqtt-iot-monitor'), byId('processing-3d')];
+const part3Tools = [byId('sqlite-flutter-ppb'), byId('crud-api-flutter')];
+const part4Tech = [byId('smart-water-filter'), byId('simulator-aot-vr'), byId('misteri-kkn'), byId('ar-poker-hand'), byId('web-misteri-kkn'), byId('mqtt-iot-monitor'), byId('processing-3d')];
 const part4Kkn = [
   byId('website-kkn-120'),
   byId('digitalisasi-umkm'),
@@ -392,7 +393,35 @@ const part4Kkn = [
           data-open="false"
           aria-hidden="true"
         >
-          <div class="overflow-hidden pt-1">
+          <div class="overflow-hidden pt-1 flex flex-col gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {part3Tools.map((proj) => (
+                <button
+                  type="button"
+                  data-open-project={proj.id}
+                  class="slide-card-interactive bg-white rounded-2xl border border-slate-200/90 p-4 text-left cursor-pointer shadow-xs hover:shadow-md flex flex-col justify-between gap-3 focus-visible:outline-2 focus-visible:outline-[#1E6FA8]"
+                >
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-sky-50 text-[#1E6FA8]">
+                        {proj.category}
+                      </span>
+                      {proj.commits && <span class="font-mono text-[10px] text-slate-500">{proj.commits}</span>}
+                    </div>
+                    <h3 class="text-base font-extrabold text-slate-900">{proj.title}</h3>
+                    <p class="text-xs text-slate-600 line-clamp-2 mt-1 leading-relaxed">{proj.summary}</p>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <div class="flex flex-wrap gap-1">
+                      {proj.tech.slice(0, 3).map((techItem) => (
+                        <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-50/70 text-sky-900">{techItem}</span>
+                      ))}
+                    </div>
+                    <span class="text-[11px] font-bold text-[#1E6FA8] shrink-0">{t.cardDetail}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
             <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs">
               <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-[#1E6FA8] mb-3">
                 {t.ecosystemHeading}

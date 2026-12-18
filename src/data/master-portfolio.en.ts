@@ -9,7 +9,7 @@ export const PROFILE_EN = {
   eyebrow: 'SOFTWARE ENGINEERING & CREATIVE TECH',
   bioParagraphs: [
     'Informatics undergraduate at UIN Sunan Kalijaga Yogyakarta. I engineer campus SSO authentication systems (My-SUKA), full-stack web and mobile apps (SISKA, TERAS SC, Posify), and AI/RAG pipelines built for real-world deployment.',
-    'Beyond production web and backend systems, I build 3D Unity games, IoT monitoring tools, and MSME digitalization programs (KKN 120 Magelang), while leading the HR Department at HMPS Informatics and serving as Secretary of PERMADANI.',
+    'Beyond production web and backend systems, I build Godot OpenXR VR experiences, 3D Unity games & AR apps, IoT monitoring tools, and MSME digitalization programs (KKN 120 Magelang), while leading the HR Department at HMPS Informatics and serving as Secretary of PERMADANI.',
   ],
   educationPeriods: ['2023 – Present', '2020 – 2023'] as const,
   educationPrograms: [
@@ -57,9 +57,9 @@ export const TECHNICAL_ROLES_EN = [
     ],
   },
   {
-    title: 'Game Dev, Creative & Leadership',
+    title: 'Game, VR & Leadership',
     bullets: [
-      'First-Person 3D Horror Game (Unity, C#, AI State Machine)',
+      'VR & 3D Game Dev (Godot 4.6 OpenXR PICO 4, Unity C#, AI State Machine)',
       '3D Creative Coding (Processing) & MSME Visual Branding',
       'KKN 120 Media Production (After Movie & Motion Bumpers)',
       'Organizational Leadership, HR & Large-Scale Event Management',
@@ -374,6 +374,40 @@ export const PROJECT_EN: Record<string, Partial<ProjectEntry>> = {
     commits: '2/2 commits',
     summary: 'Mobile pocketbook digitizing Indonesian Scouting handbooks for easy offline reference and structured reading.',
   },
+  'sqlite-flutter-ppb': {
+    commits: '9 commits',
+    summary:
+      'Multi-platform Flutter student management app backed by offline local SQLite storage (sqflite & ffi_web) supporting full CRUD across Android, iOS, Web, and Desktop.',
+    highlights: [
+      'Implemented offline SQLite local storage plus web FFI setup for cross-platform execution.',
+      'Built Create, Read, Update, and Delete student record flows (name, ID, major) targeting Android, Linux, macOS, Windows, and Web.',
+    ],
+  },
+  'crud-api-flutter': {
+    summary:
+      'Multi-platform Flutter student management client integrated with a PHP JSON REST API backend (GET/POST/PUT/DELETE) for real-time database sync.',
+    highlights: [
+      'Wired REST API requests (http) for real-time student record synchronization across Android, iOS, Web, and Desktop.',
+    ],
+  },
+  'simulator-aot-vr': {
+    commits: 'v1.0.0 OpenXR · PICO 4 & Desktop',
+    summary:
+      'Interactive VR Omni-Directional Mobility (ODM) Gear simulation inspired by Attack on Titan, built with Godot Engine 4.6.3 & OpenXR 1.1 for PICO 4 (PICO OS 5) plus Desktop Fallback.',
+    highlights: [
+      'Engineered dual-hook grapple physics onto giant trees and 3D animated Titans, gas boost propulsion, and weak-point nape slashing mechanics.',
+      'Built on Godot 4.6.3 (GL Compatibility / OpenGL ES 3) + OpenXR 1.1 without proprietary PICO OS 6 SDK dependencies, shipping native PICO 4 APK v1.0.0.',
+      'Added 3 difficulty levels, procedural audio, and Windows/Linux Desktop Fallback presets.',
+    ],
+  },
+  'ar-poker-hand': {
+    summary:
+      'Unity C# Augmented Reality app using simultaneous multi-image tracking to detect physical playing cards, evaluate live poker hands, and render 3D visual effects.',
+    highlights: [
+      'Implemented MultipleImagesTrackinManager.cs for simultaneous multi-card AR marker tracking.',
+      'Evaluated real-time poker hand combinations (PokerHandARController.cs) with dynamic 3D text FX (PokerTextFX.cs).',
+    ],
+  },
   'misteri-kkn': {
     role: 'Solo Game Developer',
     commits: '8/8 commits',
@@ -497,13 +531,14 @@ export const ARCHIVE_HIGHLIGHTS_EN: string[] = [
   'Solo Developer - RepoMind VS Code Extension & LLM Eval (Gemini API + SQLite)',
   'Solo PWA Developer - BukuQu Local-First MSME Bookkeeping (IndexedDB + Encrypted Backup)',
   'Solo Game Developer - Misteri KKN: Desa Terkutuk (Unity 3D C#, 9-state Ghost AI)',
+  'Solo VR Developer - ODM Gear AOT VR Simulator (Godot 4.6 + OpenXR 1.1, PICO 4 VR)',
   'Head of HR Department - HMPS Informatics UIN Sunan Kalijaga (2024/2025)',
   'General Secretary I - PERMADANI UIN Sunan Kalijaga (2024/2025)',
   'Event Coordinator - UINIC 6.0 National (2024) & Chair of National Career Preparation Seminar',
   'Student Assembly President (MPK) - SMAN 3 Palu (2021/2022) & FEDUS National Field Coordinator (2022)',
   'PDD Division KKN 120 Tempak Kulon (2026) - MSME Digitalization, Branding & After Movie',
   'Workshop Speaker "Use AI, Use Heart" - Ethical AI Use (Digital Future Leaders 3.0 × UNDP Indonesia, 2026)',
-  '36 Documented Projects across 10 Domains (Software, AI, Game, IoT, Web, Creative Media, MSME)',
+  '40 Documented Projects across 10+ Domains (Software, AI, VR/Game, IoT, Web, Mobile, MSME)',
 ];
 
 export const TIMELINE_BLOCKS_EN = [

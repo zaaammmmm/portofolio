@@ -156,7 +156,7 @@ export const TECHNICAL_ROLES = [
   {
     title: 'Game, Creative & Kepemimpinan',
     bullets: [
-      'Game Horror 3D First-Person (Unity, C#, AI State Machine)',
+      'Game VR/AR & 3D (Godot 4.6 OpenXR PICO 4, Unity C#, AI State Machine)',
       'Creative Coding 3D (Processing) & Visual Branding UMKM',
       'Dokumentasi Media KKN 120 (After Movie & Bumper)',
       'Kepemimpinan Organisasi, SDM & Manajemen Acara',
@@ -175,6 +175,7 @@ export const TOOL_GROUPS = [
       { label: 'FastAPI', code: 'FA', bg: '#059669', fg: '#FFFFFF' },
       { label: 'Flutter', code: 'FL', bg: '#02569B', fg: '#FFFFFF' },
       { label: 'Unity C#', code: 'U3D', bg: '#1F2937', fg: '#FFFFFF' },
+      { label: 'Godot / VR', code: 'GD', bg: '#478CBF', fg: '#FFFFFF' },
     ],
   },
   {
@@ -521,6 +522,7 @@ export const PROJECTS: ProjectEntry[] = [
     tech: ['Python', 'FastAPI', 'PostgreSQL', 'SQL', 'SQLAlchemy', 'Argon2id', 'Redis', 'OAuth / PyJWT', 'Next.js', 'TypeScript', 'Docker', 'Caddy'],
     demoUrl: 'https://mysuka.web.id/',
     repoUrl: 'https://github.com/Wissasono11/My-SUKA',
+    secondaryRepoUrl: 'https://github.com/zaaammmmm/SUPERSUKA',
     image: '/projects/my-suka.webp',
   },
   {
@@ -596,6 +598,7 @@ export const PROJECTS: ProjectEntry[] = [
     tech: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB (Mongoose)', 'JOSE/JWT', 'Vercel'],
     demoUrl: 'https://terassc.vercel.app/terassc',
     repoUrl: 'https://github.com/zaaammmmm/TERAS-SC',
+    secondaryRepoUrl: 'https://github.com/zaaammmmm/uml-terassc',
     image: '/projects/teras-sc.webp',
   },
   {
@@ -648,6 +651,7 @@ export const PROJECTS: ProjectEntry[] = [
     tech: ['Python', 'PostgreSQL', 'PostGIS', 'Supabase RLS & Storage', 'PyJWT', 'ONNX', 'RapidFuzz', 'React', 'TypeScript', 'Vite', 'MapLibre GL', 'Three.js / R3F', 'GSAP', 'Tailwind CSS', 'Docker Compose'],
     demoUrl: 'https://lokara.web.id/',
     repoUrl: 'https://github.com/arhmath/Lokara',
+    secondaryRepoUrl: 'https://github.com/zaaammmmm/lokara-ai',
     image: '/projects/lokara.webp',
   },
   {
@@ -748,6 +752,7 @@ export const PROJECTS: ProjectEntry[] = [
     tech: ['React', 'Vite', 'JavaScript', 'TypeScript', 'Axios', 'React Router', 'Jikan API'],
     demoUrl: 'https://anies1.netlify.app/',
     repoUrl: 'https://github.com/zaaammmmm/ANIES',
+    secondaryRepoUrl: 'https://github.com/zaaammmmm/api-jikan',
   },
   {
     no: 34,
@@ -773,6 +778,75 @@ export const PROJECTS: ProjectEntry[] = [
     summary: 'Project digitalisasi materi Pramuka dalam bentuk aplikasi mobile buku saku digital (digital publication, information design, educational media).',
     tech: ['Flutter', 'Dart'],
     repoUrl: 'https://github.com/zaaammmmm/buku-saku-digital',
+  },
+  {
+    no: 39,
+    id: 'sqlite-flutter-ppb',
+    title: 'Student Data Manager (SQLite Offline)',
+    category: 'Mobile App (Multi-Platform)',
+    part: 'bagian-3',
+    role: 'Solo Mobile Developer',
+    commits: '9 commit',
+    summary:
+      'Aplikasi manajemen data mahasiswa multi-platform berbasis Flutter dengan penyimpanan SQLite lokal offline (sqflite & sqflite_common_ffi_web) serta CRUD penuh di Android, iOS, Web, dan Desktop.',
+    highlights: [
+      'Penyimpanan lokal offline menggunakan SQLite lokal dan setup ffi_web untuk target browser.',
+      'Operasi Create, Read, Update, dan Delete data mahasiswa (nama, NIM, jurusan) lintas Android, Linux, macOS, Windows, dan Web.',
+    ],
+    tech: ['Flutter', 'Dart', 'SQLite', 'Offline-First'],
+    repoUrl: 'https://github.com/zaaammmmm/sqlite-flutter-ppb',
+  },
+  {
+    no: 40,
+    id: 'crud-api-flutter',
+    title: 'Student REST CRUD Client (Flutter + PHP)',
+    category: 'Mobile App / REST API',
+    part: 'bagian-3',
+    role: 'Solo Mobile Developer',
+    summary:
+      'Aplikasi klien Flutter multi-platform untuk operasi CRUD data mahasiswa yang tersinkronisasi realtime dengan endpoint REST API PHP berformat JSON.',
+    highlights: [
+      'Integrasi HTTP client (http) ke backend PHP REST API (GET, POST, PUT, DELETE JSON).',
+      'Mendukung build Android, iOS, Web, dan Desktop dari satu codebase Flutter.',
+    ],
+    tech: ['Flutter', 'Dart', 'PHP API', 'REST JSON'],
+    repoUrl: 'https://github.com/zaaammmmm/CRUD-API-flutter',
+  },
+  {
+    no: 37,
+    id: 'simulator-aot-vr',
+    title: 'ODM Gear AOT VR Simulator',
+    category: 'VR / Game Development',
+    part: 'bagian-4',
+    role: 'Solo VR & Game Developer',
+    commits: 'v1.0.0 OpenXR · PICO 4 & Desktop',
+    image: '/projects/odm-gear-vr.webp',
+    summary:
+      'Simulasi VR interaktif manuver Omni-Directional Mobility (ODM) Gear (Attack on Titan) berbasis Godot Engine 4.6.3 & OpenXR 1.1 untuk PICO 4 (PICO OS 5), dilengkapi mode Desktop Fallback Windows/Linux.',
+    highlights: [
+      'Mekanik dual-hook grapple physics ke batang pohon raksasa atau tubuh Titan, dorongan gas ODM, serta tebasan tengkuk (nape) merah Titan.',
+      'Dibangun dengan Godot 4.6.3 (GL Compatibility / OpenGL ES 3) + OpenXR 1.1 tanpa dependensi SDK PICO OS 6, menghasilkan rilis APK native odm-gear-aot-vr.apk v1.0.0.',
+      'Dilengkapi 3 level kesulitan, Titan 3D animasi, audio prosedural, serta mode Desktop Fallback untuk pengujian tanpa headset VR.',
+    ],
+    tech: ['Godot 4.6', 'GDScript', 'OpenXR 1.1', 'PICO 4 VR'],
+    demoUrl: 'https://github.com/zaaammmmm/SimulatorAOT-VR/releases/tag/v1.0.0',
+    repoUrl: 'https://github.com/zaaammmmm/SimulatorAOT-VR',
+  },
+  {
+    no: 38,
+    id: 'ar-poker-hand',
+    title: 'AR Multi-Image Poker Recognizer',
+    category: 'Augmented Reality / Game Dev',
+    part: 'bagian-4',
+    role: 'Solo AR Developer',
+    summary:
+      'Aplikasi Augmented Reality Unity C# berbasis multi-image tracking untuk mengenali kombinasi kartu remi fisik, mengevaluasi poker hand secara realtime, dan merender efek teks 3D.',
+    highlights: [
+      'Implementasi MultipleImagesTrackinManager.cs untuk pelacakan multi-marker kartu secara simultan.',
+      'Evaluasi aturan kombinasi poker realtime (PokerHandARController.cs) dan visual feedback (PokerTextFX.cs).',
+    ],
+    tech: ['Unity', 'C#', 'Augmented Reality', 'Image Tracking'],
+    repoUrl: 'https://github.com/zaaammmmm/AR-2',
   },
   {
     no: 11,
@@ -1026,13 +1100,14 @@ export const ARCHIVE_HIGHLIGHTS: string[] = [
   'Solo Developer - RepoMind VS Code Extension & LLM Eval (Gemini API + SQLite)',
   'Solo PWA Developer - BukuQu Local-First UMKM Bookkeeping (IndexedDB + Encrypted Backup)',
   'Solo Game Developer - Misteri KKN: Desa Terkutuk (Unity 3D C#, 9-state Ghost AI)',
+  'Solo VR Developer - ODM Gear AOT VR Simulator (Godot 4.6 + OpenXR 1.1, PICO 4 VR)',
   'Koordinator Departemen SDM - HMPS Informatika UIN Sunan Kalijaga (2024/2025)',
   'Sekretaris 1 - PERMADANI UIN Sunan Kalijaga (2024/2025)',
   'Koordinator Acara - UINIC 6.0 Nasional (2024) & Ketua Panitia Seminar Career Preparation',
   'Ketua MPK - SMA Negeri 3 Palu (2021/2022) & Koorlap FEDUS Nasional (2022)',
   'Divisi PDD KKN 120 Tempak Kulon (2026) - Digitalisasi UMKM, Media & After Movie',
   'Pemateri Workshop "Pakai AI, Pakai Hati" - Ethical AI Use (Digital Future Leaders 3.0 × UNDP Indonesia, 2026)',
-  'Total 36 Proyek Terdokumentasi di 10 Domain (Software, AI, Game, IoT, Web, Creative, UMKM)',
+  'Total 40 Proyek Terdokumentasi di 10+ Domain (Software, AI, VR/Game, IoT, Web, Mobile, UMKM)',
 ];
 
 export const ECOSYSTEM_BADGES = [
@@ -1051,7 +1126,8 @@ export const ECOSYSTEM_BADGES = [
   { name: 'OpenAI & Gemini AI', tag: 'LLM/RAG' },
   { name: 'ONNX + RapidFuzz', tag: 'ML/AI' },
   { name: 'Flutter + Dart', tag: 'Mobile' },
-  { name: 'Unity 3D + C#', tag: 'GameDev' },
+  { name: 'Godot + OpenXR', tag: 'VR / 3D' },
+  { name: 'Unity 3D + C#', tag: 'Game/AR' },
   { name: 'ESP32 + MQTT', tag: 'IoT' },
   { name: 'Three.js + MapLibre', tag: '3D/GIS' },
 ] as const;
